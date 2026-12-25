@@ -2,6 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
+import { isPdf, openPdf, saveBlob } from "@/lib/pdfFile";
 
 interface PDFFile {
   id: string;
@@ -25,7 +26,7 @@ export default function MergePDFTool() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const addFiles = useCallback((incoming: FileList | File[]) => {
-    const pdfs = Array.from(incoming).filter(f => f.type === "application/pdf");
+    const pdfs = Array.from(incoming).filter(isPdf);
     if (pdfs.length === 0) {
       setError("Only PDF files are supported.");
       return;
@@ -82,29 +83,22 @@ export default function MergePDFTool() {
     try {
       const merged = await PDFDocument.create();
       for (const f of files) {
-        const buf = await f.file.arrayBuffer();
-        const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
+        const doc = await openPdf(await f.file.arrayBuffer(), f.name);
         const pages = await merged.copyPages(doc, doc.getPageIndices());
         pages.forEach(p => merged.addPage(p));
       }
       const bytes = await merged.save();
       const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
       setResultBlob(blob);
-    } catch {
-      setError("Could not merge these PDFs. One or more files may be corrupted.");
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not merge these PDFs.");
     } finally {
       setProcessing(false);
     }
   };
 
   const download = () => {
-    if (!resultBlob) return;
-    const url = URL.createObjectURL(resultBlob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = "merged.pdf";
-    a.click();
-    URL.revokeObjectURL(url);
+    if (resultBlob) saveBlob(resultBlob, "merged.pdf");
   };
 
   const reset = () => {
@@ -121,7 +115,11 @@ export default function MergePDFTool() {
         onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
         onDragLeave={() => setDragging(false)}
         onClick={() => inputRef.current?.click()}
-        className="cursor-pointer rounded-md transition-all duration-150"
+        role="button"
+          tabIndex={0}
+          aria-label="Choose a PDF file"
+          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
+          className="cursor-pointer rounded-md transition-all duration-150"
         style={{
           background: dragging ? "rgba(0,88,195,0.06)" : "#ffffff",
           border: "2px dashed " + (dragging ? "#0058c3" : "rgba(74,85,104,0.25)"),
@@ -132,9 +130,10 @@ export default function MergePDFTool() {
         <input
           ref={inputRef}
           type="file"
-          accept="application/pdf"
+          accept="application/pdf,.pdf"
           multiple
-          onChange={e => { if (e.target.files) addFiles(e.target.files); }}
+          onChange={e => { if (e.target.files) addFiles(e.target.files); e.target.value = ""; }}
+          onClick={e => e.stopPropagation()}
           className="hidden"
         />
         <div style={{ marginBottom: 10 }}>
@@ -160,7 +159,7 @@ export default function MergePDFTool() {
         <div style={{ background: "#ffffff", borderRadius: 8, padding: 20, boxShadow: "0px 8px 24px rgba(24,28,30,0.06)" }}>
           <div style={{ display: "flex", alignItems: "center", justifyContent: "space-between", marginBottom: 16 }}>
             <p style={{ color: "#4a5568", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
-              {files.length} file{files.length > 1 ? "s" : ""} — drag to reorder
+              {files.length} file{files.length > 1 ? "s" : ""} — use the arrows to change the order
             </p>
             <button onClick={reset} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}>
               Clear all
@@ -178,10 +177,10 @@ export default function MergePDFTool() {
                 padding: "10px 12px",
               }}>
                 <div style={{ display: "flex", flexDirection: "column", gap: 2 }}>
-                  <button onClick={() => moveUp(i)} style={{ background: "none", border: "none", cursor: i === 0 ? "default" : "pointer", opacity: i === 0 ? 0.3 : 1, padding: 0, lineHeight: 1 }}>
+                  <button aria-label={"Move " + f.name + " up"} onClick={() => moveUp(i)} style={{ background: "none", border: "none", cursor: i === 0 ? "default" : "pointer", opacity: i === 0 ? 0.3 : 1, padding: 8, lineHeight: 1 }}>
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 9V3M3 6l3-3 3 3" stroke="#4a5568" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </button>
-                  <button onClick={() => moveDown(i)} style={{ background: "none", border: "none", cursor: i === files.length - 1 ? "default" : "pointer", opacity: i === files.length - 1 ? 0.3 : 1, padding: 0, lineHeight: 1 }}>
+                  <button aria-label={"Move " + f.name + " down"} onClick={() => moveDown(i)} style={{ background: "none", border: "none", cursor: i === files.length - 1 ? "default" : "pointer", opacity: i === files.length - 1 ? 0.3 : 1, padding: 8, lineHeight: 1 }}>
                     <svg width="12" height="12" viewBox="0 0 12 12" fill="none"><path d="M6 3v6M3 6l3 3 3-3" stroke="#4a5568" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round"/></svg>
                   </button>
                 </div>

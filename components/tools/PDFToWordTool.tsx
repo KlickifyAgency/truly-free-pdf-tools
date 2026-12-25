@@ -1,6 +1,9 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { isPdf, saveBlob } from "@/lib/pdfFile";
+import { pageParagraphs, type TextItem } from "@/lib/pdfText";
+import { zip } from "@/lib/zip";
 
 interface FileState {
   file: File;
@@ -14,130 +17,29 @@ function formatBytes(bytes: number): string {
   return (bytes / (1024 * 1024)).toFixed(2) + " MB";
 }
 
-const CRC_TABLE = new Uint32Array(256).map((_, n) => {
-  let c = n;
-  for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
-  return c;
-});
+const XML = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>';
 
-function crc32(data: Uint8Array): number {
-  let c = 0xffffffff;
-  for (const byte of data) c = CRC_TABLE[(c ^ byte) & 0xff] ^ (c >>> 8);
-  return (c ^ 0xffffffff) >>> 0;
-}
-
-function textToDocx(text: string, filename: string): Blob {
-  const escaped = text
+function paragraphXml(text: string): string {
+  const runs = text
     // Control characters are illegal in XML: Word refuses the whole file.
-    .replace(/[\x00-\x08\x0B\x0C\x0E-\x1F\uFFFE\uFFFF]/g, "")
+    .replace(/[\x00-\x08\x0A-\x1F\uFFFE\uFFFF]/g, "")
     .replace(/&/g, "&amp;")
     .replace(/</g, "&lt;")
-    .replace(/>/g, "&gt;");
+    .replace(/>/g, "&gt;")
+    .split("\t")
+    .map(t => `<w:t xml:space="preserve">${t}</w:t>`)
+    .join("<w:tab/>");
+  return `<w:p><w:r>${runs}</w:r></w:p>`;
+}
 
-  const paragraphs = escaped
-    .split("\n")
-    .map(line => line.trim())
-    .map(line => "<w:p><w:r><w:t xml:space=\"preserve\">" + (line || " ") + "</w:t></w:r></w:p>")
-    .join("");
-
-  const docxml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-    + '<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main">'
-    + "<w:body>" + paragraphs + "</w:body></w:document>";
-
-  const relsxml = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-    + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'
-    + '<Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/>'
-    + "</Relationships>";
-
-  const contenttypes = '<?xml version="1.0" encoding="UTF-8" standalone="yes"?>'
-    + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types">'
-    + '<Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/>'
-    + '<Default Extension="xml" ContentType="application/xml"/>'
-    + '<Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/>'
-    + "</Types>";
-
+function toDocx(pages: string[][]): Blob {
+  const body = pages.map(p => p.map(paragraphXml).join("")).join('<w:p><w:r><w:br w:type="page"/></w:r></w:p>');
   const enc = new TextEncoder();
-  const docBytes = enc.encode(docxml);
-  const relsBytes = enc.encode(relsxml);
-  const ctBytes = enc.encode(contenttypes);
-
-  function zip(files: { name: string; data: Uint8Array }[]): Uint8Array {
-    const parts: Uint8Array[] = [];
-    const centralDir: Uint8Array[] = [];
-    let offset = 0;
-
-    for (const file of files) {
-      const nameBytes = enc.encode(file.name);
-      const crc = crc32(file.data);
-      const local = new Uint8Array(30 + nameBytes.length + file.data.length);
-      const view = new DataView(local.buffer);
-      view.setUint32(0, 0x04034b50, true);
-      view.setUint16(4, 20, true);
-      view.setUint16(6, 0, true);
-      view.setUint16(8, 0, true);
-      view.setUint16(10, 0, true);
-      view.setUint16(12, 0, true);
-      view.setUint32(14, crc, true);
-      view.setUint32(18, file.data.length, true);
-      view.setUint32(22, file.data.length, true);
-      view.setUint16(26, nameBytes.length, true);
-      view.setUint16(28, 0, true);
-      local.set(nameBytes, 30);
-      local.set(file.data, 30 + nameBytes.length);
-
-      const cd = new Uint8Array(46 + nameBytes.length);
-      const cdv = new DataView(cd.buffer);
-      cdv.setUint32(0, 0x02014b50, true);
-      cdv.setUint16(4, 20, true);
-      cdv.setUint16(6, 20, true);
-      cdv.setUint16(8, 0, true);
-      cdv.setUint16(10, 0, true);
-      cdv.setUint16(12, 0, true);
-      cdv.setUint16(14, 0, true);
-      cdv.setUint32(16, crc, true);
-      cdv.setUint32(20, file.data.length, true);
-      cdv.setUint32(24, file.data.length, true);
-      cdv.setUint16(28, nameBytes.length, true);
-      cdv.setUint16(30, 0, true);
-      cdv.setUint16(32, 0, true);
-      cdv.setUint16(34, 0, true);
-      cdv.setUint16(36, 0, true);
-      cdv.setUint32(38, 0, true);
-      cdv.setUint32(42, offset, true);
-      cd.set(nameBytes, 46);
-
-      parts.push(local);
-      centralDir.push(cd);
-      offset += local.length;
-    }
-
-    const cdSize = centralDir.reduce((s, c) => s + c.length, 0);
-    const eocd = new Uint8Array(22);
-    const ev = new DataView(eocd.buffer);
-    ev.setUint32(0, 0x06054b50, true);
-    ev.setUint16(4, 0, true);
-    ev.setUint16(6, 0, true);
-    ev.setUint16(8, files.length, true);
-    ev.setUint16(10, files.length, true);
-    ev.setUint32(12, cdSize, true);
-    ev.setUint32(16, offset, true);
-    ev.setUint16(20, 0, true);
-
-    const all = [...parts, ...centralDir, eocd];
-    const total = all.reduce((s, a) => s + a.length, 0);
-    const result = new Uint8Array(total);
-    let pos = 0;
-    for (const a of all) { result.set(a, pos); pos += a.length; }
-    return result;
-  }
-
-  const zipBytes = zip([
-    { name: "[Content_Types].xml", data: ctBytes },
-    { name: "_rels/.rels", data: relsBytes },
-    { name: "word/document.xml", data: docBytes },
-  ]);
-
-  return new Blob([zipBytes.buffer as ArrayBuffer], { type: "application/vnd.openxmlformats-officedocument.wordprocessingml.document" });
+  return zip([
+    { name: "[Content_Types].xml", data: enc.encode(XML + '<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>') },
+    { name: "_rels/.rels", data: enc.encode(XML + '<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>') },
+    { name: "word/document.xml", data: enc.encode(XML + `<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>${body}</w:body></w:document>`) },
+  ], "application/vnd.openxmlformats-officedocument.wordprocessingml.document");
 }
 
 export default function PDFToWordTool() {
@@ -149,7 +51,7 @@ export default function PDFToWordTool() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback((file: File) => {
-    if (file.type !== "application/pdf") {
+    if (!isPdf(file)) {
       setError("Only PDF files are supported.");
       return;
     }
@@ -174,37 +76,27 @@ export default function PDFToWordTool() {
       pdfjsLib.GlobalWorkerOptions.workerSrc = new URL("pdfjs-dist/legacy/build/pdf.worker.mjs", import.meta.url).toString();
       const buf = await fileState.file.arrayBuffer();
       const pdf = await pdfjsLib.getDocument({ data: buf }).promise;
-      let fullText = "";
+      const pages: string[][] = [];
       for (let i = 1; i <= pdf.numPages; i++) {
-        const page = await pdf.getPage(i);
-        const content = await page.getTextContent();
-        const pageText = content.items
-          .map((item: unknown) => (item as { str: string }).str)
-          .join(" ");
-        fullText += pageText + "\n\n";
+        const content = await (await pdf.getPage(i)).getTextContent();
+        pages.push(pageParagraphs(content.items.filter(item => "str" in item) as TextItem[]));
       }
-      if (!fullText.trim()) {
-        setError("No text found. This PDF may be scanned or image-based.");
-        setProcessing(false);
+      if (!pages.some(p => p.length)) {
+        setError("No text found. This PDF is probably a scan. This tool has no OCR, so it cannot read text inside images.");
         return;
       }
-      const blob = textToDocx(fullText, fileState.name);
-      setResultBlob(blob);
-    } catch {
-      setError("Could not convert this PDF. It may be corrupted or encrypted.");
+      setResultBlob(toDocx(pages));
+    } catch (e) {
+      setError(e instanceof Error && e.name === "PasswordException"
+        ? "This PDF is password protected. Remove the password first, then convert it."
+        : "Could not convert this PDF. It may be damaged.");
     } finally {
       setProcessing(false);
     }
   };
 
   const download = () => {
-    if (!resultBlob || !fileState) return;
-    const url = URL.createObjectURL(resultBlob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileState.name.replace(".pdf", ".docx");
-    a.click();
-    URL.revokeObjectURL(url);
+    if (resultBlob && fileState) saveBlob(resultBlob, fileState.name.replace(/\.pdf$/i, "") + ".docx");
   };
 
   const reset = () => {
@@ -222,6 +114,10 @@ export default function PDFToWordTool() {
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onClick={() => inputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          aria-label="Choose a PDF file"
+          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
           className="cursor-pointer rounded-md transition-all duration-150"
           style={{
             background: dragging ? "rgba(0,88,195,0.06)" : "#ffffff",
@@ -230,7 +126,7 @@ export default function PDFToWordTool() {
             textAlign: "center",
           }}
         >
-          <input ref={inputRef} type="file" accept="application/pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} className="hidden" />
+          <input ref={inputRef} type="file" accept="application/pdf,.pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} onClick={e => e.stopPropagation()} className="hidden" />
           <div style={{ marginBottom: 12 }}>
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: "0 auto" }}>
               <rect width="40" height="40" rx="8" fill="rgba(0,88,195,0.08)"/>

@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback, useEffect } from "react";
+import { isPdf, saveBlob } from "@/lib/pdfFile";
 import { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFStream, decodePDFRawStream } from "pdf-lib";
 
 type CompressionLevel = "low" | "medium" | "high";
@@ -23,6 +24,7 @@ const FACTS = [
 
 const ENCRYPTED_ERROR = "This PDF is password protected. Remove the password first, then compress it here.";
 const MIN_IMAGE_BYTES = 10 * 1024;
+const MAX_IMAGE_MODE_PAGES = 100;
 const key = PDFName.of;
 const RAW_FILTERS = ["FlateDecode", "LZWDecode", "ASCII85Decode", "ASCIIHexDecode", "RunLengthDecode"].map(key);
 
@@ -316,7 +318,7 @@ export default function CompressPDFTool() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback((file: File) => {
-    if (file.type !== "application/pdf") { setError("Only PDF files are supported."); return; }
+    if (!isPdf(file)) { setError("Only PDF files are supported."); return; }
     setError(null); setResult(null);
     setFileState({ file, name: file.name, originalSize: file.size });
   }, []);
@@ -375,9 +377,12 @@ export default function CompressPDFTool() {
 
         const pdfJsDoc = await pdfjsLib.getDocument({ data: new Uint8Array(arrayBuffer), verbosity: 0 }).promise;
         const numPages = pdfJsDoc.numPages;
-        // Con 5, cualquier escaneo de mas de 5 paginas salia sin comprimir.
-        const MAX_CANVAS_PAGES = 100;
-        const pagesToRender = Math.min(numPages, MAX_CANVAS_PAGES);
+        if (numPages > MAX_IMAGE_MODE_PAGES) {
+          console.warn = originalWarn;
+          setError(`Image mode works on PDFs of up to ${MAX_IMAGE_MODE_PAGES} pages, and this one has ${numPages}. Turn image mode off, or split the PDF first.`);
+          return;
+        }
+        const pagesToRender = numPages;
         setTotalPages(pagesToRender);
 
         const outDoc = await PDFDocument.create();
@@ -402,9 +407,7 @@ export default function CompressPDFTool() {
 
         console.warn = originalWarn;
 
-        // Solo si cubre TODAS las paginas: con numPages > MAX_CANVAS_PAGES
-        // el resultado rasterizado traia solo las primeras 5 y se entregaba
-        // igual (PDF de 8 paginas -> 5, verificado en produccion 2026-09-18).
+        // Only if every page rendered: a partial result once shipped an 8-page PDF with 5 pages.
         if (pagesRendered === numPages) {
           const canvasBytes = await outDoc.save({ useObjectStreams: true });
           if (canvasBytes.byteLength < bestSize) { bestBytes = canvasBytes; bestSize = canvasBytes.byteLength; rasterized = true; }
@@ -416,7 +419,7 @@ export default function CompressPDFTool() {
       if (bestSize >= fileState.originalSize) {
         setError(imageMode
           ? "This PDF is already fully optimized and cannot be reduced further."
-          : "This PDF has little left to compress while keeping its text selectable. Maximum compression (image mode) may reduce it further.");
+          : "This PDF has little left to compress while keeping its text selectable. Tick maximum compression (image mode) below to try harder.");
         return;
       }
 
@@ -430,13 +433,7 @@ export default function CompressPDFTool() {
   };
 
   const download = () => {
-    if (!result || !fileState) return;
-    const url = URL.createObjectURL(result.blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileState.name.replace(".pdf", "-compressed.pdf");
-    a.click();
-    URL.revokeObjectURL(url);
+    if (result && fileState) saveBlob(result.blob, fileState.name.replace(/\.pdf$/i, "") + "-compressed.pdf");
   };
 
   const reset = () => {
@@ -453,10 +450,14 @@ export default function CompressPDFTool() {
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onClick={() => inputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          aria-label="Choose a PDF file"
+          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
           className="cursor-pointer rounded-md transition-all duration-150"
           style={{ background: dragging ? "rgba(0,88,195,0.06)" : "#ffffff", border: "2px dashed " + (dragging ? "#0058c3" : "rgba(74,85,104,0.25)"), padding: "56px 32px", textAlign: "center" }}
         >
-          <input ref={inputRef} type="file" accept="application/pdf" onChange={onInputChange} className="hidden" />
+          <input ref={inputRef} type="file" accept="application/pdf,.pdf" onChange={onInputChange} onClick={e => e.stopPropagation()} className="hidden" />
           <div style={{ marginBottom: 12 }}>
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" style={{ margin: "0 auto" }}>
               <rect width="40" height="40" rx="8" fill="rgba(0,88,195,0.08)"/>
@@ -477,7 +478,7 @@ export default function CompressPDFTool() {
         </div>
       )}
 
-      {fileState && !result && !error && (
+      {fileState && !result && (
         <div style={{ background: "#ffffff", borderRadius: 8, boxShadow: "0px 8px 24px rgba(24,28,30,0.06)", overflow: "hidden" }}>
           {processing ? (
             <ScanLoader realProgress={realProgress} currentPage={currentPage} totalPages={totalPages} unit={imageMode ? "Page" : "Image"} />

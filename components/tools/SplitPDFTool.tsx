@@ -2,11 +2,19 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
+import { isPdf, openPdf, saveBlob } from "@/lib/pdfFile";
+import { zip } from "@/lib/zip";
 
 interface FileState {
   file: File;
   name: string;
   pageCount: number;
+}
+
+interface Part {
+  name: string;
+  label: string;
+  bytes: Uint8Array;
 }
 
 function formatBytes(bytes: number): string {
@@ -19,15 +27,16 @@ function parseRanges(input: string, total: number): number[][] | null {
   const ranges: number[][] = [];
   const parts = input.split(",").map(s => s.trim()).filter(Boolean);
   for (const part of parts) {
+    if (!/^\d+(\s*-\s*\d+)?$/.test(part)) return null;
     if (part.includes("-")) {
       const [a, b] = part.split("-").map(s => parseInt(s.trim(), 10));
-      if (isNaN(a) || isNaN(b) || a < 1 || b > total || a > b) return null;
+      if (a < 1 || b > total || a > b) return null;
       const pages = [];
       for (let i = a; i <= b; i++) pages.push(i - 1);
       ranges.push(pages);
     } else {
       const n = parseInt(part, 10);
-      if (isNaN(n) || n < 1 || n > total) return null;
+      if (n < 1 || n > total) return null;
       ranges.push([n - 1]);
     }
   }
@@ -39,23 +48,26 @@ export default function SplitPDFTool() {
   const [rangeInput, setRangeInput] = useState("");
   const [splitMode, setSplitMode] = useState<"all" | "range">("all");
   const [processing, setProcessing] = useState(false);
-  const [results, setResults] = useState<Blob[]>([]);
+  const [results, setResults] = useState<Part[]>([]);
   const [dragging, setDragging] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
-  const originalBufRef = useRef<ArrayBuffer | null>(null);
+  const docRef = useRef<PDFDocument | null>(null);
 
   const handleFile = useCallback(async (file: File) => {
-    if (file.type !== "application/pdf") {
+    if (!isPdf(file)) {
       setError("Only PDF files are supported.");
       return;
     }
     setError(null);
     setResults([]);
-    const buf = await file.arrayBuffer();
-    originalBufRef.current = buf;
-    const doc = await PDFDocument.load(buf, { ignoreEncryption: true });
-    setFileState({ file, name: file.name, pageCount: doc.getPageCount() });
+    try {
+      const doc = await openPdf(await file.arrayBuffer(), file.name);
+      docRef.current = doc;
+      setFileState({ file, name: file.name, pageCount: doc.getPageCount() });
+    } catch (e) {
+      setError(e instanceof Error ? e.message : "Could not read this PDF.");
+    }
   }, []);
 
   const onDrop = useCallback((e: React.DragEvent) => {
@@ -66,57 +78,39 @@ export default function SplitPDFTool() {
   }, [handleFile]);
 
   const split = async () => {
-    if (!fileState || !originalBufRef.current) return;
+    if (!fileState || !docRef.current) return;
+    const ranges = splitMode === "all"
+      ? Array.from({ length: fileState.pageCount }, (_, i) => [i])
+      : parseRanges(rangeInput, fileState.pageCount);
+    if (!ranges) {
+      setError("Invalid page range. Use format: 1-3, 5, 7-9. This PDF has " + fileState.pageCount + " pages.");
+      return;
+    }
     setProcessing(true);
     setError(null);
     try {
-      const buf = originalBufRef.current;
-      const blobs: Blob[] = [];
-
-      if (splitMode === "all") {
-        for (let i = 0; i < fileState.pageCount; i++) {
-          const src = await PDFDocument.load(buf, { ignoreEncryption: true });
-          const out = await PDFDocument.create();
-          const [page] = await out.copyPages(src, [i]);
-          out.addPage(page);
-          const bytes = await out.save();
-          blobs.push(new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" }));
-        }
-      } else {
-        const ranges = parseRanges(rangeInput, fileState.pageCount);
-        if (!ranges) {
-          setError("Invalid page range. Use format: 1-3, 5, 7-9");
-          setProcessing(false);
-          return;
-        }
-        for (const pages of ranges) {
-          const src = await PDFDocument.load(buf, { ignoreEncryption: true });
-          const out = await PDFDocument.create();
-          const copied = await out.copyPages(src, pages);
-          copied.forEach(p => out.addPage(p));
-          const bytes = await out.save();
-          blobs.push(new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" }));
-        }
+      const base = fileState.name.replace(/\.pdf$/i, "") || "split";
+      const parts: Part[] = [];
+      for (const pages of ranges) {
+        const out = await PDFDocument.create();
+        (await out.copyPages(docRef.current, pages)).forEach(p => out.addPage(p));
+        const [first, last] = [pages[0] + 1, pages[pages.length - 1] + 1];
+        const label = first === last ? "page " + first : "pages " + first + "-" + last;
+        // The number keeps names unique when the same range is typed twice.
+        parts.push({ name: `${base}-${String(parts.length + 1).padStart(String(ranges.length).length, "0")}-${label.replace(" ", "-")}.pdf`, label, bytes: await out.save() });
       }
-      setResults(blobs);
+      setResults(parts);
     } catch {
-      setError("Could not split this PDF. It may be corrupted.");
+      setError("Could not split this PDF. It may be damaged or too large for this device.");
     } finally {
       setProcessing(false);
     }
   };
 
-  const downloadOne = (blob: Blob, index: number) => {
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = (fileState?.name.replace(".pdf", "") || "split") + "-part" + (index + 1) + ".pdf";
-    a.click();
-    URL.revokeObjectURL(url);
-  };
+  const downloadOne = (part: Part) => saveBlob(new Blob([part.bytes as BlobPart], { type: "application/pdf" }), part.name);
 
   const downloadAll = () => {
-    results.forEach((blob, i) => downloadOne(blob, i));
+    saveBlob(zip(results.map(p => ({ name: p.name, data: p.bytes })), "application/zip"), (fileState?.name.replace(/\.pdf$/i, "") || "split") + "-split.zip");
   };
 
   const reset = () => {
@@ -124,7 +118,7 @@ export default function SplitPDFTool() {
     setResults([]);
     setError(null);
     setRangeInput("");
-    originalBufRef.current = null;
+    docRef.current = null;
     if (inputRef.current) inputRef.current.value = "";
   };
 
@@ -136,6 +130,10 @@ export default function SplitPDFTool() {
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onClick={() => inputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          aria-label="Choose a PDF file"
+          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
           className="cursor-pointer rounded-md transition-all duration-150"
           style={{
             background: dragging ? "rgba(0,88,195,0.06)" : "#ffffff",
@@ -144,7 +142,7 @@ export default function SplitPDFTool() {
             textAlign: "center",
           }}
         >
-          <input ref={inputRef} type="file" accept="application/pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} className="hidden" />
+          <input ref={inputRef} type="file" accept="application/pdf,.pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} onClick={e => e.stopPropagation()} className="hidden" />
           <div style={{ marginBottom: 12 }}>
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: "0 auto" }}>
               <rect width="40" height="40" rx="8" fill="rgba(0,88,195,0.08)"/>
@@ -200,6 +198,7 @@ export default function SplitPDFTool() {
                   type="text"
                   value={rangeInput}
                   onChange={e => setRangeInput(e.target.value)}
+                  aria-label="Page ranges"
                   placeholder="e.g. 1-3, 5, 7-9"
                   style={{
                     width: "100%", padding: "10px 12px", borderRadius: 6,
@@ -236,12 +235,12 @@ export default function SplitPDFTool() {
           </div>
 
           <div style={{ display: "flex", flexDirection: "column", gap: 8, marginBottom: 16 }}>
-            {results.map((blob, i) => (
+            {results.map((part, i) => (
               <div key={i} style={{ display: "flex", alignItems: "center", justifyContent: "space-between", background: "#f7fafc", borderRadius: 6, padding: "10px 14px" }}>
                 <p style={{ color: "#181c1e", fontSize: 13, fontWeight: 500 }}>
-                  Part {i + 1} — {formatBytes(blob.size)}
+                  {part.label.charAt(0).toUpperCase() + part.label.slice(1)} · {formatBytes(part.bytes.length)}
                 </p>
-                <button onClick={() => downloadOne(blob, i)} className="btn-secondary" style={{ fontSize: 12, padding: "6px 14px", cursor: "pointer" }}>
+                <button onClick={() => downloadOne(part)} className="btn-secondary" style={{ fontSize: 12, padding: "6px 14px", cursor: "pointer" }}>
                   Download
                 </button>
               </div>
@@ -250,7 +249,7 @@ export default function SplitPDFTool() {
 
           {results.length > 1 && (
             <button onClick={downloadAll} className="btn-primary" style={{ width: "100%", padding: "14px 0", fontSize: 15, border: "none", cursor: "pointer", marginBottom: 12 }}>
-              Download All
+              Download All (ZIP)
             </button>
           )}
 

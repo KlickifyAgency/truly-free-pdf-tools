@@ -1,6 +1,7 @@
 "use client";
 
 import { useState, useRef, useCallback } from "react";
+import { isPdf, saveBlob } from "@/lib/pdfFile";
 
 interface FileState {
   file: File;
@@ -45,7 +46,7 @@ export default function RemovePasswordTool() {
   const inputRef = useRef<HTMLInputElement>(null);
 
   const handleFile = useCallback((file: File) => {
-    if (file.type !== "application/pdf") {
+    if (!isPdf(file)) {
       setError("Only PDF files are supported.");
       return;
     }
@@ -94,13 +95,7 @@ export default function RemovePasswordTool() {
   };
 
   const download = () => {
-    if (!resultBlob || !fileState) return;
-    const url = URL.createObjectURL(resultBlob);
-    const a = document.createElement("a");
-    a.href = url;
-    a.download = fileState.name.replace(".pdf", "-unlocked.pdf");
-    a.click();
-    URL.revokeObjectURL(url);
+    if (resultBlob && fileState) saveBlob(resultBlob, fileState.name.replace(/\.pdf$/i, "") + "-unlocked.pdf");
   };
 
   const reset = () => {
@@ -119,6 +114,10 @@ export default function RemovePasswordTool() {
           onDragOver={(e) => { e.preventDefault(); setDragging(true); }}
           onDragLeave={() => setDragging(false)}
           onClick={() => inputRef.current?.click()}
+          role="button"
+          tabIndex={0}
+          aria-label="Choose a PDF file"
+          onKeyDown={e => { if (e.key === "Enter" || e.key === " ") { e.preventDefault(); inputRef.current?.click(); } }}
           className="cursor-pointer rounded-md transition-all duration-150"
           style={{
             background: dragging ? "rgba(0,88,195,0.06)" : "#ffffff",
@@ -127,7 +126,7 @@ export default function RemovePasswordTool() {
             textAlign: "center",
           }}
         >
-          <input ref={inputRef} type="file" accept="application/pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} className="hidden" />
+          <input ref={inputRef} type="file" accept="application/pdf,.pdf" onChange={e => { if (e.target.files?.[0]) handleFile(e.target.files[0]); }} onClick={e => e.stopPropagation()} className="hidden" />
           <div style={{ marginBottom: 12 }}>
             <svg width="40" height="40" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg" style={{ margin: "0 auto" }}>
               <rect width="40" height="40" rx="8" fill="rgba(0,88,195,0.08)"/>
