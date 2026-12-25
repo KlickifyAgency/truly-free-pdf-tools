@@ -136,7 +136,7 @@ export default function RemovePasswordTool() {
             </svg>
           </div>
           <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
-          <p style={{ color: "#718096", fontSize: 13 }}>Works on PDFs locked with a password you know, and on PDFs that block printing, copying, or editing</p>
+          <p style={{ color: "#5a6778", fontSize: 13 }}>Works on PDFs locked with a password you know, and on PDFs that block printing, copying, or editing</p>
         </div>
       )}
 
@@ -155,10 +155,10 @@ export default function RemovePasswordTool() {
               </div>
               <div>
                 <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 14, marginBottom: 2 }}>{fileState.name}</p>
-                <p style={{ color: "#718096", fontSize: 12 }}>{formatBytes(fileState.size)}</p>
+                <p style={{ color: "#5a6778", fontSize: 12 }}>{formatBytes(fileState.size)}</p>
               </div>
             </div>
-            <button onClick={reset} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
+            <button onClick={reset} style={{ color: "#5a6778", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
           </div>
 
           <label htmlFor="pdf-password" style={{ display: "block", color: "#181c1e", fontWeight: 600, fontSize: 13, marginBottom: 6 }}>PDF password</label>
@@ -171,7 +171,7 @@ export default function RemovePasswordTool() {
             onKeyDown={e => { if (e.key === "Enter" && !processing) unlock(); }}
             style={{ width: "100%", padding: "10px 12px", fontSize: 14, border: "1px solid rgba(74,85,104,0.25)", borderRadius: 6, marginBottom: 6 }}
           />
-          <p style={{ color: "#718096", fontSize: 12, marginBottom: 16 }}>Leave blank if the PDF opens without a password and only blocks printing, copying, or editing.</p>
+          <p style={{ color: "#5a6778", fontSize: 12, marginBottom: 16 }}>Leave blank if the PDF opens without a password and only blocks printing, copying, or editing.</p>
 
           <button
             onClick={unlock}
@@ -203,11 +203,11 @@ export default function RemovePasswordTool() {
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#718096"/>
+          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#5a6778"/>
         </svg>
-        <p style={{ color: "#718096", fontSize: 12 }}>Your files and password never leave your browser. Processed locally.</p>
+        <p style={{ color: "#5a6778", fontSize: 12 }}>Your files and password never leave your browser. Processed locally.</p>
       </div>
-      <p style={{ color: "#718096", fontSize: 12, textAlign: "center", marginTop: -14 }}>Use this tool only on PDFs you own or have permission to unlock.</p>
+      <p style={{ color: "#5a6778", fontSize: 12, textAlign: "center", marginTop: -14 }}>Use this tool only on PDFs you own or have permission to unlock.</p>
     </div>
   );
 }

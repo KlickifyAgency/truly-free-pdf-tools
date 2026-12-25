@@ -38,7 +38,7 @@ export default function CompressPdfWithoutLosingQualityPage() {
     description,
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: url,
   };
   const faqSchema = {
@@ -69,7 +69,7 @@ export default function CompressPdfWithoutLosingQualityPage() {
           { href: "/blog/pdf-compression-for-architects-and-cad-drawings", label: "Compressing CAD Drawings" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
         <p>To compress a PDF without visible quality loss, use a tool that shrinks the images and leaves the text alone, and start at the lightest level. In our <Link href="/compress-pdf">PDF compressor</Link> that is <strong>Low</strong>. Open the result at 100% zoom, check the photos and small print inside images, and only move to a stronger level if the file is still too big.</p>
         <p>"Without losing quality" needs one honest note. Text, fonts, links and vector drawings can come through unchanged. Photos cannot get much smaller without losing some data. What you can do is lose data that does not show at the size people will view the page.</p>
@@ -93,15 +93,15 @@ export default function CompressPdfWithoutLosingQualityPage() {
         <p>The levels differ in two ways: how many pixels an image may keep, and how strongly the JPEG step squeezes it. The first is given in dots per inch (dpi).</p>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
           <table style={tableStyle}>
-            <thead><tr><th scope="col" style={thStyle}>Level</th><th scope="col" style={thStyle}>Image target</th><th scope="col" style={thStyle}>Good for</th><th scope="col" style={thStyle}>Our 4.2 MB photo test file became</th></tr></thead>
+            <thead><tr><th scope="col" style={thStyle}>Level</th><th scope="col" style={thStyle}>Image target</th><th scope="col" style={thStyle}>Good for</th><th scope="col" style={thStyle}>NASA Artemis plan, 36.9 MB, became</th></tr></thead>
             <tbody>
-              <tr><th scope="row" style={rowStyle}>Low</th><td style={tdStyle}>150 dpi</td><td style={tdStyle}>Printing at home or work, portfolios, anything with fine image detail</td><td style={tdStyle}>432 KB</td></tr>
-              <tr><th scope="row" style={rowStyle}>Medium</th><td style={tdStyle}>120 dpi</td><td style={tdStyle}>Reading on a screen, email, most scans</td><td style={tdStyle}>212 KB</td></tr>
-              <tr><th scope="row" style={rowStyle}>High</th><td style={tdStyle}>96 dpi</td><td style={tdStyle}>Upload forms with a strict limit, drafts</td><td style={tdStyle}>118 KB</td></tr>
+              <tr><th scope="row" style={rowStyle}>Low</th><td style={tdStyle}>150 dpi</td><td style={tdStyle}>Printing at home or work, portfolios, anything with fine image detail</td><td style={tdStyle}>16.1 MB</td></tr>
+              <tr><th scope="row" style={rowStyle}>Medium</th><td style={tdStyle}>120 dpi</td><td style={tdStyle}>Reading on a screen, email, most scans</td><td style={tdStyle}>10.5 MB</td></tr>
+              <tr><th scope="row" style={rowStyle}>High</th><td style={tdStyle}>96 dpi</td><td style={tdStyle}>Upload forms with a strict limit, drafts</td><td style={tdStyle}>7.6 MB</td></tr>
             </tbody>
           </table>
         </div>
-        <p>We measured those sizes on November 6, 2026 with a synthetic file made mostly of large photos, so they show a best case. A text-only file in the same check went from 46 KB to 39 KB. Yours will land somewhere else. The full method is in <Link href="/blog/pdf-compression-test-results">our compression test</Link>.</p>
+        <p>That file is a 74-page public report full of photos, so it is close to a best case. In <Link href="/blog/pdf-compression-test-results">our test of 18 public PDFs</Link>, four files did not shrink at all. The test page has every file, every size and the method.</p>
         <p>A quick way to picture dpi: a Letter page is 11 inches tall, so at 150 dpi an image needs at most 1,650 pixels on its long side to fill it. A photo with 4,000 pixels on that side carries detail the page does not need. That surplus is what you can remove without noticing.</p>
         <p>The cap is worked out from the page size, not from the space each photo takes up. A picture that fills a quarter of the page can therefore keep more detail than the number suggests.</p>
 

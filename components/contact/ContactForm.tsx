@@ -12,24 +12,20 @@ export default function ContactForm() {
   const inputStyle = {
     width: "100%",
     padding: "10px 14px",
-    fontSize: 15,
-    fontFamily: "Inter, sans-serif",
+    fontSize: 16,
     letterSpacing: "-0.02em",
     color: "#181c1e",
     background: "#f7fafc",
-    border: "1.5px solid rgba(74,85,104,0.15)",
+    border: "1.5px solid #8492a6",
     borderRadius: 4,
-    outline: "none",
     boxSizing: "border-box" as const,
   }
 
   const labelStyle = {
     display: "block",
-    fontSize: 11,
+    fontSize: 14,
     fontWeight: 600,
-    letterSpacing: "0.08em",
-    color: "#718096",
-    textTransform: "uppercase" as const,
+    color: "#181c1e",
     marginBottom: 8,
   }
 
@@ -50,11 +46,12 @@ export default function ContactForm() {
 
   return (
     <>
-      <div style={{ background: "#ffffff", borderRadius: 8, padding: "36px 36px", boxShadow: "0px 8px 24px rgba(24,28,30,0.06)" }}>
+      <div style={{ background: "#ffffff", borderRadius: 8, padding: "28px 24px", boxShadow: "0px 8px 24px rgba(24,28,30,0.06)" }}>
         <div style={{ display: "flex", flexDirection: "column", gap: 24 }}>
           <div>
-            <label style={labelStyle}>Name</label>
+            <label htmlFor="contact-name" style={labelStyle}>Name</label>
             <input
+              id="contact-name"
               type="text"
               value={name}
               onChange={e => setName(e.target.value)}
@@ -63,8 +60,9 @@ export default function ContactForm() {
             />
           </div>
           <div>
-            <label style={labelStyle}>Email</label>
+            <label htmlFor="contact-email" style={labelStyle}>Email</label>
             <input
+              id="contact-email"
               type="email"
               value={email}
               onChange={e => setEmail(e.target.value)}
@@ -73,21 +71,24 @@ export default function ContactForm() {
             />
           </div>
           <div>
-            <label style={labelStyle}>Subject</label>
+            <label htmlFor="contact-subject" style={labelStyle}>Subject</label>
             <select
+              id="contact-subject"
               value={subject}
               onChange={e => setSubject(e.target.value)}
               style={{ ...inputStyle }}
             >
               <option value="general">General inquiry</option>
               <option value="bug">Bug report</option>
-              <option value="feedback">Feature feedback</option>
+              <option value="feedback">Feedback or idea</option>
+              <option value="correction">Correction to a guide</option>
               <option value="business">Business inquiry</option>
             </select>
           </div>
           <div>
-            <label style={labelStyle}>Message</label>
+            <label htmlFor="contact-message" style={labelStyle}>Message</label>
             <textarea
+              id="contact-message"
               value={message}
               onChange={e => setMessage(e.target.value)}
               placeholder="Describe your issue or question in detail."
@@ -97,7 +98,7 @@ export default function ContactForm() {
           </div>
 
           {error && (
-            <p style={{ fontSize: 13, color: "#dc2626", letterSpacing: "-0.02em", margin: 0 }}>
+            <p role="alert" style={{ fontSize: 14, color: "#b91c1c", letterSpacing: "-0.02em", margin: 0 }}>
               {error}
             </p>
           )}
@@ -107,7 +108,6 @@ export default function ContactForm() {
             style={{
               background: "linear-gradient(135deg, #0058c3, #0070f3)",
               color: "#ffffff",
-              fontFamily: "Inter, sans-serif",
               fontSize: 15,
               fontWeight: 700,
               letterSpacing: "-0.02em",
@@ -118,13 +118,13 @@ export default function ContactForm() {
               width: "100%",
             }}
           >
-            Send Message
+            Open in my email app
           </button>
         </div>
       </div>
 
-      <p style={{ fontSize: 13, color: "#718096", letterSpacing: "-0.02em", marginTop: 20, textAlign: "center" }}>
-        Or email us directly at{" "}
+      <p style={{ fontSize: 13, color: "#5a6778", letterSpacing: "-0.02em", marginTop: 20, textAlign: "center" }}>
+        The button opens your email program with the message ready to send. Nothing happens? Write to{" "}
         <a href="mailto:info@klickifyagency.com" style={{ color: "#0058c3", textDecoration: "none" }}>
           info@klickifyagency.com
         </a>

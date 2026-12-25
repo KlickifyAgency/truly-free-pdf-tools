@@ -26,7 +26,7 @@ export default function WhySmallpdfLimitsFreeUsersPage() {
     description: "Hit the Smallpdf daily limit? See how many free tasks you get, when it resets, why it can show up on a Pro account, and how to finish your file now.",
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: "https://trulyfreetools.com/blog/why-smallpdf-limits-free-users",
   };
   const faqSchema = {
@@ -56,7 +56,7 @@ export default function WhySmallpdfLimitsFreeUsersPage() {
           { href: "/blog/how-to-merge-pdf-free", label: "How to Merge PDFs" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
         <p>If you just hit the Smallpdf daily limit, you have three ways to keep working: finish the job in a tool without a daily cap, wait for the limit to reset (Smallpdf says 24 hours), or start a Pro trial. If you already pay for Pro and still see the message, you are probably signed in with a different email than the one that has the subscription.</p>
         <p>We make one of the free tools mentioned below, so read our suggestions with that in mind. Everything about Smallpdf comes from its own pages, checked December 2026.</p>

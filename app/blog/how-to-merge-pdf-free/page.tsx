@@ -37,7 +37,7 @@ export default function HowToMergePdfFreePage() {
     description,
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: url,
   };
   const faqSchema = {
@@ -68,7 +68,7 @@ export default function HowToMergePdfFreePage() {
           { href: "/blog/pdf-file-size-reducer-guide", label: "PDF Too Large to Email" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
         <p>To merge PDFs for free, open our <Link href="/merge-pdf">Merge PDF tool</Link>, add two or more files, put them in order with the arrows, and click <strong>Merge</strong>. On a Mac you can do it without any website, by dragging pages in Preview. On an iPhone with iOS 26 or later, the Preview app can insert one PDF into another.</p>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>

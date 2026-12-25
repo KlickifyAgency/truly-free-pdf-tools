@@ -37,7 +37,7 @@ export default function HowToSplitPdfFreePage() {
     description,
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: url,
   };
   const faqSchema = {
@@ -68,7 +68,7 @@ export default function HowToSplitPdfFreePage() {
           { href: "/blog/pdf-file-size-reducer-guide", label: "PDF Too Large to Email" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
         <p>To split a PDF into several files, open our <Link href="/split-pdf">Split PDF tool</Link>, type ranges such as <strong>1-3, 5, 7-9</strong>, and download the parts. If you only need <strong>one</strong> range, you may not need any tool: open the PDF in your browser, print it, choose <strong>Save as PDF</strong>, and enter those pages.</p>
 

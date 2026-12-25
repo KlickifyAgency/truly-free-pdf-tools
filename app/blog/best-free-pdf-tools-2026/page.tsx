@@ -27,7 +27,7 @@ export default function BestFreePdfTools2026Page() {
     description: "Smallpdf, iLovePDF, Adobe Acrobat online, Sejda, PDF24, Preview and our own tools compared: free limits, uploads, prices and which one fits your job.",
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: "https://trulyfreetools.com/blog/best-free-pdf-tools-2026",
   };
   const faqSchema = {
@@ -58,7 +58,7 @@ export default function BestFreePdfTools2026Page() {
           { href: "/blog/herramientas-pdf-gratis", label: "Herramientas PDF gratis (ES)" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
         <p>There is no single best free PDF tool. For the widest set of free features, use PDF24. On a Mac, try Preview first, because you already have it. To compress, merge or split without uploading the file, use our tools. For editing existing text a few times, use Sejda.</p>
         <p><strong>We make one of the tools in this comparison</strong> (Truly Free PDF Tools, the site you are on). To keep it fair, the limits and prices below come from each company's own pages, checked December 2026. We did not score output quality, and we say where ours is the wrong choice.</p>

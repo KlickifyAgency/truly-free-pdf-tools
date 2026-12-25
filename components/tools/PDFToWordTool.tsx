@@ -135,7 +135,7 @@ export default function PDFToWordTool() {
             </svg>
           </div>
           <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
-          <p style={{ color: "#718096", fontSize: 13 }}>Text-based PDFs only — not for scanned documents</p>
+          <p style={{ color: "#5a6778", fontSize: 13 }}>Text-based PDFs only — not for scanned documents</p>
         </div>
       )}
 
@@ -154,10 +154,10 @@ export default function PDFToWordTool() {
               </div>
               <div>
                 <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 14, marginBottom: 2 }}>{fileState.name}</p>
-                <p style={{ color: "#718096", fontSize: 12 }}>{formatBytes(fileState.size)}</p>
+                <p style={{ color: "#5a6778", fontSize: 12 }}>{formatBytes(fileState.size)}</p>
               </div>
             </div>
-            <button onClick={reset} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
+            <button onClick={reset} style={{ color: "#5a6778", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
           </div>
           <button
             onClick={convert}
@@ -189,9 +189,9 @@ export default function PDFToWordTool() {
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#718096"/>
+          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#5a6778"/>
         </svg>
-        <p style={{ color: "#718096", fontSize: 12 }}>Your files never leave your browser. Processed locally.</p>
+        <p style={{ color: "#5a6778", fontSize: 12 }}>Your files never leave your browser. Processed locally.</p>
       </div>
     </div>
   );

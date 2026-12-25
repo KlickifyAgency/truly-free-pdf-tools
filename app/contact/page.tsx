@@ -1,27 +1,24 @@
 import type { Metadata } from "next"
+import Link from "next/link"
 import ContactForm from "@/components/contact/ContactForm"
 
 export const metadata: Metadata = {
-  title: "Contact — Truly Free PDF Tools",
-  description: "Get in touch with the Truly Free PDF Tools team. Bug reports, feedback, and business inquiries welcome.",
+  title: "Contact and Feedback | Truly Free PDF Tools",
+  description: "Report a bug, correct a guide or ask a question. The form opens a message in your email program, or write to info@klickifyagency.com.",
   alternates: { canonical: "https://trulyfreetools.com/contact" },
 }
 
 export default function ContactPage() {
   return (
-    <main style={{ background: "#f7fafc", minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
-      <section style={{ maxWidth: 560, margin: "0 auto", padding: "80px 24px 80px" }}>
-        <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: 16 }}>
-          Support
-        </p>
-        <h1 style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-0.03em", color: "#181c1e", lineHeight: 1.15, marginBottom: 12 }}>
-          Contact
-        </h1>
-        <p style={{ fontSize: 16, color: "#4a5568", letterSpacing: "-0.02em", marginBottom: 40, lineHeight: 1.6 }}>
-          Bug reports, business inquiries, or feedback. We read everything.
-        </p>
+    <main style={{ background: "#f7fafc", padding: "64px 24px 0" }}>
+      <div style={{ maxWidth: 560, margin: "0 auto" }}>
+        <h1 style={{ fontSize: "clamp(28px, 6vw, 36px)", fontWeight: 700, letterSpacing: "-0.03em", color: "#181c1e", lineHeight: 1.15, margin: "0 0 14px" }}>Contact</h1>
+        <div className="article-body" style={{ marginBottom: 28 }}>
+          <p>Report a bug, point out a mistake in a guide, or tell us what is missing. We usually answer within two days.</p>
+          <p>For a bug, include the tool, your browser and device, and the exact message you saw. Please do not attach private documents. Many problems are already covered on the <Link href="/help">help page</Link>.</p>
+        </div>
         <ContactForm />
-      </section>
+      </div>
     </main>
   )
 }

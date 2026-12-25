@@ -146,7 +146,7 @@ export default function MergePDFTool() {
         <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>
           Drop PDFs here or click to upload
         </p>
-        <p style={{ color: "#718096", fontSize: 13 }}>Select multiple files — order them below</p>
+        <p style={{ color: "#5a6778", fontSize: 13 }}>Select multiple files — order them below</p>
       </div>
 
       {error && (
@@ -161,7 +161,7 @@ export default function MergePDFTool() {
             <p style={{ color: "#4a5568", fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase" }}>
               {files.length} file{files.length > 1 ? "s" : ""} — use the arrows to change the order
             </p>
-            <button onClick={reset} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}>
+            <button onClick={reset} style={{ color: "#5a6778", fontSize: 12, background: "none", border: "none", cursor: "pointer" }}>
               Clear all
             </button>
           </div>
@@ -189,9 +189,9 @@ export default function MergePDFTool() {
                 </div>
                 <div style={{ flex: 1, minWidth: 0 }}>
                   <p style={{ color: "#181c1e", fontSize: 13, fontWeight: 600, overflow: "hidden", textOverflow: "ellipsis", whiteSpace: "nowrap" }}>{f.name}</p>
-                  <p style={{ color: "#718096", fontSize: 11 }}>{formatBytes(f.size)}</p>
+                  <p style={{ color: "#5a6778", fontSize: 11 }}>{formatBytes(f.size)}</p>
                 </div>
-                <button onClick={() => removeFile(f.id)} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>
+                <button onClick={() => removeFile(f.id)} style={{ color: "#5a6778", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>
                   Remove
                 </button>
               </div>
@@ -236,9 +236,9 @@ export default function MergePDFTool() {
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
         <svg width="13" height="13" viewBox="0 0 13 13" fill="none" xmlns="http://www.w3.org/2000/svg">
-          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#718096"/>
+          <path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#5a6778"/>
         </svg>
-        <p style={{ color: "#718096", fontSize: 12 }}>Your files never leave your browser. Processed locally.</p>
+        <p style={{ color: "#5a6778", fontSize: 12 }}>Your files never leave your browser. Processed locally.</p>
       </div>
     </div>
   );

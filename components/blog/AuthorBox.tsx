@@ -25,7 +25,7 @@ export default function AuthorBox() {
           fontSize: "10px",
           fontWeight: 600,
           letterSpacing: "0.08em",
-          color: "#718096",
+          color: "#5a6778",
           textTransform: "uppercase",
           marginBottom: "4px",
         }}>
@@ -47,7 +47,7 @@ export default function AuthorBox() {
           marginBottom: "8px",
           letterSpacing: "-0.01em",
         }}>
-          Founder, Klickify Agency —{" "}
+          Founder, Klickify Agency ·{" "}
           <a
             href="https://www.linkedin.com/in/george-smith-832113217/"
             target="_blank"
@@ -63,7 +63,7 @@ export default function AuthorBox() {
           lineHeight: "1.6",
           letterSpacing: "-0.01em",
         }}>
-          George builds free web tools that respect user privacy. Creator of TrulyFreeTools.com — PDF utilities that process files locally in your browser, with no uploads, no accounts, and no paywalls.
+          George runs Truly Free PDF Tools, five free PDF tools that work inside your browser without uploading your files.
         </div>
       </div>
     </div>

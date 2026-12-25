@@ -29,7 +29,7 @@ export default function Navbar() {
         .nav-desktop { display: flex; }
         .nav-hamburger { display: none; }
         .nav-mobile-menu { display: none; }
-        @media (max-width: 640px) {
+        @media (max-width: 780px) {
           .nav-desktop { display: none; }
           .nav-hamburger { display: flex; }
           .nav-mobile-menu { display: block; }
@@ -48,26 +48,26 @@ export default function Navbar() {
         <Link href="/" style={{ textDecoration: "none", display: "flex", alignItems: "center" }}>
           <Image
             src="/logo.png"
-            alt="TrulyFree PDF Tools"
-            width={180}
-            height={48}
-            style={{ objectFit: "contain" }}
+            alt="Truly Free PDF Tools, home"
+            width={903}
+            height={365}
+            style={{ height: 52, width: "auto" }}
             priority
           />
         </Link>
 
         {/* Desktop nav */}
-        <nav className="nav-desktop" style={{ alignItems: "center", gap: 4 }}>
+        <nav aria-label="Main" className="nav-desktop" style={{ alignItems: "center", gap: 4 }}>
           {navLinks.map((item) => (
             <Link
               key={item.href}
               href={item.href}
               style={{
                 color: "#4a5568",
-                fontSize: 13,
+                fontSize: 14,
                 fontWeight: 500,
                 textDecoration: "none",
-                padding: "6px 10px",
+                padding: "8px 10px",
                 borderRadius: 6,
               }}
             >
@@ -80,12 +80,14 @@ export default function Navbar() {
         <button
           className="nav-hamburger"
           onClick={() => setOpen(!open)}
-          aria-label="Toggle menu"
+          aria-label={open ? "Close menu" : "Open menu"}
+          aria-expanded={open}
+          aria-controls="mobile-menu"
           style={{
             background: "none",
             border: "none",
             cursor: "pointer",
-            padding: 8,
+            padding: 12,
             flexDirection: "column",
             gap: 5,
           }}
@@ -98,7 +100,7 @@ export default function Navbar() {
 
       {/* Mobile menu */}
       {open && (
-        <div className="nav-mobile-menu" style={{
+        <nav id="mobile-menu" aria-label="Main" className="nav-mobile-menu" style={{
           background: "#ffffff",
           borderTop: "1px solid rgba(74,85,104,0.10)",
           padding: "8px 0 16px",
@@ -120,7 +122,7 @@ export default function Navbar() {
               {item.label}
             </Link>
           ))}
-        </div>
+        </nav>
       )}
     </header>
   );

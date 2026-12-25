@@ -334,7 +334,7 @@ function ScanLoader({ realProgress, currentPage, totalPages, unit }: { realProgr
 
       <div style={{ width: "100%", maxWidth: 260 }}>
         <div style={{ display: "flex", justifyContent: "space-between", alignItems: "center", marginBottom: 8 }}>
-          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase" }}>
+          <span style={{ fontSize: 11, fontWeight: 700, letterSpacing: "0.08em", color: "#5a6778", textTransform: "uppercase" }}>
             {totalPages > 0 ? `${unit} ${Math.min(currentPage, totalPages)} of ${totalPages}` : "Initializing..."}
           </span>
           <span style={{ fontSize: 12, fontWeight: 700, color: "#0058c3" }}>{displayProgress}%</span>
@@ -524,7 +524,7 @@ export default function CompressPDFTool() {
             </svg>
           </div>
           <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
-          <p style={{ color: "#718096", fontSize: 13 }}>PDF files only</p>
+          <p style={{ color: "#5a6778", fontSize: 13 }}>PDF files only</p>
         </div>
       )}
 
@@ -549,10 +549,10 @@ export default function CompressPDFTool() {
                   </div>
                   <div>
                     <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 14, marginBottom: 2 }}>{fileState.name}</p>
-                    <p style={{ color: "#718096", fontSize: 12 }}>{formatBytes(fileState.originalSize)}</p>
+                    <p style={{ color: "#5a6778", fontSize: 12 }}>{formatBytes(fileState.originalSize)}</p>
                   </div>
                 </div>
-                <button onClick={reset} style={{ color: "#718096", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
+                <button onClick={reset} style={{ color: "#5a6778", fontSize: 12, background: "none", border: "none", cursor: "pointer", padding: 4 }}>Remove</button>
               </div>
 
               <div style={{ marginBottom: 20 }}>
@@ -564,7 +564,7 @@ export default function CompressPDFTool() {
                     </button>
                   ))}
                 </div>
-                <p style={{ color: "#718096", fontSize: 12, marginTop: 8 }}>{LEVELS[level].label}</p>
+                <p style={{ color: "#5a6778", fontSize: 12, marginTop: 8 }}>{LEVELS[level].label}</p>
               </div>
 
               <label style={{ display: "flex", alignItems: "flex-start", gap: 8, marginBottom: 20, cursor: "pointer" }}>
@@ -593,7 +593,7 @@ export default function CompressPDFTool() {
           <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr 1fr", gap: 12, marginBottom: 20 }}>
             {[{ label: "ORIGINAL", value: formatBytes(result.originalSize) }, { label: "COMPRESSED", value: formatBytes(result.compressedSize) }, { label: "SAVED", value: reductionPct(result.originalSize, result.compressedSize) }].map(({ label, value }) => (
               <div key={label} style={{ background: "#f7fafc", borderRadius: 8, padding: "14px 12px", textAlign: "center" }}>
-                <p style={{ color: "#718096", fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>{label}</p>
+                <p style={{ color: "#5a6778", fontSize: 10, fontWeight: 700, letterSpacing: "0.08em", textTransform: "uppercase", marginBottom: 4 }}>{label}</p>
                 <p style={{ color: "#181c1e", fontSize: 16, fontWeight: 700 }}>{value}</p>
               </div>
             ))}
@@ -620,8 +620,8 @@ export default function CompressPDFTool() {
       )}
 
       <div style={{ display: "flex", alignItems: "center", justifyContent: "center", gap: 6 }}>
-        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#718096"/></svg>
-        <p style={{ color: "#718096", fontSize: 12 }}>Your file never leaves your browser. Processed locally.</p>
+        <svg width="13" height="13" viewBox="0 0 13 13" fill="none"><path d="M6.5 1.5C3.74 1.5 1.5 3.74 1.5 6.5S3.74 11.5 6.5 11.5 11.5 9.26 11.5 6.5 9.26 1.5 6.5 1.5zm0 4.5a1 1 0 110-2 1 1 0 010 2zm1 3H5.5V7h2v2z" fill="#5a6778"/></svg>
+        <p style={{ color: "#5a6778", fontSize: 12 }}>Your file never leaves your browser. Processed locally.</p>
       </div>
     </div>
   );

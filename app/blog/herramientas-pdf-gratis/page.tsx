@@ -29,7 +29,7 @@ export default function HerramientasPdfGratisPage() {
     inLanguage: "es",
     datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
-    publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
+    publisher: { "@type": "Organization", name: "Truly Free PDF Tools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: "https://trulyfreetools.com/blog/herramientas-pdf-gratis",
   };
   const faqSchema = {
@@ -60,7 +60,7 @@ export default function HerramientasPdfGratisPage() {
           { href: "/blog/how-to-merge-pdf-free", label: "Cómo unir PDF (en inglés)" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, fundador de Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#5a6778", letterSpacing: "-0.01em" }}>, fundador de Klickify Agency</span></div></div>
 
         <p>Si buscas una sola herramienta gratis para casi todo, empieza por PDF24: está en español y dice no tener límites. Si tu archivo es privado y solo quieres comprimirlo, unirlo o dividirlo, usa las nuestras, que no lo suben a ningún servidor. Si tienes una Mac, prueba primero Vista Previa, que ya viene instalada.</p>
         <p><strong>Aviso:</strong> nosotros hacemos una de las opciones de esta lista. Por eso los límites y precios salen de las páginas oficiales de cada empresa, consultadas en diciembre de 2026, y te decimos cuándo no te conviene la nuestra.</p>

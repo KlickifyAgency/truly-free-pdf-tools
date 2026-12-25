@@ -1,5 +1,3 @@
-"use client";
-
 import Link from "next/link";
 
 interface ArticleWrapperProps {
@@ -39,7 +37,7 @@ export default function ArticleWrapper({
             <Link href="/blog" style={{
               fontSize: 12,
               fontWeight: 600,
-              color: "rgba(255,255,255,0.7)",
+              color: "rgba(255,255,255,0.95)",
               textDecoration: "none",
               letterSpacing: "0.02em",
             }}>
@@ -73,7 +71,7 @@ export default function ArticleWrapper({
             )}
           </div>
           <h1 style={{
-            fontSize: 36,
+            fontSize: "clamp(28px, 6vw, 36px)",
             fontWeight: 700,
             letterSpacing: "-0.03em",
             color: "#ffffff",
@@ -84,7 +82,7 @@ export default function ArticleWrapper({
           </h1>
           <p style={{
             fontSize: 16,
-            color: "rgba(255,255,255,0.8)",
+            color: "rgba(255,255,255,0.95)",
             lineHeight: 1.6,
             letterSpacing: "-0.01em",
             marginBottom: 24,
@@ -92,25 +90,18 @@ export default function ArticleWrapper({
           }}>
             {description}
           </p>
-          <div style={{ display: "flex", alignItems: "center", gap: 16 }}>
-            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>{date}</span>
+          <div style={{ display: "flex", alignItems: "center", gap: "4px 12px", flexWrap: "wrap" }}>
+            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.95)" }}>{date}</span>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>·</span>
-            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>{readTime}</span>
+            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.95)" }}>{readTime}</span>
             <span style={{ color: "rgba(255,255,255,0.3)" }}>·</span>
-            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.6)" }}>by George Smith</span>
+            <span style={{ fontSize: 13, color: "rgba(255,255,255,0.95)" }}>by George Smith</span>
           </div>
         </div>
       </div>
 
       <div style={{ maxWidth: 720, margin: "0 auto", padding: "0 24px" }}>
-        <div style={{
-          background: "#ffffff",
-          borderRadius: 8,
-          padding: "48px 52px",
-          marginTop: -32,
-          boxShadow: "0px 4px 16px rgba(24,28,30,0.08)",
-          marginBottom: 48,
-        }}>
+        <div className="article-card" style={{ marginTop: -32, marginBottom: 48 }}>
           <div style={{
             fontSize: 16,
             lineHeight: 1.75,
@@ -132,7 +123,7 @@ export default function ArticleWrapper({
                 fontWeight: 600,
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
-                color: "#718096",
+                color: "#5a6778",
                 marginBottom: 12,
               }}>
                 Related

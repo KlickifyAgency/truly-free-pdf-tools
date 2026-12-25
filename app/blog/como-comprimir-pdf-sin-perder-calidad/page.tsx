@@ -133,11 +133,11 @@ export default function Page() {
           </table>
         </div>
 
-        <p>Un detalle que confunde: *High* significa más compresión, no más calidad.</p>
+        <p>Un detalle que confunde: <strong>High</strong> significa más compresión, no más calidad.</p>
 
         <h2>Un ejemplo con números</h2>
 
-        <p>Medimos la herramienta en noviembre de 2026 con archivos de prueba creados por nosotros:</p>
+        <p>El 25 de diciembre de 2026 pasamos 18 documentos públicos por la herramienta. Estos tres muestran la diferencia:</p>
 
         <div style={{ overflowX: 'auto', marginBottom: 24 }}>
           <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
@@ -152,17 +152,31 @@ export default function Page() {
             </thead>
             <tbody>
               <tr>
-                <td style={tdStyle}>Con muchas fotos</td>
-                <td style={tdStyle}>4.2 MB</td>
-                <td style={tdStyle}>432 KB</td>
-                <td style={tdStyle}>212 KB</td>
-                <td style={tdStyle}>118 KB</td>
+                <td style={tdStyle}>Plan Artemis de la NASA, con muchas fotos</td>
+                <td style={tdStyle}>36.9 MB</td>
+                <td style={tdStyle}>16.1 MB</td>
+                <td style={tdStyle}>10.5 MB</td>
+                <td style={tdStyle}>7.6 MB</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Guía de la FAA, texto con figuras</td>
+                <td style={tdStyle}>6.7 MB</td>
+                <td style={tdStyle}>4.4 MB</td>
+                <td style={tdStyle}>3.3 MB</td>
+                <td style={tdStyle}>2.5 MB</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Publicación 17 del IRS, casi todo texto</td>
+                <td style={tdStyle}>3.1 MB</td>
+                <td style={tdStyle}>Sin cambio</td>
+                <td style={tdStyle}>Sin cambio</td>
+                <td style={tdStyle}>Sin cambio</td>
               </tr>
             </tbody>
           </table>
         </div>
 
-        <p>Un PDF que tenía solo texto pasó de 46 KB a 39 KB. Con tus archivos el resultado será distinto, pero la idea se mantiene: las fotos bajan mucho y el texto, muy poco.</p>
+        <p>Las fotos bajan mucho y el texto, muy poco. Los 18 archivos, con sus enlaces y el método, están en <Link href="/blog/pdf-compression-test-results">nuestra prueba de compresión</Link> (en inglés).</p>
 
         <h2>¿Cuánto debe pesar para enviarlo por correo?</h2>
 

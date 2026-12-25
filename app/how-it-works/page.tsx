@@ -1,95 +1,56 @@
 import type { Metadata } from "next"
+import Link from "next/link"
+import DocPage from "@/components/site/DocPage"
 
 export const metadata: Metadata = {
-  title: "How It Works — Truly Free PDF Tools",
-  description: "Technical architecture: how we process PDF files entirely in your browser using pdf-lib, PDF.js, and qpdf.",
+  title: "How Our PDF Tools Work Without Uploading Files",
+  description: "What happens on your device when you use our PDF tools, which open source libraries do the work, and how to check that your file is not sent anywhere.",
   alternates: { canonical: "https://trulyfreetools.com/how-it-works" },
 }
 
-const steps = [
-  {
-    step: "01",
-    title: "File Selection",
-    body: "When you select or drag a PDF into the tool, the browser reads the file into memory using the File API. The file bytes are transferred to a JavaScript ArrayBuffer. No network request is made. The file never leaves your device.",
-  },
-  {
-    step: "02",
-    title: "Local Processing",
-    body: "pdf-lib and PDF.js are JavaScript libraries running inside your browser tab, and password removal uses qpdf compiled to WebAssembly. These are the same libraries used in production software — not simplified versions. Compression, page splitting, merging, and password operations all execute here, in local memory.",
-  },
-  {
-    step: "03",
-    title: "Output Generation",
-    body: "The processed PDF is written to a new ArrayBuffer, converted to a Blob, and a temporary object URL is created. This URL is used to trigger the browser native download. The Blob is revoked from memory immediately after download initiates.",
-  },
-  {
-    step: "04",
-    title: "Memory Cleanup",
-    body: "When you close the tab or navigate away, all file data is garbage-collected by the browser. There is no localStorage write, no IndexedDB entry, no service worker cache for file data. The session is stateless by design.",
-  },
-]
-
-const specs = [
-  { label: "PDF Engine", value: "pdf-lib 1.17 + PDF.js 6.x + qpdf 12" },
-  { label: "Runtime", value: "JavaScript + WebAssembly in-browser" },
-  { label: "Server Calls", value: "None for file processing" },
-  { label: "File Transmission", value: "Zero — local only" },
-  { label: "Framework", value: "Next.js 16 + TypeScript" },
-  { label: "Hosting", value: "Own server behind Cloudflare" },
-  { label: "Max File Size", value: "Device memory limited" },
-  { label: "Supported Formats", value: "PDF 1.0 — 2.0" },
-]
-
 export default function HowItWorksPage() {
   return (
-    <main style={{ background: "#f7fafc", minHeight: "100vh", fontFamily: "Inter, sans-serif" }}>
-      <section style={{ maxWidth: 720, margin: "0 auto", padding: "80px 24px 80px" }}>
-        <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: 16 }}>
-          Technical
-        </p>
-        <h1 style={{ fontSize: 36, fontWeight: 700, letterSpacing: "-0.03em", color: "#181c1e", lineHeight: 1.15, marginBottom: 12 }}>
-          How It Works
-        </h1>
-        <p style={{ fontSize: 16, color: "#4a5568", letterSpacing: "-0.02em", marginBottom: 48, lineHeight: 1.6 }}>
-          Every PDF operation runs in your browser. Here is the exact technical sequence.
-        </p>
+    <DocPage title="How it works" intro="The page sends the program to your browser. Your file never makes the trip in the other direction.">
+      <h2>Step by step</h2>
+      <ol>
+        <li><strong>You choose a file.</strong> The browser lets the page read that one file. The page cannot see anything else on your device.</li>
+        <li><strong>The file is read into memory.</strong> It stays in the browser tab.</li>
+        <li><strong>The tool does the work.</strong> Your own processor runs it, so a newer computer is faster than an old phone.</li>
+        <li><strong>You click Download.</strong> The browser saves the new file. Your original is not changed.</li>
+        <li><strong>You close the tab.</strong> The copy in memory is gone. We do not keep one, because we never had one.</li>
+      </ol>
 
-        <div style={{ display: "flex", flexDirection: "column", gap: 16, marginBottom: 48 }}>
-          {steps.map((s) => (
-            <div key={s.step} style={{ background: "#ffffff", borderRadius: 8, padding: "28px 32px", boxShadow: "0px 8px 24px rgba(24,28,30,0.06)", display: "flex", gap: 24 }}>
-              <span style={{ fontSize: 13, fontWeight: 700, color: "#0058c3", letterSpacing: "0.04em", minWidth: 28, paddingTop: 2 }}>
-                {s.step}
-              </span>
-              <div>
-                <h2 style={{ fontSize: 15, fontWeight: 700, letterSpacing: "-0.02em", color: "#181c1e", marginBottom: 8 }}>
-                  {s.title}
-                </h2>
-                <p style={{ fontSize: 15, color: "#4a5568", lineHeight: 1.7, letterSpacing: "-0.02em", margin: 0 }}>
-                  {s.body}
-                </p>
-              </div>
-            </div>
-          ))}
-        </div>
+      <h2>How to check it yourself</h2>
+      <ol>
+        <li>Open a tool on a computer and press F12, or right-click and choose Inspect.</li>
+        <li>Open the <strong>Network</strong> tab and clear the list.</li>
+        <li>Run the tool with a file of a few megabytes and look at what was sent. You may see analytics requests and program files. You will not see a request the size of your document.</li>
+      </ol>
 
-        <div style={{ background: "#ffffff", borderRadius: 8, padding: "28px 32px", boxShadow: "0px 8px 24px rgba(24,28,30,0.06)" }}>
-          <h2 style={{ fontSize: 13, fontWeight: 700, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", marginBottom: 20 }}>
-            Technical Specifications
-          </h2>
-          <div style={{ display: "grid", gridTemplateColumns: "1fr 1fr", gap: "12px 32px" }}>
-            {specs.map((s) => (
-              <div key={s.label} style={{ borderBottom: "1px solid #f1f4f6", paddingBottom: 12 }}>
-                <p style={{ fontSize: 11, fontWeight: 600, letterSpacing: "0.08em", color: "#718096", textTransform: "uppercase", margin: "0 0 4px" }}>
-                  {s.label}
-                </p>
-                <p style={{ fontSize: 14, fontWeight: 600, letterSpacing: "-0.02em", color: "#181c1e", margin: 0 }}>
-                  {s.value}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </main>
+      <h2>What does the work in each tool</h2>
+      <div className="table-scroll" tabIndex={0} role="region" aria-label="Libraries used by each tool">
+        <table style={{ minWidth: 480 }}>
+          <thead><tr><th scope="col">Tool</th><th scope="col">Library</th><th scope="col">What it does to the file</th></tr></thead>
+          <tbody>
+            <tr><th scope="row"><Link href="/compress-pdf">Compress</Link></th><td><a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer">pdf-lib</a> and the browser&apos;s JPEG encoder</td><td>Replaces images with smaller versions and packs the file structure. Text and vectors stay the same</td></tr>
+            <tr><th scope="row"><Link href="/merge-pdf">Merge</Link></th><td>pdf-lib</td><td>Copies pages into a new file without re-encoding them</td></tr>
+            <tr><th scope="row"><Link href="/split-pdf">Split</Link></th><td>pdf-lib</td><td>Copies the pages you choose into new files</td></tr>
+            <tr><th scope="row"><Link href="/pdf-to-word">PDF to Word</Link></th><td><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a></td><td>Reads the text and writes it as paragraphs in a .docx file</td></tr>
+            <tr><th scope="row"><Link href="/remove-pdf-password">Remove password</Link></th><td><a href="https://qpdf.readthedocs.io/" target="_blank" rel="noopener noreferrer">qpdf</a>, compiled to WebAssembly</td><td>Decrypts the file with the password you type and saves it without protection</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p>All three libraries are open source.</p>
+
+      <h2>What this approach cannot do</h2>
+      <ul>
+        <li><strong>Very large files</strong> can use up the memory of a phone. If the tab reloads or freezes, try a computer.</li>
+        <li><strong>Scanned pages</strong> have no text to extract. We do not offer OCR.</li>
+        <li><strong>Browser extensions</strong> that can read every page you visit are outside our control. For a very sensitive file, use a private window with extensions turned off.</li>
+      </ul>
+
+      <h2>What we do collect</h2>
+      <p>Page visits are measured with Google Analytics and Cloudflare Web Analytics. Neither receives your files, file names or passwords. The <Link href="/privacy">privacy policy</Link> lists every service we use.</p>
+    </DocPage>
   )
 }
