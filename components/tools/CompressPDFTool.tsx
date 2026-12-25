@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback, useEffect } from "react";
 import { isPdf, saveBlob } from "@/lib/pdfFile";
-import { PDFArray, PDFDocument, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFStream, decodePDFRawStream } from "pdf-lib";
+import { PDFArray, PDFDict, PDFDocument, PDFHexString, PDFName, PDFNumber, PDFRawStream, PDFRef, PDFStream, PDFString, decodePDFRawStream } from "pdf-lib";
 
 type CompressionLevel = "low" | "medium" | "high";
 interface FileState { file: File; name: string; originalSize: number; }
@@ -39,32 +39,86 @@ function colorComponents(cs: unknown): 1 | 3 | null {
   return null;
 }
 
-// shortcut: skips CMYK, Indexed, non-8-bit, color-key masks and predictor-encoded images, upgrade if real files stay too big.
-function jpegCandidate(stream: PDFRawStream): { components: 1 | 3; isJpeg: boolean } | null {
+interface Candidate { components: 1 | 3; isJpeg: boolean; palette: Uint8Array | null; predictor: boolean }
+
+// An Indexed image stores one byte per pixel that points into an RGB palette.
+function rgbPalette(cs: unknown): Uint8Array | null {
+  if (!(cs instanceof PDFArray) || cs.lookup(0) !== key("Indexed") || colorComponents(cs.lookup(1)) !== 3) return null;
+  const table = cs.lookup(3);
+  if (table instanceof PDFRawStream) return decodePDFRawStream(table).decode();
+  return table instanceof PDFString || table instanceof PDFHexString ? table.asBytes() : null;
+}
+
+// shortcut: skips CMYK, non-8-bit, color-key masks and TIFF-predictor images, upgrade if real files stay too big.
+function jpegCandidate(stream: PDFRawStream): Candidate | null {
   const { dict, contents } = stream;
   if (dict.lookup(key("Subtype")) !== key("Image") || contents.length < MIN_IMAGE_BYTES) return null;
   const bits = dict.lookup(key("BitsPerComponent"));
   if (!(bits instanceof PDFNumber) || bits.asNumber() !== 8) return null;
-  if (dict.has(key("Decode")) || dict.has(key("DecodeParms")) || dict.lookup(key("Mask")) instanceof PDFArray) return null;
+  if (dict.lookup(key("Mask")) instanceof PDFArray) return null;
   // A matted soft mask must keep the exact size of its parent image.
   const softMask = dict.lookup(key("SMask"));
   if (softMask instanceof PDFStream && softMask.dict.has(key("Matte"))) return null;
-  const components = colorComponents(dict.lookup(key("ColorSpace")));
+  const palette = rgbPalette(dict.lookup(key("ColorSpace")));
+  const components = palette ? 1 : colorComponents(dict.lookup(key("ColorSpace")));
   if (!components) return null;
+  // Decode can invert the colors. Only the default mapping is safe to drop.
+  const decode = dict.lookup(key("Decode"));
+  if (decode instanceof PDFArray && decode.asArray().some((v, i) => !(v instanceof PDFNumber) || v.asNumber() !== (i % 2 ? (palette ? 255 : 1) : 0))) return null;
   const filter = dict.lookup(key("Filter"));
   const filters = filter instanceof PDFArray ? filter.asArray().map(f => dict.context.lookup(f)) : filter ? [filter] : [];
-  const isJpeg = filters.length === 1 && filters[0] === key("DCTDecode");
-  if (!isJpeg && !filters.every(f => RAW_FILTERS.includes(f as PDFName))) return null;
-  return { components, isJpeg };
+  if (filters.length === 1 && filters[0] === key("DCTDecode")) return palette ? null : { components, isJpeg: true, palette, predictor: false };
+  if (!filters.every(f => RAW_FILTERS.includes(f as PDFName))) return null;
+  const parmsEntry = dict.lookup(key("DecodeParms"));
+  const parms = parmsEntry instanceof PDFArray ? (parmsEntry.size() === 1 ? parmsEntry.lookup(0) : null) : parmsEntry;
+  if (parmsEntry instanceof PDFArray && parmsEntry.size() !== 1) return null;
+  if (!(parms instanceof PDFDict)) return { components, isJpeg: false, palette, predictor: false };
+  const num = (name: string, fallback: number) => { const v = parms.lookup(key(name)); return v instanceof PDFNumber ? v.asNumber() : fallback; };
+  const predictor = num("Predictor", 1);
+  if (predictor === 1) return { components, isJpeg: false, palette, predictor: false };
+  const width = dict.lookup(key("Width"));
+  if (predictor < 10 || filters.length !== 1 || num("Colors", 1) !== components || num("BitsPerComponent", 8) !== 8
+    || !(width instanceof PDFNumber) || num("Columns", 1) !== width.asNumber()) return null;
+  return { components, isJpeg: false, palette, predictor: true };
 }
 
-function samplesToImageData(samples: Uint8Array, width: number, height: number, components: 1 | 3): ImageData {
+// Undoes the PNG row filters (PNG specification, section 9).
+export function undoPngPredictor(data: Uint8Array, width: number, height: number, bpp: number): Uint8Array {
+  const stride = width * bpp;
+  if (data.length < (stride + 1) * height) throw new Error("Truncated image data");
+  const out = new Uint8Array(stride * height);
+  for (let y = 0; y < height; y++) {
+    const type = data[y * (stride + 1)];
+    const src = y * (stride + 1) + 1;
+    const dst = y * stride;
+    for (let x = 0; x < stride; x++) {
+      const a = x >= bpp ? out[dst + x - bpp] : 0;
+      const b = y ? out[dst + x - stride] : 0;
+      const c = x >= bpp && y ? out[dst + x - stride - bpp] : 0;
+      let guess = 0;
+      if (type === 1) guess = a;
+      else if (type === 2) guess = b;
+      else if (type === 3) guess = (a + b) >> 1;
+      else if (type === 4) {
+        const [pa, pb, pc] = [Math.abs(b - c), Math.abs(a - c), Math.abs(a + b - 2 * c)];
+        guess = pa <= pb && pa <= pc ? a : pb <= pc ? b : c;
+      }
+      out[dst + x] = data[src + x] + guess;
+    }
+  }
+  return out;
+}
+
+function samplesToImageData(samples: Uint8Array, width: number, height: number, components: 1 | 3, palette: Uint8Array | null): ImageData {
   if (samples.length < width * height * components) throw new Error("Truncated image data");
   const rgba = new Uint8ClampedArray(width * height * 4);
-  for (let px = 0, src = 0, dst = 0; px < width * height; px++, src += components, dst += 4) {
-    rgba[dst] = samples[src];
-    rgba[dst + 1] = samples[components === 3 ? src + 1 : src];
-    rgba[dst + 2] = samples[components === 3 ? src + 2 : src];
+  const step = components === 3 || palette ? 1 : 0;
+  for (let px = 0, dst = 0; px < width * height; px++, dst += 4) {
+    const from = palette ?? samples;
+    const src = palette ? samples[px] * 3 : px * components;
+    rgba[dst] = from[src];
+    rgba[dst + 1] = from[src + step];
+    rgba[dst + 2] = from[src + 2 * step];
     rgba[dst + 3] = 255;
   }
   return new ImageData(rgba, width, height);
@@ -83,15 +137,17 @@ async function recompressImages(doc: PDFDocument, dpi: number, quality: number, 
   // A full-page image needs no more pixels than the largest page side at the target dpi.
   const maxSide = (dpi / 72) * Math.max(...doc.getPages().flatMap(p => [p.getWidth(), p.getHeight()]));
 
-  for (const [i, { ref, stream, components, isJpeg }] of images.entries()) {
+  for (const [i, { ref, stream, components, isJpeg, palette, predictor }] of images.entries()) {
     onProgress(i + 1, images.length);
     try {
       const { dict, contents } = stream;
       const width = (dict.lookup(key("Width")) as PDFNumber).asNumber();
       const height = (dict.lookup(key("Height")) as PDFNumber).asNumber();
-      const source = isJpeg
-        ? new Blob([contents as BlobPart], { type: "image/jpeg" })
-        : samplesToImageData(decodePDFRawStream(stream).decode(), width, height, components);
+      let source: Blob | ImageData = new Blob([contents as BlobPart], { type: "image/jpeg" });
+      if (!isJpeg) {
+        const raw = decodePDFRawStream(stream).decode();
+        source = samplesToImageData(predictor ? undoPngPredictor(raw, width, height, components) : raw, width, height, components, palette);
+      }
       const bitmap = await createImageBitmap(source, { colorSpaceConversion: "none" });
       const scale = Math.min(1, maxSide / Math.max(bitmap.width, bitmap.height));
       const canvas = document.createElement("canvas");
@@ -108,6 +164,8 @@ async function recompressImages(doc: PDFDocument, dpi: number, quality: number, 
       dict.set(key("Filter"), key("DCTDecode"));
       dict.set(key("Width"), PDFNumber.of(newWidth));
       dict.set(key("Height"), PDFNumber.of(newHeight));
+      dict.delete(key("DecodeParms"));
+      dict.delete(key("Decode"));
       if (components === 1) dict.set(key("ColorSpace"), key("DeviceRGB"));
       doc.context.assign(ref as PDFRef, PDFRawStream.of(dict, new Uint8Array(await jpeg.arrayBuffer())));
     } catch {

@@ -1,90 +1,134 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ArticleWrapper from "../../../components/blog/ArticleWrapper";
 import AuthorBox from "@/components/blog/AuthorBox";
 
+const url = "https://trulyfreetools.com/blog/how-to-remove-pdf-password";
+const title = "How to Remove a PDF Password for Free";
+const description = "Remove a PDF password you know, or lift print and copy limits. How the two kinds of password differ, and what to do if you forgot it.";
+
 export const metadata: Metadata = {
-  title: "How to Remove a PDF Password for Free",
-  description: "Remove a PDF password you know, or printing and editing locks, for free. No account, no upload. AES and RC4 files are decrypted in your browser.",
-  alternates: { canonical: "https://trulyfreetools.com/blog/how-to-remove-pdf-password" },
+  title,
+  description,
+  alternates: { canonical: url },
 };
+
+// One source for the visible FAQ and its JSON-LD, so they always match.
+const faqs = [
+  { q: "Does removing the password change the pages?", a: "The text, images and layout stay as they were. The tool writes a copy without encryption. A digital signature may no longer be reported as valid, because the file itself has changed." },
+  { q: "Which types of encryption does the tool handle?", a: "PDFs protected with a password using AES (128-bit or 256-bit) or the older RC4 method. You still need the password if the file asks for one to open." },
+  { q: "Can I unlock several PDFs at once?", a: "No, it is one file at a time. There is no daily limit, so you can repeat the steps for each file." },
+];
+
+const ulStyle: CSSProperties = { listStyle: "disc", paddingLeft: 24, margin: "0 0 18px", color: "#2d3748" };
+const olStyle: CSSProperties = { ...ulStyle, listStyle: "decimal" };
+const liStyle: CSSProperties = { marginBottom: 8 };
+const tableStyle: CSSProperties = { width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 };
+const thStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", background: "#f1f4f6", borderBottom: "2px solid #e5e9eb", fontWeight: 700 };
+const tdStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid #e5e9eb", color: "#2d3748" };
+const rowStyle: CSSProperties = { ...tdStyle, color: "#181c1e", fontWeight: 600 };
 
 export default function HowToRemovePdfPasswordPage() {
   const articleSchema = {
     "@context": "https://schema.org", "@type": "Article",
-    headline: "How to Remove a PDF Password for Free",
-    description: "Remove a PDF password you know, or printing and editing locks, for free. No account, no upload. AES and RC4 files are decrypted in your browser.",
-    datePublished: "2026-06-09", dateModified: "2026-11-06",
+    headline: title,
+    description,
+    datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
     publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
-    mainEntityOfPage: "https://trulyfreetools.com/blog/how-to-remove-pdf-password",
+    mainEntityOfPage: url,
   };
   const faqSchema = {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "Can you remove a password from a PDF if you forgot the password?", acceptedAnswer: { "@type": "Answer", text: "No. And anyone who says they can is lying or trying to install malware on your computer. PDF encryption is strong. Brute-forcing a 10-character password would take thousands of years. If you forgot the password to open a PDF, the file is gone forever. Sorry." } },
-      { "@type": "Question", name: "Does this tool remove passwords from PDFs that require a password to open?", acceptedAnswer: { "@type": "Answer", text: "Yes, if you know the password. Enter it and the tool decrypts the PDF in your browser and saves an unlocked copy. It cannot recover or bypass a password you don't know." } },
-      { "@type": "Question", name: "Is it safe to upload a PDF to your tool?", acceptedAnswer: { "@type": "Answer", text: "You are not uploading anything. The tool runs locally in your browser. The file never leaves your computer. This is safer than any online PDF tool because there is no server to intercept or store your file." } },
-      { "@type": "Question", name: "What is the maximum file size for password removal?", acceptedAnswer: { "@type": "Answer", text: "Your browser's memory limit, typically a few hundred MB depending on your device. There is no artificial cap like iLovePDF's 20MB free limit." } },
-      { "@type": "Question", name: "Why does Smallpdf limit free users to two password removals per day?", acceptedAnswer: { "@type": "Answer", text: "Because they want you to pay. Two tasks per day is enough for a demo but not enough for regular use. If you have a batch of restricted PDFs, you either wait days or pay $12 a month." } },
-      { "@type": "Question", name: "Can this tool remove PDFs encrypted with Adobe's 256-bit AES?", acceptedAnswer: { "@type": "Answer", text: "Yes, as long as you know the password. The tool runs qpdf, compiled to WebAssembly, in your browser. It handles 256-bit AES, 128-bit AES, and older RC4 encryption. PDFs that only restrict printing or editing can be unlocked with the password field left blank." } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+  };
+  const speakableSchema = {
+    "@context": "https://schema.org", "@type": "WebPage",
+    "@id": `${url}#webpage`,
+    url,
+    speakable: { "@type": "SpeakableSpecification", cssSelector: ["#faq"] },
   };
 
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <ArticleWrapper
         category="HOW-TO GUIDE" categoryColor="#16a34a" categoryBg="#f0fdf4"
-        title="How to Remove a PDF Password for Free"
-        description="Someone sent you a PDF you can't print, copy text from, or edit — no password needed to open it, just a form or old scanner tool that locked it down for editing. You Google 'remove PDF password free' and find a dozen tools that ask you to upload the file first. Uploading it to some random website feels wrong. Here's how to strip the restriction without ever leaving your browser."
-        date="June 9, 2026" readTime="8 min read"
+        title={title}
+        description="First find out which kind of lock you have. One needs the password to open the file. The other only limits printing, copying or editing."
+        date="June 9, 2026 · Updated December 25, 2026" readTime="4 min read"
         relatedLinks={[
-          { href: "/blog/how-to-split-pdf-free", label: "How to Split a PDF Free" },
-          { href: "/blog/compress-pdf-without-losing-quality", label: "Compress PDF Without Losing Quality" },
-          { href: "/blog/smallpdf-alternatives", label: "Smallpdf Alternatives" },
+          { href: "/remove-pdf-password", label: "Remove a PDF Password" },
+          { href: "/blog/how-to-share-pdf-files-securely", label: "Share PDFs Securely" },
+          { href: "/blog/how-to-merge-pdf-free", label: "How to Merge PDFs" },
+          { href: "/privacy", label: "Privacy Policy" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
-        <p>Here is the important distinction most articles on this topic blur: a PDF can be locked two different ways. An <strong>open password</strong> means you need a password just to view the file at all — that is real encryption, and no free browser tool can remove it without knowing that password. An <strong>owner restriction</strong> (sometimes called a permissions password) means the file opens and displays fine, but printing, copying text, or editing is disabled. This tool handles both: enter the open password you know, or leave the field blank to strip an owner restriction.</p>
-        <p>Smallpdf, iLovePDF, and Sejda all offer similar restriction-removal tools, gated behind daily task limits or file-size caps on their free tiers. Smallpdf caps free users at two tasks a day. iLovePDF adds a 20MB file-size limit on top of that. Sejda gives three tasks per hour but caps files at 50MB and 50 pages. Adobe Acrobat Pro has no limits but costs $240 a year.</p>
-        <p>Truly Free PDF Tools removes both with no daily cap and no file-size limit beyond what your browser's memory can hold. Because it runs locally, your file and your password never leave your computer. It will not, however, guess a password you don't know — no honest client-side tool can, since that would mean bypassing real encryption without the key.</p>
+        <p>If you know the password, open our <Link href="/remove-pdf-password">Remove PDF Password tool</Link>, choose the file, type the password, and download an unlocked copy. If the PDF opens without a password but blocks printing or copying, leave the field blank. If you forgot the password that opens the file, neither our tool nor any other can simply remove it.</p>
+        <p>Do this only with documents you own or have permission to unlock.</p>
 
-        <h2>Smallpdf, iLovePDF, Adobe: Comparing the Options</h2>
-        <p>Smallpdf's restriction remover doesn't watermark output, and the free tier works — but it's capped at two tasks per day. If you have a folder of ten restricted PDFs, that's five days, or a $12/month plan.</p>
-        <p>iLovePDF has a similar limit: two free tasks per day, plus a 20MB file size cap. A scanned document with images can easily exceed that. Their premium plan ($48/year) removes the cap. Adobe Acrobat Pro has no daily limits but costs $240 a year.</p>
-        <p>Sejda is more generous: three tasks per hour, 50MB limit, 50-page limit. Like every tool in this category, Sejda's remover cannot remove a real open password without knowing it, same as everyone else.</p>
-        <p>Avoid sketchy sites like "PDFunlock.com" that claim to remove any password for free. Uploading a file to an unknown server means you don't know if a copy gets kept. Any tool that runs in your browser, including this one, avoids that risk entirely — your file stays on your device.</p>
+        <h2>Which kind of password do you have?</h2>
+        <p>A PDF can have two passwords, and they do different jobs.</p>
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={tableStyle}>
+            <thead><tr><td style={thStyle}></td><th scope="col" style={thStyle}>User password</th><th scope="col" style={thStyle}>Owner password</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style={rowStyle}>Also called</th><td style={tdStyle}>Open password</td><td style={tdStyle}>Permissions password</td></tr>
+              <tr><th scope="row" style={rowStyle}>What you notice</th><td style={tdStyle}>The file asks for a password before it shows anything</td><td style={tdStyle}>The file opens, but printing, copying or editing is blocked</td></tr>
+              <tr><th scope="row" style={rowStyle}>What it protects</th><td style={tdStyle}>The content itself</td><td style={tdStyle}>Only what a well-behaved PDF reader lets you do</td></tr>
+              <tr><th scope="row" style={rowStyle}>What our tool needs</th><td style={tdStyle}>The password</td><td style={tdStyle}>Nothing, leave the field blank</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The difference is technical, not a trick. In both cases the content is encrypted. With only an owner password set, however, the file opens with an empty user password, so any program that can show the page already has the key. The <a href="https://qpdf.readthedocs.io/en/stable/encryption.html" target="_blank" rel="noopener noreferrer">qpdf manual</a> puts it plainly: those limits are enforced only by the software that reads the file. Our tool runs qpdf in your browser.</p>
 
-        <h2>Step-by-Step: Remove a Password from a PDF</h2>
-        <p>This works on PDFs that need a password to open, as long as you know it, and on PDFs that open fine but have printing/editing/copying disabled. It cannot help if you don't know the open password.</p>
-        <p><strong>1. Go to trulyfreetools.com/remove-pdf-password.</strong> The tool loads instantly. No account, no sign-up.</p>
-        <p><strong>2. Upload your PDF.</strong> Drag and drop or click to browse. The file stays on your device — nothing is uploaded anywhere.</p>
-        <p><strong>3. Enter the password and click "Remove Password."</strong> Type the password if you have it. Leave the field blank if the PDF opens without one. The tool decrypts the file in your browser, usually in about a second. If the password is wrong, it tells you and nothing is saved.</p>
-        <p><strong>4. Download the result.</strong> If the file processed successfully, click download. The original file on your computer is untouched.</p>
-        <p><strong>5. Repeat as needed.</strong> There's no daily limit and no file counter.</p>
+        <h2>Steps</h2>
+        <ol style={olStyle}>
+          <li style={liStyle}>Open <Link href="/remove-pdf-password">Remove PDF Password</Link> and choose the PDF. The file and the password stay on your device.</li>
+          <li style={liStyle}>Type the password. Capital letters count, so check Caps Lock. Leave the field blank if the PDF opens without one.</li>
+          <li style={liStyle}>Click <strong>Remove Password</strong> and download the new file.</li>
+          <li style={liStyle}>Open the copy and confirm that it no longer asks for a password.</li>
+        </ol>
+        <p>The original is not changed. Keep it, because it is still your protected version.</p>
 
-        <h2>Why Truly Free PDF Tools Is Actually Free</h2>
-        <p>The business model is display advertising, not paywalls or upload limits.</p>
-        <p>The technical reason it's free: it runs qpdf, an open-source PDF tool compiled to WebAssembly, in your browser. Decryption happens on your device, so costs stay near zero because there's no server-side processing involved.</p>
-        <p>Privacy is a real advantage regardless: uploading a file to a random website means sending them the file and potentially exposing whatever it contains to their servers, even if only temporarily. With this tool, everything stays in your browser.</p>
+        <h2>If you forgot the password</h2>
+        <p>There is no reset link for a PDF. The password is not kept by a company that could send it to you again. These steps solve it more often than any software:</p>
+        <ol style={olStyle}>
+          <li style={liStyle}><strong>Read the message it came with.</strong> Banks, clinics and payroll offices often explain the rule, for example part of an ID number or a date of birth.</li>
+          <li style={liStyle}><strong>Search your password manager</strong> and the saved passwords in your browser. Try the name of the sender as well as the name of the file.</li>
+          <li style={liStyle}><strong>Ask the sender</strong> for a new copy or for the password. For a statement or a pay slip, the online account usually has another copy to download.</li>
+          <li style={liStyle}><strong>Look for the source.</strong> If you made the PDF, the Word file or spreadsheet may still be on your computer or in a backup.</li>
+        </ol>
+        <p>What about programs that promise to "crack" a PDF? They guess passwords. Old 40-bit encryption is weak enough to break whatever the password is, but the qpdf manual compares AES-256 with a strong password to <a href="https://qpdf.readthedocs.io/en/stable/encryption.html" target="_blank" rel="noopener noreferrer">a general-purpose encryption tool like gpg</a>. Against that, guessing is not a realistic plan. Be careful with any site that asks you to upload a private document for it.</p>
 
-        <h2>Frequently Asked Questions</h2>
-        <h3>Can you remove a password from a PDF if you forgot the password?</h3>
-        <p>No. And anyone who says they can is lying or trying to install malware on your computer. PDF encryption is strong. Brute-forcing a 10-character password would take thousands of years. If you forgot the password to open a PDF, the file is gone forever. Sorry.</p>
-        <h3>Does this tool remove passwords from PDFs that require a password to open?</h3>
-        <p>Yes, if you know the password. Enter it and the tool decrypts the PDF in your browser and saves an unlocked copy. It cannot recover or bypass a password you don't know.</p>
-        <h3>Is it safe to upload a PDF to your tool?</h3>
-        <p>You are not uploading anything. The tool runs locally in your browser. The file never leaves your computer.</p>
-        <h3>What is the maximum file size for password removal?</h3>
-        <p>Your browser's memory limit, typically a few hundred MB depending on your device. There is no artificial cap like iLovePDF's 20MB free limit.</p>
-        <h3>Why does Smallpdf limit free users to two password removals per day?</h3>
-        <p>Because they want you to pay. Two tasks per day is enough for a demo but not enough for regular use.</p>
-        <h3>Can this tool remove PDFs encrypted with Adobe's 256-bit AES?</h3>
-        <p>Yes, as long as you know the password. The tool runs qpdf, compiled to WebAssembly, in your browser. It handles 256-bit <a href="https://csrc.nist.gov/pubs/fips/197/final" target="_blank" rel="noopener noreferrer">AES</a>, 128-bit AES, and older RC4 encryption. PDFs that only restrict printing or editing can be unlocked with the password field left blank.</p>
-        <p>Try the password remover now. It takes about a second. No account, no limit.</p>
+        <h2>Is it legal?</h2>
+        <p>Removing a password from your own document, or from one you have permission to unlock, is an ordinary task. Being able to lift a lock does not mean you have the right to do it.</p>
+        <p>In the United States, <a href="https://www.law.cornell.edu/uscode/text/17/1201" target="_blank" rel="noopener noreferrer">17 U.S.C. § 1201</a> restricts getting around technical measures that control access to copyrighted works, and it speaks of doing so without the authority of the copyright owner. Other countries have their own rules. An employer or a client may also have set the limits on purpose. When in doubt, ask whoever made the file. This is general information, not legal advice.</p>
+
+        <h2>If it does not work</h2>
+        <ul style={ulStyle}>
+          <li style={liStyle}><strong>"The password is wrong or the file is damaged."</strong> Type the password by hand instead of pasting it, since a pasted space counts. Then test it in your PDF reader.</li>
+          <li style={liStyle}><strong>"This PDF needs a password to open."</strong> The file has a user password, so the blank field is not enough.</li>
+          <li style={liStyle}><strong>"This PDF has no password protection"</strong> The lock is somewhere else. The text may be a scan, which you cannot copy because it is a picture, or a website may be asking for the password and not the PDF.</li>
+          <li style={liStyle}><strong>It opens with a certificate or a company login.</strong> qpdf supports only <a href="https://qpdf.readthedocs.io/en/stable/encryption.html" target="_blank" rel="noopener noreferrer">password-based security</a>. Ask the organization that issued the file.</li>
+        </ul>
+
+        <h2>After you unlock it</h2>
+        <p>Anyone who gets the unlocked copy can read it. Delete it when you finish, or protect it again. On a Mac, Preview can add a password from <a href="https://support.apple.com/guide/preview/password-protect-a-pdf-prvw587dd90f/mac" target="_blank" rel="noopener noreferrer"><strong>File &gt; Export &gt; Permissions</strong></a>. If you know the owner password, <strong>File &gt; Edit Permissions</strong> also lets you change what is allowed without removing the protection. For other ways to send private files, see <Link href="/blog/how-to-share-pdf-files-securely">how to share PDF files securely</Link>.</p>
+
+        <h2 id="faq">Frequently Asked Questions</h2>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
 
         <AuthorBox />
       </ArticleWrapper>

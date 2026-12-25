@@ -1,39 +1,54 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ArticleWrapper from "../../../components/blog/ArticleWrapper";
 import AuthorBox from "@/components/blog/AuthorBox";
 
+const url = "https://trulyfreetools.com/blog/compress-pdf-without-losing-quality";
+const title = "How to Compress a PDF Without Losing Quality";
+const description = "What PDF compression changes and what it leaves alone, how to choose a level, and what to do when your file barely gets smaller.";
+
 export const metadata: Metadata = {
-  title: "How to Compress PDF Without Losing Quality (Free, No Limit)",
-  description: "Compress any PDF for free with no quality loss, no watermark, and no file uploaded to any server. Honest guide with real compression numbers.",
-  alternates: { canonical: "https://trulyfreetools.com/blog/compress-pdf-without-losing-quality" },
+  title,
+  description,
+  alternates: { canonical: url },
 };
+
+// One source for the visible FAQ and its JSON-LD, so they always match.
+const faqs = [
+  { q: "Can I compress a password-protected PDF?", a: "Not directly. The compressor refuses encrypted files and asks you to remove the password first. If you know the password, unlock a copy, compress it, and protect it again afterwards if you need to." },
+  { q: "Will a digitally signed PDF still be valid after compression?", a: "Do not count on it. A digital signature is there to show that the file has not changed, and compression changes the file. Compress first and sign afterwards, or send the signed original." },
+  { q: "Is there a file size limit?", a: "We do not set one. The limit is the memory of your device, so a very large scan is more likely to finish on a computer than on a phone." },
+  { q: "Can I compress several PDFs at once?", a: "No. The tool works on one file at a time. There is no daily limit, so you can run them one after another." },
+];
+
+const ulStyle: CSSProperties = { listStyle: "disc", paddingLeft: 24, margin: "0 0 18px", color: "#2d3748" };
+const olStyle: CSSProperties = { ...ulStyle, listStyle: "decimal" };
+const liStyle: CSSProperties = { marginBottom: 8 };
+const tableStyle: CSSProperties = { width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 };
+const thStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", background: "#f1f4f6", borderBottom: "2px solid #e5e9eb", fontWeight: 700 };
+const tdStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid #e5e9eb", color: "#2d3748" };
+const rowStyle: CSSProperties = { ...tdStyle, color: "#181c1e", fontWeight: 600 };
 
 export default function CompressPdfWithoutLosingQualityPage() {
   const articleSchema = {
     "@context": "https://schema.org", "@type": "Article",
-    headline: "How to Compress PDF Without Losing Quality (Free, No Limit)",
-    description: "Compress any PDF for free with no quality loss, no watermark, and no file uploaded to any server. Honest guide with real compression numbers.",
-    datePublished: "2026-06-09", dateModified: "2026-06-09",
+    headline: title,
+    description,
+    datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
     publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
-    mainEntityOfPage: "https://trulyfreetools.com/blog/compress-pdf-without-losing-quality",
+    mainEntityOfPage: url,
   };
   const faqSchema = {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "What is the maximum file size I can compress?", acceptedAnswer: { "@type": "Answer", text: "Technically, your browser's memory limit. I have successfully compressed a 500MB PDF on a laptop with 16GB of RAM. On a phone with 4GB of RAM, 100MB is safer. The tool will warn you if the file is too large for your device. Unlike Smallpdf's 1GB hard cap or iLovePDF's 20MB free cap, there is no artificial limit. If your computer can handle it, my tool can handle it." } },
-      { "@type": "Question", name: "Will the compression remove my hyperlinks or form fields?", acceptedAnswer: { "@type": "Answer", text: "No. The compressor preserves all interactive elements: hyperlinks, form fields, bookmarks, and annotations. I have tested this on PDFs with complex forms. Everything survives. The only thing that changes is the size of images and the compression of text streams. Your clickable links will still work." } },
-      { "@type": "Question", name: "How does the quality compare to Adobe Acrobat's compression?", acceptedAnswer: { "@type": "Answer", text: "For most PDFs, it is identical. Adobe uses similar algorithms (JPEG compression, downsampling, stream compression). The difference is Adobe charges $240 a year. I have run side-by-side tests: a 35MB PDF compressed to 8MB on both tools. I could not tell which was which. The only advantage Adobe has is batch processing of hundreds of files at once. But for single files or even a dozen files, you will not notice a difference." } },
-      { "@type": "Question", name: "Can I compress a PDF that already has a password?", acceptedAnswer: { "@type": "Answer", text: "Yes, once you unlock it. Encrypted PDFs can't be compressed directly, so the compressor asks you to remove the password first. Use our PDF Password Remover with the password you know, or leave it blank if the file opens without one, then compress the unlocked copy." } },
-      { "@type": "Question", name: "Will the compressed PDF print at the same quality?", acceptedAnswer: { "@type": "Answer", text: "It depends on your compression level. Low compression prints identically to the original. Medium compression may show slight image artifacts on glossy paper, but text remains sharp. High compression is not recommended for printing — images will look pixelated. If you are printing for a client, use Low. If you are just emailing a draft, Medium is fine." } },
-      { "@type": "Question", name: "Why does Smallpdf watermark free compressions but you don't?", acceptedAnswer: { "@type": "Answer", text: "Because Smallpdf wants you to pay. The watermark is a psychological trick: they give you an almost-useful file but ruin it with branding. You either pay or find another tool. I do not watermark because I am not trying to force you into a subscription. My revenue comes from ads, not from frustrating you into upgrading. It is a completely different business model, and I think mine is more honest." } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   const speakableSchema = {
     "@context": "https://schema.org", "@type": "WebPage",
-    "@id": "https://trulyfreetools.com/blog/compress-pdf-without-losing-quality#webpage",
-    url: "https://trulyfreetools.com/blog/compress-pdf-without-losing-quality",
+    "@id": `${url}#webpage`,
+    url,
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["#faq"] },
   };
 
@@ -44,56 +59,89 @@ export default function CompressPdfWithoutLosingQualityPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <ArticleWrapper
         category="HOW-TO GUIDE" categoryColor="#16a34a" categoryBg="#f0fdf4"
-        title="How to Compress PDF Without Losing Quality (Free, No Limit)"
-        description="You just finished designing a product catalog in Canva. You export it as a PDF. It is 87MB. Your client wants it emailed, not a Dropbox link. Gmail's attachment limit is 25MB. You try Smallpdf. The compressed version drops to 22MB — great — but there is a gray watermark across every page that says 'Smallpdf.' To remove it, they want $12 a month. You try iLovePDF. No watermark this time, but the images look like someone smeared Vaseline on them. And you only had two free tasks anyway."
-        date="June 9, 2026" readTime="8 min read"
+        title={title}
+        description="Text and drawings can stay exactly as they were. Photos and scans are where the size is, and where quality can drop. The trick is to remove only the image detail nobody will see."
+        date="June 9, 2026 · Updated December 25, 2026" readTime="5 min read"
         relatedLinks={[
-          { href: "/blog/smallpdf-alternatives", label: "Smallpdf Alternatives" },
-          { href: "/blog/pdf-file-size-reducer-guide", label: "PDF File Too Large for Email" },
-          { href: "/blog/ilovepdf-alternative-free-unlimited", label: "iLovePDF Alternative" },
+          { href: "/compress-pdf", label: "Compress a PDF" },
+          { href: "/blog/pdf-file-size-reducer-guide", label: "PDF Too Large to Email" },
+          { href: "/blog/pdf-compression-test-results", label: "Our Compression Test" },
+          { href: "/blog/pdf-compression-for-architects-and-cad-drawings", label: "Compressing CAD Drawings" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
-        <p>Here is the dirty secret of the PDF industry: compressing a file costs them almost nothing. Smallpdf, iLovePDF, Adobe — they all run compression on servers that are already spinning. The only reason they charge you is because they can. Adobe Acrobat Pro costs $239.88 a year. For compression alone, that is insane. Sejda gives you three free compressions per hour, then locks you out until the next hour. PDF24 is free but you have to install clunky desktop software. Nobody has built a simple, unlimited, browser-based compressor that actually works. Until now.</p>
-        <p>Truly Free PDF Tools compresses your PDF entirely in your browser — it rebuilds the PDF structure with pdf-lib and re-encodes each image as JPEG at your chosen quality via the browser's own Canvas engine. No upload. No watermark. No "you have used 2 of 2 tasks today." And most importantly: no quality loss if you choose the right settings. I built this because I got tired of telling my own clients to "just use Smallpdf and pay the $12." That felt wrong. So I made a better option. Here is how it works and why you will never go back to paid tools.</p>
+        <p>To compress a PDF without visible quality loss, use a tool that shrinks the images and leaves the text alone, and start at the lightest level. In our <Link href="/compress-pdf">PDF compressor</Link> that is <strong>Low</strong>. Open the result at 100% zoom, check the photos and small print inside images, and only move to a stronger level if the file is still too big.</p>
+        <p>"Without losing quality" needs one honest note. Text, fonts, links and vector drawings can come through unchanged. Photos cannot get much smaller without losing some data. What you can do is lose data that does not show at the size people will view the page.</p>
 
-        <h2>Smallpdf, Adobe, and iLovePDF: What They Charge vs. What You Get</h2>
-        <p>Let me break down the real costs. Smallpdf's free tier gives you two tasks per day. Two. That is not a tool; that is a sample. Their monthly plan is $12, annual is $108. And even paid users have a 1GB file size limit. I compressed a 1.2GB architectural drawing once. Smallpdf rejected it. No warning, just "file too large." iLovePDF charges $48 a year for their "Premium" plan. Free users get a 20MB limit and watermarks on compressed PDFs. Twenty megabytes is nothing. A single high-res photo in a PDF can hit 20MB. So you pay or you leave.</p>
-        <p>Adobe Acrobat Pro is the worst offender. Two hundred and thirty-nine dollars and eighty-eight cents per year. That is twenty dollars a month. For a PDF compressor. Yes, Acrobat does other things — form creation, digital signatures, redaction — but ninety percent of users just want to shrink a file for email. Adobe knows this. That is why they do not offer a cheap compressor-only plan. You have to buy the whole suite.</p>
-        <p>Then there is Sejda. People love Sejda because the interface is clean. But read the fine print: free tier allows three tasks per hour, 50 pages max, 50MB max. Compress a 60-page PDF? Denied. Compress a 55MB file? Denied. Wait an hour to try again. That is not free; that is a demo with a timer. PDF24 is free and unlimited, but it is desktop software. You have to download an installer, give it permissions, and deal with an interface that looks like it was designed in 2005. And it does not work on phones or Chromebooks.</p>
-        <p>Truly Free PDF Tools gives you unlimited compression, no file size limit (tested up to 500MB), no page limit, no watermark, and no installation. Runs in Chrome, Safari, Firefox, Edge, on any device. And because the compression happens locally, your files never leave your computer. Try doing that with Adobe's online tool — they store everything on their servers for 30 days.</p>
+        <h2>What makes a PDF big</h2>
+        <p>A PDF is a container. Different things inside it behave in different ways:</p>
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={tableStyle}>
+            <thead><tr><th scope="col" style={thStyle}>What is inside</th><th scope="col" style={thStyle}>How it is stored</th><th scope="col" style={thStyle}>What our compressor does</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style={rowStyle}>Text and fonts</th><td style={tdStyle}>Letter shapes and positions</td><td style={tdStyle}>Leaves them as they are</td></tr>
+              <tr><th scope="row" style={rowStyle}>Lines, logos and charts drawn as vectors</th><td style={tdStyle}>Drawing instructions</td><td style={tdStyle}>Leaves them as they are</td></tr>
+              <tr><th scope="row" style={rowStyle}>Photos and scanned pages</th><td style={tdStyle}>Grids of pixels</td><td style={tdStyle}>Re-encodes them as JPEG, with fewer pixels if there are more than needed</td></tr>
+              <tr><th scope="row" style={rowStyle}>Internal file structure</th><td style={tdStyle}>Lists of objects</td><td style={tdStyle}>Cleans it up and packs it tighter</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>This is why a ten-page contract typed in a word processor can be tiny while a ten-page scan of the same contract is large. The scan is ten photographs.</p>
 
-        <h2>Step-by-Step: Compress a PDF Without Losing Quality</h2>
-        <p>Follow these steps exactly. The whole thing takes less than a minute.</p>
-        <p><strong>1. Open trulyfreetools.com and select PDF Compressor.</strong> No account. No email. Just click the tool. The page loads in under a second because everything is static HTML and JavaScript.</p>
-        <p><strong>2. Drag your PDF into the upload area.</strong> You can also click to browse. The file stays on your device. You will see a preview of the filename and size. For example: "brochure.pdf (42.3 MB)". If your file is huge (over 200MB), give it a few seconds to load into memory. Modern browsers can handle up to 2GB if you have enough RAM.</p>
-        <p><strong>3. Select the right compression level.</strong> Here is where most people mess up. Low compression: reduces size by 20-30%, no visible quality loss. Use this for final print PDFs or anything going to a client who cares about image quality. Medium compression: reduces by 50-70%, slight softening of images but text stays sharp. This is what I use for email attachments. High compression: reduces by 80-90%, images will look blocky but text is still readable. Use this only for internal drafts or uploading to a portal with a strict 5MB limit.</p>
-        <p><strong>4. Click "Compress PDF" and watch the progress bar.</strong> Your browser goes to work. For a typical 30MB PDF with mixed text and images, this takes about 5 seconds. For a scanned 200-page document, maybe 15-20 seconds. Do not close the tab. The progress bar is real — it shows you exactly what is happening (decompressing streams, re-encoding images, etc.).</p>
-        <p><strong>5. Compare original vs. compressed sizes.</strong> The tool shows both numbers side by side. Example: "Original: 42.3 MB → Compressed: 12.1 MB (71% reduction)". If you are not happy with the result, you can go back and choose a different level. No penalty. No "task used" counter.</p>
-        <p><strong>6. Preview the compressed PDF before downloading.</strong> Click the "Preview" button. It opens the PDF in a new browser tab. Zoom in on any images that matter. Check if text is still crisp. If something looks wrong, close the preview, go back, and try Medium instead of High. I always preview because different PDFs compress differently. A text-heavy legal contract compresses beautifully. A PDF full of scanned photos? Not so much.</p>
-        <p><strong>7. Download and rename if needed.</strong> Click the green download button. The file saves as "originalname_compressed.pdf". You can rename it anything you want. No watermark. No "created with Truly Free PDF Tools" footer. Just a clean file.</p>
-        <p><strong>8. Compress another file immediately.</strong> There is no cooldown. Compress ten files in a row. Compress a hundred. The tool does not care. I have seen teachers compress an entire semester of worksheets in one sitting.</p>
+        <h2>How to choose a level</h2>
+        <p>The levels differ in two ways: how many pixels an image may keep, and how strongly the JPEG step squeezes it. The first is given in dots per inch (dpi).</p>
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={tableStyle}>
+            <thead><tr><th scope="col" style={thStyle}>Level</th><th scope="col" style={thStyle}>Image target</th><th scope="col" style={thStyle}>Good for</th><th scope="col" style={thStyle}>Our 4.2 MB photo test file became</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style={rowStyle}>Low</th><td style={tdStyle}>150 dpi</td><td style={tdStyle}>Printing at home or work, portfolios, anything with fine image detail</td><td style={tdStyle}>432 KB</td></tr>
+              <tr><th scope="row" style={rowStyle}>Medium</th><td style={tdStyle}>120 dpi</td><td style={tdStyle}>Reading on a screen, email, most scans</td><td style={tdStyle}>212 KB</td></tr>
+              <tr><th scope="row" style={rowStyle}>High</th><td style={tdStyle}>96 dpi</td><td style={tdStyle}>Upload forms with a strict limit, drafts</td><td style={tdStyle}>118 KB</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>We measured those sizes on November 6, 2026 with a synthetic file made mostly of large photos, so they show a best case. A text-only file in the same check went from 46 KB to 39 KB. Yours will land somewhere else. The full method is in <Link href="/blog/pdf-compression-test-results">our compression test</Link>.</p>
+        <p>A quick way to picture dpi: a Letter page is 11 inches tall, so at 150 dpi an image needs at most 1,650 pixels on its long side to fill it. A photo with 4,000 pixels on that side carries detail the page does not need. That surplus is what you can remove without noticing.</p>
+        <p>The cap is worked out from the page size, not from the space each photo takes up. A picture that fills a quarter of the page can therefore keep more detail than the number suggests.</p>
 
-        <h2>Why Truly Free PDF Tools Is Actually Free</h2>
-        <p>Honest answer: I run display ads on the homepage and blog pages. That is it. Not when you compress a file — that would be annoying. Just when you land on the site or read an article. The money covers hosting, domain renewal, and coffee. I do not make a profit. I built this because the PDF tool space is full of greed and I wanted one honest corner of the internet.</p>
-        <p>The privacy piece is non-negotiable for me. Because the tool runs locally, your PDF never touches my server. You are not "uploading" anything. You are just opening a file in your browser, and the browser processes it. Compare that to Smallpdf: every file you upload gets copied to their Amazon AWS servers. They keep it for 24 hours. Their privacy policy says they may use it "to improve their algorithms." That means humans could theoretically look at your tax return. No thanks.</p>
-        <p>No account means no data harvesting. I do not know your email. I do not know your name. I cannot sell your email to advertisers because I do not have it. You will never get a "we miss you" email from me. You will never have to click "unsubscribe" from a newsletter you never signed up for. Open the site, do your compression, close the tab. That is the whole transaction.</p>
+        <h2>Steps</h2>
+        <ol style={olStyle}>
+          <li style={liStyle}>Open the <Link href="/compress-pdf">compressor</Link> and choose your PDF. The file is processed in your browser and is not uploaded.</li>
+          <li style={liStyle}>Pick <strong>Low</strong> if quality matters most, or <strong>Medium</strong> if the file only has to look good on a screen.</li>
+          <li style={liStyle}>Run it and compare the original and compressed sizes.</li>
+          <li style={liStyle}>Open the new file. Look at faces, thin lines inside photos, stamps, and small text in scans. These show damage first.</li>
+          <li style={liStyle}>Too soft? Go back to the <strong>original</strong> and use a lighter level. Compressing the compressed copy again only adds more loss.</li>
+        </ol>
+        <p>Keep the original. What JPEG compression throws away cannot be brought back.</p>
+
+        <h2>Why some PDFs barely shrink</h2>
+        <ul style={ulStyle}>
+          <li style={liStyle}><strong>It is mostly text.</strong> There is little to remove. A modest drop is normal.</li>
+          <li style={liStyle}><strong>The images were already compressed.</strong> If a new version of an image would be larger than the old one, the tool keeps the old one.</li>
+          <li style={liStyle}><strong>The images are a type we skip.</strong> That includes CMYK images, common in files prepared for a print shop, and some less common formats.</li>
+          <li style={liStyle}><strong>The size comes from vectors or fonts.</strong> Detailed maps and CAD exports can hold a huge number of lines. See <Link href="/blog/pdf-compression-for-architects-and-cad-drawings">compressing architectural and CAD PDFs</Link>.</li>
+        </ul>
+        <p>If the result is not smaller, the tool says so and does not hand you a larger file.</p>
+
+        <h2>The last resort: image mode</h2>
+        <p>There is an option called <strong>Maximum compression (image mode)</strong>. It turns every page into a picture. It can help with a heavy vector drawing, but the cost is high: text can no longer be selected or searched, and links stop working. It accepts up to 100 pages. Avoid it for contracts, forms, resumes, or anything a screen reader has to read.</p>
+
+        <h2>When another option is better</h2>
+        <ul style={ulStyle}>
+          <li style={liStyle}><strong>For a print shop:</strong> send the original, or export again with the settings the shop gives you. Do not compress a print-ready file.</li>
+          <li style={liStyle}><strong>You have the source document:</strong> resize the photos there and export a new PDF. That gives you control over each image.</li>
+          <li style={liStyle}><strong>You are on a Mac:</strong> Preview can do it with <strong>File &gt; Export</strong> and the <strong>Reduce File Size</strong> filter. Apple notes that <a href="https://support.apple.com/guide/preview/reduce-the-size-of-a-pdf-prvw1509/mac" target="_blank" rel="noopener noreferrer">the result may be of lower quality</a>, so compare the two files.</li>
+          <li style={liStyle}><strong>The limit is an email limit:</strong> check the real number first in our <Link href="/blog/pdf-file-size-reducer-guide">guide to PDF email limits</Link>. You may need less compression than you think.</li>
+        </ul>
 
         <h2 id="faq">Frequently Asked Questions</h2>
-        <h3>What is the maximum file size I can compress?</h3>
-        <p>Technically, your browser's memory limit. I have successfully compressed a 500MB PDF on a laptop with 16GB of RAM. On a phone with 4GB of RAM, 100MB is safer. The tool will warn you if the file is too large for your device. Unlike Smallpdf's 1GB hard cap or iLovePDF's 20MB free cap, there is no artificial limit. If your computer can handle it, my tool can handle it.</p>
-        <h3>Will the compression remove my hyperlinks or form fields?</h3>
-        <p>No. The compressor preserves all interactive elements: hyperlinks, form fields, bookmarks, and annotations. I have tested this on PDFs with complex forms. Everything survives. The only thing that changes is the size of images and the compression of text streams. Your clickable links will still work.</p>
-        <h3>How does the quality compare to Adobe Acrobat's compression?</h3>
-        <p>For most PDFs, it is identical. Adobe uses similar algorithms (JPEG compression, downsampling, stream compression). The difference is Adobe charges $240 a year. I have run side-by-side tests: a 35MB PDF compressed to 8MB on both tools. I could not tell which was which. The only advantage Adobe has is batch processing of hundreds of files at once. But for single files or even a dozen files, you will not notice a difference.</p>
-        <h3>Can I compress a PDF that already has a password?</h3>
-        <p>Yes, once you unlock it. Encrypted PDFs can't be compressed directly, so the compressor asks you to remove the password first. Use our PDF Password Remover with the password you know, or leave it blank if the file opens without one, then compress the unlocked copy.</p>
-        <h3>Will the compressed PDF print at the same quality?</h3>
-        <p>It depends on your compression level. Low compression prints identically to the original. Medium compression may show slight image artifacts on glossy paper, but text remains sharp. High compression is not recommended for printing — images will look pixelated. If you are printing for a client, use Low. If you are just emailing a draft, Medium is fine.</p>
-        <h3>Why does Smallpdf watermark free compressions but you don't?</h3>
-        <p>Because Smallpdf wants you to pay. The watermark is a psychological trick: they give you an almost-useful file but ruin it with branding. You either pay or find another tool. I do not watermark because I am not trying to force you into a subscription. My revenue comes from ads, not from frustrating you into upgrading. It is a completely different business model, and I think mine is more honest.</p>
-        <p>Try the compressor right now. Drag a PDF in. See what happens. No watermark. No limit. If you are not happy with the quality, email me at info@klickifyagency.com and I will help you figure out the right settings.</p>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
 
         <AuthorBox />
       </ArticleWrapper>

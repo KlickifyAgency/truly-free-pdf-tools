@@ -1,34 +1,37 @@
 import type { Metadata } from "next";
+import type { CSSProperties } from "react";
 import Image from "next/image";
 import ArticleWrapper from "../../../components/blog/ArticleWrapper";
 import AuthorBox from "@/components/blog/AuthorBox";
 
 export const metadata: Metadata = {
-  title: "Hit Smallpdf's Daily Limit? How to Keep Working for Free",
-  description: "Locked out by Smallpdf's free-task limit mid-project? Finish your PDF now with a free tool that has no daily cap and no watermark, plus why Smallpdf limits free users.",
+  title: "Smallpdf Daily Limit: How to Keep Working for Free",
+  description: "Hit the Smallpdf daily limit? See how many free tasks you get, when it resets, why it can show up on a Pro account, and how to finish your file now.",
   alternates: { canonical: "https://trulyfreetools.com/blog/why-smallpdf-limits-free-users" },
 };
+
+const th: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid #e5e9eb", color: "#181c1e", fontWeight: 700 };
+const td: CSSProperties = { verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid #e5e9eb", color: "#2d3748" };
+
+const faqs = [
+  { q: "Will incognito mode or another browser get around the limit?", a: "Smallpdf does not explain how it counts free tasks, so we cannot promise a result either way. Using a tool without a daily cap is more dependable than trying to reset the counter." },
+  { q: "Does Smallpdf delete my files if I leave them there?", a: "Its help page says files are removed from its servers automatically one hour after processing, for most tools. Pro users can choose to store documents online with its File Storage service." },
+  { q: "Do your tools have a hidden limit too?", a: "There is no daily limit and we set no size cap. The real limit is the memory of your device. A very large file may fail on a phone and work on a computer." },
+];
 
 export default function WhySmallpdfLimitsFreeUsersPage() {
   const articleSchema = {
     "@context": "https://schema.org", "@type": "Article",
     headline: "Why Smallpdf Limits Free Users (And What to Do About It)",
-    description: "Smallpdf gives you two free tasks per day then locks you out. The real economics behind the limit, what their watermark costs you, and which unlimited free alternative to use instead.",
-    datePublished: "2026-06-09", dateModified: "2026-06-09",
+    description: "Hit the Smallpdf daily limit? See how many free tasks you get, when it resets, why it can show up on a Pro account, and how to finish your file now.",
+    datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
     publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
     mainEntityOfPage: "https://trulyfreetools.com/blog/why-smallpdf-limits-free-users",
   };
   const faqSchema = {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "Why does Smallpdf only give two free tasks per day?", acceptedAnswer: { "@type": "Answer", text: "Because their data shows that two tasks is the sweet spot. Enough to demonstrate value, not enough to satisfy most users. After two tasks, you either pay or leave. Enough people pay that this model is profitable." } },
-      { "@type": "Question", name: "Can I bypass Smallpdf's limit by using incognito mode?", acceptedAnswer: { "@type": "Answer", text: "No. They track you by IP address, browser fingerprint, and cookies. Even if you clear cookies, they still see your IP. Incognito mode does not hide your IP. You might get a few extra tasks, but eventually they will block you." } },
-      { "@type": "Question", name: "Is Smallpdf's paid plan worth $108 a year?", acceptedAnswer: { "@type": "Answer", text: "For a business that uses PDF tools daily, yes. For an individual who needs to compress a PDF once a month, no. That is why I built this alternative. Most people do not need a $108 subscription." } },
-      { "@type": "Question", name: "Does Truly Free PDF Tools have all the same features as Smallpdf?", acceptedAnswer: { "@type": "Answer", text: "No. We have five core tools: compressor, merger, splitter, password remover, and PDF-to-Word converter. Smallpdf has over 20 tools including OCR and e-signatures. For the tools we have, we are better (unlimited, no watermark). For tools we lack, you need another solution." } },
-      { "@type": "Question", name: "Is Smallpdf safe for sensitive documents?", acceptedAnswer: { "@type": "Answer", text: "Their security is industry-standard, but they store your files on AWS for 24 hours. That means the file exists on a server you do not control. For most documents, that is fine. For tax returns, medical records, or trade secrets, I would not risk it. Use a local tool like mine or PDF24." } },
-      { "@type": "Question", name: "Will Smallpdf ever remove the two-task limit?", acceptedAnswer: { "@type": "Answer", text: "No. That limit is central to their business model. If they gave unlimited free tasks, they would lose most of their paying customers. The limit is not a technical constraint; it is a deliberate choice. My tool has no limit because I made a different choice." } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   const speakableSchema = {
     "@context": "https://schema.org", "@type": "WebPage",
@@ -43,56 +46,94 @@ export default function WhySmallpdfLimitsFreeUsersPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqSchema) }} />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <ArticleWrapper
-        category="COMPARISON" categoryColor="#0058c3" categoryBg="#eff6ff"
+        category="GUIDE" categoryColor="#0058c3" categoryBg="#eff6ff"
         title="Why Smallpdf Limits Free Users (And What to Do About It)"
-        description="You have used Smallpdf. You know the frustration. You need to compress three PDFs. Smallpdf lets you do two for free. The third triggers a pop-up: 'Upgrade to Pro for unlimited tasks — $12/month.' You close the tab. You try again tomorrow. Two tasks. Then locked out again. This is not an accident. This is a deliberate business strategy."
-        date="June 9, 2026" readTime="8 min read"
+        description="How many free tasks Smallpdf gives you, when the limit resets, what to check if you pay for Pro, and how to finish your file today."
+        date="June 9, 2026 · Updated December 25, 2026" readTime="5 min read"
         relatedLinks={[
-          { href: "/blog/smallpdf-alternatives", label: "Smallpdf Alternatives" },
           { href: "/blog/best-free-pdf-tools-2026", label: "Best Free PDF Tools 2026" },
-          { href: "/blog/ilovepdf-alternative-free-unlimited", label: "iLovePDF Alternative" },
+          { href: "/blog/compress-pdf-without-losing-quality", label: "Compress PDF Without Losing Quality" },
+          { href: "/blog/how-to-merge-pdf-free", label: "How to Merge PDFs" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
-        <p>Smallpdf limits free users because they want you to pay. That is obvious. But the specific numbers — two tasks per day, watermarks on compressed files, email required for some tools — are chosen to maximize conversions. They have data showing that after two free tasks, a certain percentage of users will pay. The watermark makes the free output ugly, so you pay to remove it. The email requirement lets them retarget you with ads.</p>
-        <p>I do not blame Smallpdf for charging. They have 50+ employees, an office in Switzerland, and investors. They need revenue. What I blame them for is calling themselves "free." Two tasks per day is not free. It is a trial. And most users do not realize the limits until they hit them. That is deceptive.</p>
-        <p>Truly Free PDF Tools has no limits. Not because I am a saint, but because my costs are low. I run the site as an ad-supported side project. I do not have investors demanding growth. I can afford to give unlimited access. If you are tired of Smallpdf's limits, here is what you can do instead.</p>
+        <p>If you just hit the Smallpdf daily limit, you have three ways to keep working: finish the job in a tool without a daily cap, wait for the limit to reset (Smallpdf says 24 hours), or start a Pro trial. If you already pay for Pro and still see the message, you are probably signed in with a different email than the one that has the subscription.</p>
+        <p>We make one of the free tools mentioned below, so read our suggestions with that in mind. Everything about Smallpdf comes from its own pages, checked December 2026.</p>
 
-        <h2>The Real Economics of Smallpdf</h2>
-        <p>Let me break down Smallpdf's pricing. Their Pro plan is $12 per month or $108 per year. Their Team plan is $18 per month per user. They also have an Enterprise plan with custom pricing. In 2024, Smallpdf reportedly made over $30 million in revenue. That is not a small operation. They are a real business with real costs.</p>
-        <p>The free tier exists for one reason: to feed the paid tier. Two tasks per day is enough to get you hooked. You compress one file, it works well. You merge two files, it works well. Then you need a third task, and you hit the wall. At that moment, you are frustrated. The path of least resistance is to pay $12. That is the funnel.</p>
-        <p>The watermark on compressed files is even more aggressive. You compress a file, download it, and see "Smallpdf" across every page. To remove it, you pay. That is not "free with limitations." That is "free with vandalism." I would rather have no tool than a tool that ruins my file.</p>
-        <p>Then there is the privacy angle. Smallpdf stores every file you upload for 24 hours. Their privacy policy says they "may" delete it after that, but they also say they "may" use it to improve their algorithms. That means your document could be viewed by a human at Smallpdf. For a contract or tax return, that is unacceptable.</p>
+        <h2>Keep working right now</h2>
+        <p>Pick the line that matches the job you were in the middle of.</p>
+        <ul style={{ listStyle: "disc", paddingLeft: 24, marginBottom: 18 }}>
+          <li><strong>Compress, merge or split:</strong> use our <a href="/compress-pdf">compressor</a>, <a href="/merge-pdf">merger</a> or <a href="/split-pdf">splitter</a>. They run inside your browser, so the file is not uploaded. There is no daily limit, account or watermark.</li>
+          <li><strong>Get the text of a PDF into Word:</strong> our <a href="/pdf-to-word">PDF to Word tool</a> extracts plain paragraphs only. If you need the images, tables or layout, use <a href="https://tools.pdf24.org/en/" target="_blank" rel="noopener noreferrer">PDF24</a> instead.</li>
+          <li><strong>Remove a password you know:</strong> use our <a href="/remove-pdf-password">password remover</a>.</li>
+          <li><strong>OCR a scan, edit, sign or convert images:</strong> we do not offer these. PDF24 lists all of them and says its online tools are <a href="https://tools.pdf24.org/en/" target="_blank" rel="noopener noreferrer">free and without artificial limits</a>. Your file is uploaded to its servers, and PDF24 says it is <a href="https://tools.pdf24.org/en/faq" target="_blank" rel="noopener noreferrer">deleted within one hour</a>.</li>
+          <li><strong>You are on a Mac:</strong> the Preview app can <a href="https://support.apple.com/guide/preview/combine-pdfs-prvw43696/mac" target="_blank" rel="noopener noreferrer">combine PDFs</a> and <a href="https://support.apple.com/guide/preview/reduce-the-size-of-a-pdf-prvw1509/mac" target="_blank" rel="noopener noreferrer">reduce their size</a> with nothing to install.</li>
+        </ul>
+        <p>If Smallpdf already finished an earlier step, and lets you download it, save that file and continue from it. You do not have to start again from the original.</p>
 
-        <h2>What to Use Instead of Smallpdf (Free &amp; Unlimited)</h2>
-        <p>Here is your alternative: Truly Free PDF Tools. No limits, no watermarks, no account. Here is how to replicate every Smallpdf feature for free.</p>
-        <p><strong>1. Compress a PDF (Smallpdf charges $12/month after 2 tasks).</strong> Use our PDF Compressor. Unlimited compressions. No watermark. Choose Low, Medium, or High compression. Takes 5 seconds.</p>
-        <p><strong>2. Merge PDFs (Smallpdf limits to 2 tasks/day).</strong> Use our PDF Merger. Merge as many files as you want. Arrange them in any order. Download the combined PDF. No limit.</p>
-        <p><strong>3. Split a PDF (Smallpdf watermarks free splits).</strong> Use our PDF Splitter. Split every page into separate PDFs, or use custom ranges. No watermark. Unlimited splits.</p>
-        <p><strong>4. Remove a password (Smallpdf allows 2 unlocks/day).</strong> Use our PDF Password Remover. Unlock as many PDFs as you want. Requires the password. Works locally.</p>
-        <p><strong>5. Convert a PDF to Word (Smallpdf charges after 2 tasks).</strong> Use our <a href="/pdf-to-word">PDF to Word tool</a>. Works on text-based PDFs. No signup, no daily limit.</p>
-        <p><strong>6. For other tools (OCR, image-to-PDF conversion, editing).</strong> Smallpdf has tools we do not. For those, use a combination of free desktop software (LibreOffice, PDF24) or accept that some tasks require paid tools. I am honest about our limitations.</p>
+        <h2>What is the free daily limit, exactly?</h2>
+        <p>Expect one or two tasks a day. Smallpdf does not give one single number across its own pages:</p>
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={{ width: "100%", minWidth: 480, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+            <thead>
+              <tr>
+                <th scope="col" style={th}>Smallpdf page</th>
+                <th scope="col" style={th}>What it says about free use</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row" style={th}><a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">Help page</a></th>
+                <td style={td}>"Process up to 2 conversions per day", for people without an account and for free accounts</td>
+              </tr>
+              <tr>
+                <th scope="row" style={th}><a href="https://smallpdf.com/blog/xlsx-to-pdf" target="_blank" rel="noopener noreferrer">Excel to PDF article</a></th>
+                <td style={td}>"One free task per day on free plan"</td>
+              </tr>
+              <tr>
+                <th scope="row" style={th}><a href="https://play.google.com/store/apps/details?id=com.smallpdf.app.android" target="_blank" rel="noopener noreferrer">Android app listing</a></th>
+                <td style={td}>"Free to use with 1 daily tool task per day"</td>
+              </tr>
+              <tr>
+                <th scope="row" style={th}><a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">Pricing page</a></th>
+                <td style={td}>"Limited document downloads" and a "Daily download limit" next to most tools, with no number</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The practical reading: plan for one task, and treat a second one as a bonus. The help page applies the same allowance to visitors and to free accounts, so signing up for a free account is not described as a way to get more.</p>
 
-        <h2>Why Truly Free PDF Tools Is Actually Free</h2>
-        <p>I have explained the ad-supported model multiple times. But let me address the Smallpdf comparison directly. Why can I offer unlimited tasks while Smallpdf cannot? Because I am not trying to build a billion-dollar company. I am a solo developer. My costs are under $200 per year. Smallpdf's costs are in the millions. They have to charge.</p>
-        <p>The privacy difference is not a cost issue. Smallpdf could run tools locally like I do. They choose not to because running locally means they cannot see your files, cannot enforce limits, and cannot keep your documents. Their business model depends on you uploading files to their servers. My business model depends on nothing except you seeing an ad on my homepage.</p>
-        <p>I am not saying Smallpdf is evil. They provide a good service if you are willing to pay. What I am saying is that their "free" tier is misleading. Two tasks per day is not free. It is a demo. If you need a demo, use theirs. If you need real unlimited free tools, use mine.</p>
+        <h2>When does the limit reset?</h2>
+        <p>Smallpdf's article on separating pages says you can <a href="https://smallpdf.com/blog/how-to-separate-pdf-pages" target="_blank" rel="noopener noreferrer">upgrade to Pro or wait 24 hours</a> to use it for free again. Another of its articles says to <a href="https://smallpdf.com/blog/save-one-page-pdf" target="_blank" rel="noopener noreferrer">wait for the next day</a>. We found no page that names a clock time or time zone. If it still blocks you in the morning, count 24 hours from your last task.</p>
 
-        <h2 id="faq">Frequently Asked Questions</h2>
-        <h3>Why does Smallpdf only give two free tasks per day?</h3>
-        <p>Because their data shows that two tasks is the sweet spot. Enough to demonstrate value, not enough to satisfy most users. After two tasks, you either pay or leave. Enough people pay that this model is profitable.</p>
-        <h3>Can I bypass Smallpdf's limit by using incognito mode?</h3>
-        <p>No. They track you by IP address, browser fingerprint, and cookies. Even if you clear cookies, they still see your IP. Incognito mode does not hide your IP. You might get a few extra tasks, but eventually they will block you.</p>
-        <h3>Is Smallpdf's paid plan worth $108 a year?</h3>
-        <p>For a business that uses PDF tools daily, yes. For an individual who needs to compress a PDF once a month, no. That is why I built this alternative. Most people do not need a $108 subscription.</p>
-        <h3>Does Truly Free PDF Tools have all the same features as Smallpdf?</h3>
-        <p>No. We have five core tools: compressor, merger, splitter, password remover, and PDF-to-Word converter. Smallpdf has over 20 tools including OCR and e-signatures. For the tools we have, we are better (unlimited, no watermark). For tools we lack, you need another solution.</p>
-        <h3>Is Smallpdf safe for sensitive documents?</h3>
-        <p>Their security is industry-standard, but they store your files on AWS for 24 hours. That means the file exists on a server you do not control. For most documents, that is fine. For tax returns, medical records, or trade secrets, I would not risk it. Use a local tool like mine or PDF24.</p>
-        <h3>Will Smallpdf ever remove the two-task limit?</h3>
-        <p>No. That limit is central to their business model. If they gave unlimited free tasks, they would lose most of their paying customers. The limit is not a technical constraint; it is a deliberate choice. My tool has no limit because I made a different choice.</p>
-        <p>Stop hitting Smallpdf's limits. Try Truly Free PDF Tools. Compress ten files in a row. Merge twenty. Split a 500-page PDF. No pop-ups. No "upgrade now." Just free tools that work.</p>
+        <h2>The daily limit shows even though you have Pro</h2>
+        <p>Smallpdf answers this on its <a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">help page</a>. Its explanation is that you have probably logged into the wrong account. Check in this order:</p>
+        <ol style={{ listStyle: "decimal", paddingLeft: 24, marginBottom: 18 }}>
+          <li>Open your Smallpdf Account page and look at the "Plan" section. It shows whether the account you are in has a subscription.</li>
+          <li>If it shows no subscription, log out and try your other addresses. Work email, personal email and "sign in with" logins may belong to different accounts. The address that receives the Smallpdf invoice is a good clue.</li>
+          <li>If you were on a free trial and cancelled it, that is the likely reason. Smallpdf says a cancelled trial <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">drops to the free plan when the 7 days end</a>.</li>
+          <li>If you use a team plan, ask whoever manages it to confirm that your email is still on it. Team members are added and removed in the "Team" section.</li>
+          <li>If the Plan section does show Pro and the message stays, contact Smallpdf support through the help page. No other tool can fix that for you.</li>
+        </ol>
+        <p>While you wait for an answer, use one of the tools above for the urgent file. Do not buy a second subscription on another email just to clear the message.</p>
+
+        <h2>Why Smallpdf limits free users</h2>
+        <p>Because the subscription pays for the product. The Spanish version of its help center says so directly: Smallpdf offers a subscription <a href="https://smallpdf.com/es/support" target="_blank" rel="noopener noreferrer">to finance development</a>, and stays free for occasional users. The <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">pricing page</a> follows the same logic. Free gives limited downloads. Pro gives unlimited access, stronger compression, text editing and OCR.</p>
+        <p>That is a normal model, and the free plan is not a trick. Smallpdf also says it <a href="https://smallpdf.com/blog/online2pdf" target="_blank" rel="noopener noreferrer">does not add watermarks</a> to converted files, even on the free plan. An earlier version of this article claimed that it did. That was wrong, and we removed it.</p>
+
+        <h2>Is Pro worth paying for?</h2>
+        <p>It can be. The pricing page showed USD 108 per year (USD 9 per month, billed yearly) when we checked in December 2026. Prices can differ by country, so confirm yours. Pay for it if you use OCR, text editing, batch work or the mobile app most weeks. If you only merge or shrink a file now and then, a free tool covers it.</p>
+        <p>The free trial asks for payment details and <a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">turns into a paid plan</a> unless you cancel before it ends. If you start one just to finish today's file, cancel it the same day.</p>
+        <p>For a side by side view of the free options, see our <a href="/blog/best-free-pdf-tools-2026">comparison of free PDF tools</a>.</p>
+
+        <h2 id="faq">Frequently asked questions</h2>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
 
         <AuthorBox />
       </ArticleWrapper>

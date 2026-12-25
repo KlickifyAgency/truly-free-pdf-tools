@@ -1,39 +1,53 @@
+import type { CSSProperties } from "react";
 import type { Metadata } from "next";
 import Image from "next/image";
+import Link from "next/link";
 import ArticleWrapper from "../../../components/blog/ArticleWrapper";
 import AuthorBox from "@/components/blog/AuthorBox";
 
+const url = "https://trulyfreetools.com/blog/pdf-to-word-free-no-email";
+const title = "PDF to Word Free, No Email: What Really Works";
+const description = "Our free converter gives you the text only. See when that is enough, and when to open the PDF in Microsoft Word or Google Docs instead.";
+
 export const metadata: Metadata = {
-  title: "Convert PDF to Word Free (No Email Required)",
-  description: "Convert PDF to Word for free without giving your email address. Step-by-step guide. Honest about what converts well and what does not. No files uploaded to any server.",
-  alternates: { canonical: "https://trulyfreetools.com/blog/pdf-to-word-free-no-email" },
+  title,
+  description,
+  alternates: { canonical: url },
 };
+
+// One source for the visible FAQ and its JSON-LD, so they always match.
+const faqs = [
+  { q: "Why do some converters ask for an email address?", a: "Each service has its own reasons, such as creating an account or sending the finished file. Ours does not need one because the conversion happens in your browser and the file downloads directly." },
+  { q: "Can I turn the Word file back into a PDF?", a: "Yes. Save or export it as a PDF from Word or Google Docs. It will look like your edited document, not like the first PDF." },
+  { q: "Can I convert only a few pages?", a: "Our converter works on the whole file. Use Split PDF to take out the pages you want, then convert that smaller PDF." },
+];
+
+const ulStyle: CSSProperties = { listStyle: "disc", paddingLeft: 24, margin: "0 0 18px", color: "#2d3748" };
+const olStyle: CSSProperties = { ...ulStyle, listStyle: "decimal" };
+const liStyle: CSSProperties = { marginBottom: 8 };
+const tableStyle: CSSProperties = { width: "100%", minWidth: 520, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 };
+const thStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", background: "#f1f4f6", borderBottom: "2px solid #e5e9eb", fontWeight: 700 };
+const tdStyle: CSSProperties = { textAlign: "left", verticalAlign: "top", padding: "10px 12px", borderBottom: "1px solid #e5e9eb", color: "#2d3748" };
+const rowStyle: CSSProperties = { ...tdStyle, color: "#181c1e", fontWeight: 600 };
 
 export default function PdfToWordFreeNoEmailPage() {
   const articleSchema = {
     "@context": "https://schema.org", "@type": "Article",
-    headline: "Convert PDF to Word Free (No Email Required)",
-    description: "Convert PDF to Word for free without giving your email address. Step-by-step guide. Honest about what converts well and what does not. No files uploaded to any server.",
-    datePublished: "2026-06-09", dateModified: "2026-08-29",
+    headline: title,
+    description,
+    datePublished: "2026-06-09", dateModified: "2026-12-25",
     author: { "@type": "Person", name: "George Smith", url: "https://www.linkedin.com/in/george-smith-832113217/" },
     publisher: { "@type": "Organization", name: "TrulyFreeTools", url: "https://trulyfreetools.com" },
-    mainEntityOfPage: "https://trulyfreetools.com/blog/pdf-to-word-free-no-email",
+    mainEntityOfPage: url,
   };
   const faqSchema = {
     "@context": "https://schema.org", "@type": "FAQPage",
-    mainEntity: [
-      { "@type": "Question", name: "Why does the conversion look bad on my PDF?", acceptedAnswer: { "@type": "Answer", text: "Because your PDF has complex formatting. Columns, tables, text boxes, and unusual fonts do not convert well in any free tool. Even Adobe Acrobat can struggle. For complex PDFs, consider using OCR software to extract the text, then reformat manually in Word." } },
-      { "@type": "Question", name: "Do I need to give my email to download the Word file?", acceptedAnswer: { "@type": "Answer", text: "No. Never. There is no email field on any of my tools. You download instantly. I do not want your email. I have nothing to sell you." } },
-      { "@type": "Question", name: "How does this compare to Smallpdf's paid PDF to Word converter?", acceptedAnswer: { "@type": "Answer", text: "Smallpdf's paid converter is better for complex documents. They have invested heavily in their conversion engine. But they charge $108 a year. My converter is free and private. If you need the text of a simple document, mine is fine. If you need the layout kept, pay for Smallpdf or use Adobe." } },
-      { "@type": "Question", name: "Can I convert a scanned PDF (image-based) to Word?", acceptedAnswer: { "@type": "Answer", text: "No. My converter does not have OCR (optical character recognition). It only works on PDFs that already have selectable text. If your PDF is a scan of a paper document, you need an OCR tool. Try Tesseract.js (runs in browser) or a free desktop OCR tool." } },
-      { "@type": "Question", name: "Will my PDF be uploaded to a server?", acceptedAnswer: { "@type": "Answer", text: "No. The conversion happens entirely in your browser. The file never leaves your computer. This is different from Smallpdf, iLovePDF, and Adobe, which all upload your file to their servers." } },
-      { "@type": "Question", name: "Is there a file size limit?", acceptedAnswer: { "@type": "Answer", text: "Your browser's memory limit. For text-heavy PDFs, 50MB is fine. For image-heavy PDFs, try to stay under 20MB because the conversion library loads the entire file into memory. If the tool crashes, your file is too large or too complex. Try splitting the PDF first, then converting each part." } },
-    ],
+    mainEntity: faqs.map(({ q, a }) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
   };
   const speakableSchema = {
     "@context": "https://schema.org", "@type": "WebPage",
-    "@id": "https://trulyfreetools.com/blog/pdf-to-word-free-no-email#webpage",
-    url: "https://trulyfreetools.com/blog/pdf-to-word-free-no-email",
+    "@id": `${url}#webpage`,
+    url,
     speakable: { "@type": "SpeakableSpecification", cssSelector: ["#faq"] },
   };
 
@@ -44,54 +58,83 @@ export default function PdfToWordFreeNoEmailPage() {
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(speakableSchema) }} />
       <ArticleWrapper
         category="HOW-TO GUIDE" categoryColor="#16a34a" categoryBg="#f0fdf4"
-        title="Convert PDF to Word Free (No Email Required)"
-        description="You have a PDF. You need to edit the text. You do not have Adobe Acrobat. You Google 'PDF to Word free' and find a dozen tools. Every single one asks for your email. 'Enter your email to get the converted file.' You make up an email. They send a link. You click the link. Now they have your IP address and browser fingerprint. Two days later, you get spam: 'Convert unlimited PDFs for $9.99/month!'"
-        date="June 9, 2026" readTime="8 min read"
+        title={title}
+        description="Three free or already-paid ways to get an editable document, and an honest look at what each one keeps."
+        date="June 9, 2026 · Updated December 25, 2026" readTime="4 min read"
         relatedLinks={[
-          { href: "/blog/adobe-acrobat-alternative-free", label: "Adobe Acrobat Alternative" },
-          { href: "/blog/compress-pdf-without-losing-quality", label: "Compress PDF Without Losing Quality" },
-          { href: "/blog/best-free-pdf-tools-2026", label: "Best Free PDF Tools 2026" },
+          { href: "/pdf-to-word", label: "PDF to Word" },
+          { href: "/split-pdf", label: "Split a PDF" },
+          { href: "/blog/best-free-pdf-tools-2026", label: "Best Free PDF Tools" },
+          { href: "/blog/how-to-remove-pdf-password", label: "Remove a PDF Password" },
         ]}
       >
-        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}> — Founder, Klickify Agency</span></div></div>
+        <div style={{ display: "flex", alignItems: "center", gap: "12px", marginBottom: "32px", paddingBottom: "24px", borderBottom: "1px solid rgba(74,85,104,0.1)" }}><Image src="/george-smith.png" alt="George Smith" width={36} height={36} style={{ borderRadius: "50%", objectFit: "cover" }} /><div><span style={{ fontSize: "14px", fontWeight: 600, color: "#181c1e", letterSpacing: "-0.01em" }}>George Smith</span><span style={{ fontSize: "13px", color: "#718096", letterSpacing: "-0.01em" }}>, Founder, Klickify Agency</span></div></div>
 
-        <p>I hate this pattern. Converting PDF to Word is not magic. The PDF format is open. There are open-source libraries that can extract text. The only reason tools ask for your email is to build a mailing list. They are not protecting you from anything. They are harvesting leads.</p>
-        <p>Truly Free PDF Tools does not ask for your email. There is no account. No "sign up to download." But I need to be honest with you: our PDF to Word converter is not perfect. It works best on text-heavy PDFs with simple formatting. Complex layouts with multiple columns, tables, or images may not convert cleanly. For those, you need a paid tool like Adobe Acrobat or a desktop app like LibreOffice. But for most documents — contracts, essays, reports — our free converter works fine.</p>
+        <p>You can turn a PDF into a Word file without giving an email address with our <Link href="/pdf-to-word">PDF to Word tool</Link>, but know what you get: <strong>the text only</strong>. Images, tables, fonts and layout are not included. If you need the document to look like the original and you have Microsoft Word, open the PDF directly in Word. For a scan, use Google Docs.</p>
 
-        <h2>Smallpdf, iLovePDF, Adobe: The Email Harvesting Problem</h2>
-        <p>Let me show you what happens when you try to convert PDF to Word on these sites. Smallpdf's converter is actually good. But the free version limits you to two tasks per day and requires an email to download. If you try to bypass by using a fake email, they still send a verification link. That link tracks you. Their paid plan is $12 a month.</p>
-        <p>iLovePDF's converter requires an email for free users. It does not watermark Word files, but it limits you to two conversions per day and 20MB. Adobe's online converter requires an Adobe account, and after a couple of conversions, it pushes you toward a free trial of Acrobat Pro.</p>
-        <p>Sejda does not require an email, but their free tier limits you to three tasks per hour and 50 pages. Convert a 60-page PDF to Word? Denied. PDF24 has a PDF to Word converter, but it is desktop software and the conversion quality is mediocre. Plus, it only runs on Windows.</p>
-        <p>Truly Free PDF Tools: no email, no account, no daily limit, no page limit (beyond browser memory). The conversion happens locally in your browser. Your file never leaves your computer. The tradeoff is quality: you get the text only, with no layout, images, or tables. For simple documents, that is often all you need, and it is free and private.</p>
+        <h2>Pick the right way first</h2>
+        <div style={{ overflowX: "auto", marginBottom: 24 }}>
+          <table style={tableStyle}>
+            <thead><tr><td style={thStyle}></td><th scope="col" style={thStyle}>Our tool</th><th scope="col" style={thStyle}>Microsoft Word</th><th scope="col" style={thStyle}>Google Docs</th></tr></thead>
+            <tbody>
+              <tr><th scope="row" style={rowStyle}>What you need</th><td style={tdStyle}>A browser</td><td style={tdStyle}>Word 2016 or later, or Microsoft 365</td><td style={tdStyle}>A Google account</td></tr>
+              <tr><th scope="row" style={rowStyle}>Text</th><td style={tdStyle}>Yes</td><td style={tdStyle}>Yes</td><td style={tdStyle}>Yes</td></tr>
+              <tr><th scope="row" style={rowStyle}>Layout and images</th><td style={tdStyle}>No</td><td style={tdStyle}>Tries to match the original</td><td style={tdStyle}>Partly</td></tr>
+              <tr><th scope="row" style={rowStyle}>Tables</th><td style={tdStyle}>No, cells become plain text</td><td style={tdStyle}>Tries, but complex ones can fail</td><td style={tdStyle}>Not likely</td></tr>
+              <tr><th scope="row" style={rowStyle}>Scanned pages</th><td style={tdStyle}>No</td><td style={tdStyle}>A page may stay an image</td><td style={tdStyle}>Yes, it reads text in images</td></tr>
+              <tr><th scope="row" style={rowStyle}>File leaves your device</th><td style={tdStyle}>No</td><td style={tdStyle}>Depends on where you store it</td><td style={tdStyle}>Yes, it goes to Google Drive</td></tr>
+            </tbody>
+          </table>
+        </div>
+        <p>The Word and Google columns come from their own help pages, linked below and checked in December 2026.</p>
 
-        <h2>Step-by-Step: Convert PDF to Word for Free</h2>
-        <p>Here is how to do it. Keep your expectations realistic.</p>
-        <p><strong>1. Go to the <a href="/pdf-to-word">PDF to Word tool</a>.</strong> No signup, no email field. The page loads with a single upload area.</p>
-        <p><strong>2. Upload your PDF.</strong> The file stays on your device. You will see a preview of the first page.</p>
-        <p><strong>3. Click "Convert to Word."</strong> The tool extracts the text of each page and builds a .docx file. Bold, italics, lists, tables, and images do not carry over, and multi-column pages may read out of order. Scanned PDFs have no text to extract.</p>
-        <p><strong>4. Download the Word file.</strong> The output is a .docx file. Open it in Microsoft Word, LibreOffice, or Google Docs. Review the conversion. You will probably need to fix some formatting. That is normal for free PDF to Word converters.</p>
-        <p><strong>5. Edit the document.</strong> Once in Word, you can change text, add images, reformat paragraphs, etc. Save as a new PDF if needed.</p>
-        <p><strong>6. Repeat for other files.</strong> No daily limit. Convert as many PDFs as you want.</p>
+        <h2>Way 1: get the text with our tool</h2>
+        <p>This suits letters, essays, articles and simple contracts, when you plan to format the document again or paste the words somewhere else.</p>
+        <ol style={olStyle}>
+          <li style={liStyle}>Open <Link href="/pdf-to-word">PDF to Word</Link> and choose your file. There is no email field and no account.</li>
+          <li style={liStyle}>Click <strong>Convert to Word</strong>.</li>
+          <li style={liStyle}>Download the .docx file and open it in Word, Google Docs or LibreOffice.</li>
+        </ol>
+        <p>Lines are grouped into paragraphs, and each PDF page starts on a new page. Bold, headings and bullet styles have to be applied again. Pages with two columns, footnotes or side boxes can come out in an odd order, so read the result next to the original.</p>
 
-        <h2>Why Truly Free PDF Tools Is Actually Free</h2>
-        <p>I am going to be honest: the PDF to Word converter is the hardest tool to build. PDFs are not designed to be edited. They are designed for printing. Converting them to an editable format (Word) requires guessing where paragraphs end, how tables should be structured, and which text is a heading. Paid tools like Adobe Acrobat do this reasonably well because they have proprietary algorithms. Free tools struggle.</p>
-        <p>I built this converter using an open-source library called pdf2md (PDF to Markdown) and then converting Markdown to Word. It works for simple documents. For complex documents, it fails. But I decided to release it anyway because something is better than nothing. And because it runs locally, you are not uploading your document to some sketchy server just to get a mediocre conversion.</p>
-        <p>The business model is the same: display advertising on the homepage and blog. No ads on the converter tool itself. I do not make money from conversions. That is why I can offer the converter for free even though it is not perfect.</p>
+        <h2>Way 2: open the PDF in Microsoft Word</h2>
+        <p>If you already have Word, start here. Many people do not know that Word can do this.</p>
+        <ol style={olStyle}>
+          <li style={liStyle}>In Word, go to <strong>File &gt; Open</strong> and choose the PDF.</li>
+          <li style={liStyle}>Word says that it will make a copy and convert it. Select <strong>OK</strong>. <a href="https://support.microsoft.com/en-us/word/training/edit-a-pdf" target="_blank" rel="noopener noreferrer">The original PDF is not changed</a>.</li>
+          <li style={liStyle}>Edit the document, then save it as a Word file or as a PDF.</li>
+        </ol>
+        <p>Microsoft says this <a href="https://support.microsoft.com/en-us/word/opening-pdfs-in-word" target="_blank" rel="noopener noreferrer">works best with files that are mostly text</a>. The same page lists what does not convert well, including tables with cell spacing, footnotes that run over more than one page, frames, comments and tracked changes. A page made mostly of charts may arrive as one image that you cannot edit.</p>
+
+        <h2>Way 3: open the PDF with Google Docs</h2>
+        <p>This is the free choice for <strong>scanned pages</strong>, because Google Drive can turn the text in an image into real text.</p>
+        <ol style={olStyle}>
+          <li style={liStyle}>Upload the PDF to Google Drive on a computer.</li>
+          <li style={liStyle}>Right-click it and choose <strong>Open with &gt; Google Docs</strong>.</li>
+          <li style={liStyle}>To get a Word file, use <a href="https://support.google.com/docs/answer/49114?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener noreferrer"><strong>File &gt; Download</strong></a> and pick the Word format.</li>
+        </ol>
+        <p>Google's <a href="https://support.google.com/drive/answer/176692?hl=en&amp;co=GENIE.Platform%3DDesktop" target="_blank" rel="noopener noreferrer">help page</a> gives the conditions. The file should be 2 MB or smaller, and the page should be upright, sharp and evenly lit. Bold, italics, font size and line breaks are likely to be kept. Lists, tables, columns and footnotes are not likely to be detected.</p>
+        <p>A larger scan can be <Link href="/split-pdf">split into parts</Link> or <Link href="/compress-pdf">compressed</Link> first. Use light compression, because blurry letters are harder to read.</p>
+
+        <h2>Why the conversion is never perfect</h2>
+        <p>A PDF stores where each piece of text sits on the page. It usually does not say "this is a paragraph" or "this is a table". Microsoft explains that a table in a PDF is <a href="https://support.microsoft.com/en-us/word/opening-pdfs-in-word" target="_blank" rel="noopener noreferrer">a set of lines with no relationship to the content in the cells</a>. Every converter has to guess the structure, so two programs can give you two different documents from the same file.</p>
+        <p>If you can, ask the author for the original Word file. It beats any conversion.</p>
+
+        <h2>Common problems with our converter</h2>
+        <ul style={ulStyle}>
+          <li style={liStyle}><strong>"No text found."</strong> The PDF is probably a scan. Try selecting a word in your PDF reader. If you cannot, use Way 3.</li>
+          <li style={liStyle}><strong>The letters come out as nonsense.</strong> Some PDFs carry fonts that show the right shapes but do not say which letters they are. Reading the page as an image, as in Way 3, can get around this.</li>
+          <li style={liStyle}><strong>The file has a password.</strong> If you know it, <Link href="/remove-pdf-password">remove it from a copy</Link> first.</li>
+          <li style={liStyle}><strong>You only want to fix one typo or fill in a form.</strong> Do not convert at all. A PDF editor or your reader's form tools will keep the layout intact.</li>
+        </ul>
 
         <h2 id="faq">Frequently Asked Questions</h2>
-        <h3>Why does the conversion look bad on my PDF?</h3>
-        <p>Because your PDF has complex formatting. Columns, tables, text boxes, and unusual fonts do not convert well in any free tool. Even Adobe Acrobat can struggle. For complex PDFs, consider using OCR software to extract the text, then reformat manually in Word.</p>
-        <h3>Do I need to give my email to download the Word file?</h3>
-        <p>No. Never. There is no email field on any of my tools. You download instantly. I do not want your email. I have nothing to sell you.</p>
-        <h3>How does this compare to Smallpdf's paid PDF to Word converter?</h3>
-        <p>Smallpdf's paid converter is better for complex documents. They have invested heavily in their conversion engine. But they charge $108 a year. My converter is free and private. If you need the text of a simple document, mine is fine. If you need the layout kept, pay for Smallpdf or use Adobe.</p>
-        <h3>Can I convert a scanned PDF (image-based) to Word?</h3>
-        <p>No. My converter does not have OCR (optical character recognition). It only works on PDFs that already have selectable text. If your PDF is a scan of a paper document, you need an OCR tool. Try Tesseract.js (runs in browser) or a free desktop OCR tool.</p>
-        <h3>Will my PDF be uploaded to a server?</h3>
-        <p>No. The conversion happens entirely in your browser. The file never leaves your computer. This is different from Smallpdf, iLovePDF, and Adobe, which all upload your file to their servers.</p>
-        <h3>Is there a file size limit?</h3>
-        <p>Your browser's memory limit. For text-heavy PDFs, 50MB is fine. For image-heavy PDFs, try to stay under 20MB because the conversion library loads the entire file into memory. If the tool crashes, your file is too large or too complex. Try splitting the PDF first, then converting each part.</p>
-        <p>Try the converter on a simple PDF — like a letter or a report. It will work fine. If you need perfect conversion every time, buy Adobe Acrobat. But if you are okay with occasional formatting fixes, this free tool will save you money.</p>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
 
         <AuthorBox />
       </ArticleWrapper>

@@ -3,155 +3,211 @@ import Link from 'next/link'
 import ArticleWrapper from '@/components/blog/ArticleWrapper'
 import AuthorBox from '@/components/blog/AuthorBox'
 
+const url = 'https://trulyfreetools.com/blog/pdf-compression-for-architects-and-cad-drawings'
+const description = "Why a compressor barely shrinks a vector CAD PDF, which AutoCAD and Revit export settings do, and how to avoid ruining the printed sheet."
+
 export const metadata: Metadata = {
-  title: 'PDF Compression for Architects and CAD Drawings',
-  description: 'A step-by-step guide to compress PDF files that contain architectural plans and CAD drawings without losing essential detail.',
-  alternates: {
-    canonical: 'https://trulyfreetools.com/blog/pdf-compression-for-architects-and-cad-drawings'
-  }
+  title: "Compress CAD and Architectural PDFs: What Works",
+  description,
+  alternates: { canonical: url },
+}
+
+const thStyle = { textAlign: 'left' as const, padding: '10px 12px', borderBottom: '2px solid #e5e9eb', color: '#181c1e' }
+const tdStyle = { padding: '10px 12px', borderBottom: '1px solid #e5e9eb', verticalAlign: 'top' as const, color: '#2d3748' }
+
+const faqs = [
+  {
+    q: "Does compressing a PDF change the scale of the drawing?",
+    a: "Not with our tool. The page keeps its dimensions and only the images inside are re-encoded. Scale problems usually come from the print dialog, when “Fit” is selected instead of “Actual size”.",
+  },
+  {
+    q: "Can I get a DWG back from a compressed PDF?",
+    a: "Not with our tool, and compression does not make it any easier. Always keep the original DWG or RVT file, and treat the PDF as a copy for viewing and printing.",
+  },
+  {
+    q: "Which level should I use for a set with renders?",
+    a: "Start with Low (150 dpi). If the file is still too large and it is only for screen review, try Medium. Compare a render and a small detail before sending it.",
+  },
+]
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: "How to Compress a CAD or Architectural PDF",
+  description,
+  datePublished: '2026-10-16',
+  dateModified: '2026-12-25',
+  author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
+  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  mainEntityOfPage: url,
+  inLanguage: 'en',
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export default function Page() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "PDF Compression for Architects and CAD Drawings",
-    "image": [],
-    "author": {
-      "@type": "Person",
-      "name": "George Smith",
-      "jobTitle": "Founder, Klickify Agency"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Truly Free Tools",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://trulyfreetools.com/logo.png"
-      }
-    },
-    "datePublished": "2026-10-16",
-    "dateModified": "2026-10-16",
-    "description": "A step-by-step guide to compress PDF files that contain architectural plans and CAD drawings without losing essential detail."
-  }
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can I compress a PDF with a high resolution CAD drawing without losing detail?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Vector linework is not a raster image, so compressing a PDF by lowering image resolution does not redraw those lines and they generally stay sharp. If the drawing contains scanned or raster images, choose a lower compression level to protect their detail."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Does compressing a PDF affect the quality of embedded images?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "If you choose a moderate compression setting, image quality will stay acceptable while the overall size drops."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "What if I need to send a CAD PDF via email?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Compressing first allows you to stay within most email limits, especially for large plans."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Will the PDF remain editable after compression?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "A PDF is not a native CAD format, so you edit the drawing in your original CAD file rather than the PDF. Keep your source file for future changes and treat the compressed PDF as a copy for sharing and viewing."
-        }
-      }
-    ]
-  }
-
   return (
     <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
       <ArticleWrapper
-        category="PDF Tools"
+        category="CAD & PLANS"
         categoryColor="#004a8d"
         categoryBg="#e0f0ff"
-        title="PDF Compression for Architects and CAD Drawings"
-        description="Learn how to reduce the size of architectural PDF files without sacrificing detail. Practical tips for architects and CAD professionals."
-        date="2026-10-16"
-        readTime="12 min"
+        title="How to Compress a CAD or Architectural PDF"
+        description="Why a compressor barely shrinks a line drawing, which export settings do, and what to check before you print."
+        date="October 16, 2026 · Updated December 25, 2026"
+        readTime="5 min read"
         relatedLinks={[
-          { href: '/blog/best-free-pdf-tools-2026', label: 'Best Free PDF Tools 2026' },
-          { href: '/blog/como-comprimir-pdf-sin-perder-calidad', label: 'How to Compress PDF Without Losing Quality' },
-          { href: '/blog/pdf-file-size-reducer-guide', label: 'PDF File Size Reducer Guide' }
+          { href: "/compress-pdf", label: "Compress PDF" },
+          { href: "/blog/pdf-file-size-reducer-guide", label: "PDF File Size Reducer Guide" },
+          { href: "/blog/how-to-split-pdf-free", label: "How to Split a PDF" },
+          { href: "/blog/pdf-compression-test-results", label: "Compression Test Results" },
         ]}
       >
-        <h2>1. Why Architects Need Smaller PDFs</h2>
-        <p>Anyone who works with architectural drawings knows the frustration of large PDF files. File size can affect upload speed, email limits, cloud storage costs, and the ability to share plans with clients who may only have a basic laptop. A well-compressed PDF keeps the lines crisp, the colors true, and the file within reasonable limits for everyday use.</p>
+        <p>If your drawing set was exported as pure linework, a PDF compressor will barely change its size, because most compressors shrink images and a line drawing has none. The real savings are in the export settings of AutoCAD or Revit. If the set contains renders, site photos, scans or shaded views, compression can help a lot.</p>
 
-        <h2>2. Prepare the Source File</h2>
-        <p>Before you compress, make sure your CAD software exports the drawing in PDF format with the following settings:</p>
-        <ul>
-          <li><strong>Vector export:</strong> Use vector settings for lines and curves, not raster images.</li>
-          <li><strong>Image quality:</strong> If raster images are necessary, export them at a maximum of 300 dpi.</li>
-          <li><strong>Layers:</strong> Keep layers organized; this helps when you later want to edit the file.</li>
+        <h2>First, find out what is inside the PDF</h2>
+
+        <p>Open the file and zoom in as far as the viewer allows on a wall line, then on a logo or a render.</p>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}><strong>The edge stays sharp:</strong> it is vector. The PDF stores the line as an instruction (“draw from here to there”), not as pixels.</li>
+          <li style={{ marginBottom: 8 }}><strong>The edge turns into squares:</strong> it is raster, meaning an image made of pixels.</li>
+          <li style={{ marginBottom: 8 }}><strong>Everything on the sheet turns into squares:</strong> the whole page is a picture, either a scan or a view that the CAD program rasterized on export.</li>
         </ul>
-        <p>These steps reduce the burden on the compressor and keep the drawing’s detail intact.</p>
 
-        <h2>3. Use the Right Compression Tool</h2>
-        <p>A good free option for architectural PDFs is <Link href="/compress-pdf">the PDF compressor on Truly Free Tools</Link>. It compresses a single file at a time with adjustable quality levels. Here’s how to use it:</p>
-        <ol>
-          <li>Open the compressor page and choose your PDF. The file is processed in your browser, so it is never uploaded to a server.</li>
-          <li>Select “High” compression for maximum size reduction, or “Medium” if you need a balance between size and quality.</li>
-          <li>Click “Compress” and download the result.</li>
+        <div style={{ overflowX: 'auto', marginBottom: 24 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+            <thead>
+              <tr>
+                <th style={thStyle}>What makes the file heavy</th>
+                <th style={thStyle}>What to do</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={tdStyle}>Renders, aerial photos, scanned details</td>
+                <td style={tdStyle}>Compress the PDF, or lower the raster quality on export</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Shaded or shadowed Revit views</td>
+                <td style={tdStyle}>Change the view settings and export again</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Very dense linework: hatches, contours, imported detail</td>
+                <td style={tdStyle}>Simplify the drawing. A compressor will not help much</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Many sheets in one file</td>
+                <td style={tdStyle}>Split it by discipline or by sheet</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <h2>What a compressor does to a drawing</h2>
+
+        <p>Our <Link href="/compress-pdf">Compress PDF tool</Link> re-encodes the images inside the file as JPEG and cleans up the file structure. Text, fonts, links and vector drawings stay as they are. So a plan with no images may come back almost the same size, or the tool will tell you there is little left to compress. That is not an error.</p>
+
+        <p>Large sheets have a catch. The tool limits each image to the pixels needed to cover the longest side of the page at the level you choose. For a 36 × 24 inch sheet that works out to:</p>
+
+        <div style={{ overflowX: 'auto', marginBottom: 24 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+            <thead>
+              <tr>
+                <th style={thStyle}>Level</th>
+                <th style={thStyle}>Resolution</th>
+                <th style={thStyle}>Longest side of an image, at most</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={tdStyle}>Low</td>
+                <td style={tdStyle}>150 dpi</td>
+                <td style={tdStyle}>5,400 pixels</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Medium</td>
+                <td style={tdStyle}>120 dpi</td>
+                <td style={tdStyle}>4,320 pixels</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>High</td>
+                <td style={tdStyle}>96 dpi</td>
+                <td style={tdStyle}>3,456 pixels</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+
+        <p>For a scanned sheet, start with Low. At 96 dpi, small dimension text on a full-size scan can become hard to read. The tool also skips CMYK images and pure black-and-white (1-bit) images, so an old bilevel scan of a blueprint may not shrink at all.</p>
+
+        <p>The file is processed in your browser and is not uploaded, which is useful when a project is under a confidentiality agreement. Very large sets are more reliable on a computer than on a phone.</p>
+
+        <h2>AutoCAD: settings that change the size</h2>
+
+        <p>These options are in Autodesk’s <a href="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-36D8C81E-754F-4C7A-844E-3A5A131801D9.htm" target="_blank" rel="noopener noreferrer">Export to PDF Options dialog</a> (the EXPORTPDF command). The <a href="https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-LT/files/GUID-D51537B5-2F74-47F5-A9AE-046406895417.htm" target="_blank" rel="noopener noreferrer">PDF options of the PUBLISH command</a> include the same quality settings.</p>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}><strong>Vector quality.</strong> For a PDF that will be printed, Autodesk says to match the resolution of the plotter or printer. It also warns that a higher resolution means a larger file and slower printing.</li>
+          <li style={{ marginBottom: 8 }}><strong>Raster image quality.</strong> Controls the images, and cannot be set higher than the vector quality. Lower this first if the sheet contains photos or renders.</li>
+          <li style={{ marginBottom: 8 }}><strong>Convert all text to geometry.</strong> Leave it off unless you need it. Autodesk states that it increases the file size and that text can look pixelated at high zoom.</li>
+          <li style={{ marginBottom: 8 }}><strong>SHX fonts.</strong> AutoCAD always converts SHX text to geometry, even with that option off. TrueType fonts can be embedded instead.</li>
+          <li style={{ marginBottom: 8 }}><strong>Layer information.</strong> Include it if the recipient needs to turn layers on and off. Leave it out if they only need to look at the sheet.</li>
+        </ul>
+
+        <h2>Revit: keep views in vector</h2>
+
+        <p>Autodesk recommends <a href="https://help.autodesk.com/cloudhelp/2027/ENU/Revit-DocumentPresent/files/GUID-EDEA2E5D-6094-4B9D-A4E7-43C95A3E0615.htm" target="_blank" rel="noopener noreferrer">vector processing whenever possible</a> and says it typically produces much smaller print files than raster processing. But Revit switches a view to raster on its own, even with Vector selected, when the view uses:</p>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>a shaded, Realistic or Textures visual style</li>
+          <li style={{ marginBottom: 8 }}>shadows, ambient shadows, sketchy lines or depth cueing</li>
+          <li style={{ marginBottom: 8 }}>point clouds</li>
+          <li style={{ marginBottom: 8 }}>a gradient, sky or image background</li>
+        </ul>
+
+        <p>If one sheet is far heavier than the others, look for one of these. Turn it off in views that do not need it, such as a plan with ambient shadows left on, and export again. On a mixed sheet, Revit rasterizes only the views that require it.</p>
+
+        <h2>When flattening makes sense</h2>
+
+        <p>“Flattening” can mean two things, and they have different risks.</p>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}><strong>Flattening transparency.</strong> This turns overlapping transparent objects into opaque ones for printers that struggle with them. Acrobat Pro does it with <a href="https://helpx.adobe.com/acrobat/using/transparency-flattening-acrobat-pro.html" target="_blank" rel="noopener noreferrer">Flattener Preview</a>. High settings keep more objects as vectors and low settings turn more of them into pixels. It fixes printing problems. It is not a reliable way to shrink a file.</li>
+          <li style={{ marginBottom: 8 }}><strong>Turning the page into a picture.</strong> Our optional image mode does this. Layers, links and selectable text are gone, and every line is limited to 150 dpi or less. It can rescue a very dense drawing that someone only needs to view on a screen. Do not use it for a set that will be built from, measured or marked up.</li>
+        </ul>
+
+        <h2>Before you print or issue the set</h2>
+
+        <ol style={{ listStyle: 'decimal', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>Keep the original export and compress a copy.</li>
+          <li style={{ marginBottom: 8 }}>Check the smallest dimension text and the thinnest line at 100% and at high zoom.</li>
+          <li style={{ marginBottom: 8 }}>Print one sheet at <strong>Actual size</strong>. In Acrobat, <a href="https://helpx.adobe.com/acrobat/current/basic-pdf-printing-tasks.html" target="_blank" rel="noopener noreferrer">“Fit” enlarges or reduces the page</a> to the paper, so the printed scale is no longer true.</li>
+          <li style={{ marginBottom: 8 }}>Measure the scale bar or a known dimension on the paper.</li>
+          <li style={{ marginBottom: 8 }}>Compress <strong>before</strong> applying a digital seal or certificate signature. Rewriting the file afterward changes the signed content, and the signature can show as invalid.</li>
         </ol>
-        <p>Because the tool works in your browser, no file leaves your device. This is essential for protecting sensitive architectural data.</p>
 
-        <h2>4. Verify Detail After Compression</h2>
-        <p>Open the compressed file in a PDF viewer such as Adobe Acrobat Reader or a lightweight viewer like SumatraPDF. Check the following:</p>
-        <ul>
-          <li>Lines remain sharp and not pixelated.</li>
-          <li>Text annotations are clear.</li>
-          <li>Color fills match the original.</li>
-        </ul>
-        <p>If anything looks off, return to your source PDF and adjust the export settings or try the “Medium” compression option instead of “High”.</p>
+        <h2>Still too big to send?</h2>
 
-        <h2>5. Save the File with a New Name</h2>
-        <p>Keep the original PDF untouched. Save the compressed version with a suffix such as “_compressed” to avoid confusion. For example: <code>building-plan_compressed.pdf</code>. This practice preserves a master copy for future edits.</p>
+        <p><Link href="/split-pdf">Split the set</Link> into architectural, structural and MEP files, or send a link instead of an attachment. Our guide to <Link href="/blog/how-to-share-pdf-files-securely">sharing PDF files securely</Link> covers link permissions and expiration dates.</p>
 
-        <h2>6. Share the Compressed PDF</h2>
-        <p>With the file size reduced, you can now:</p>
-        <ul>
-          <li>Email it directly to clients.</li>
-          <li>Upload it to a shared drive or project management platform.</li>
-          <li>Embed it in a presentation or proposal without worrying about memory limits.</li>
-        </ul>
-        <p>Because the file is smaller, it will load faster for clients who have slower internet connections.</p>
-
-        <h2>7. Repeat for Additional Files</h2>
-        <p>Apply the same steps for each PDF you create. Over time, you’ll build a library of compressed drawings that are ready for sharing, printing, or archiving.</p>
-
-        <h2>FAQ</h2>
-        <dl>
-          <dt>Can I compress a PDF with a high resolution CAD drawing without losing detail?</dt>
-          <dd>Vector linework is not a raster image, so compressing a PDF by lowering image resolution does not redraw those lines and they generally stay sharp. If the drawing contains scanned or raster images, choose a lower compression level to protect their detail.</dd>
-
-          <dt>Does compressing a PDF affect the quality of embedded images?</dt>
-          <dd>If you choose a moderate compression setting, image quality will stay acceptable while the overall size drops.</dd>
-
-          <dt>What if I need to send a CAD PDF via email?</dt>
-          <dd>Compressing first allows you to stay within most email limits, especially for large plans.</dd>
-
-          <dt>Will the PDF remain editable after compression?</dt>
-          <dd>A PDF is not a native CAD format, so you edit the drawing in your original CAD file rather than the PDF. Keep your source file for future changes and treat the compressed PDF as a copy for sharing and viewing.</dd>
-        </dl>
-
-        <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-        <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+        <h2>Frequently asked questions</h2>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
 
         <AuthorBox />
       </ArticleWrapper>

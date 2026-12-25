@@ -3,197 +3,208 @@ import Link from 'next/link'
 import ArticleWrapper from '@/components/blog/ArticleWrapper'
 import AuthorBox from '@/components/blog/AuthorBox'
 
+const url = 'https://trulyfreetools.com/blog/how-to-sign-a-pdf-on-android-without-an-app'
+const description = "Sign a PDF on Android with what your phone already has: Files by Google, Google Drive or Chrome. Exact steps, limits, and when to use Adobe."
+
 export const metadata: Metadata = {
-  title: 'How to Sign a PDF on Android without an App',
-  description: 'Step-by-step guide to sign a PDF on Android using only built-in tools and free online services-no app downloads needed.',
-  alternates: {
-    canonical: 'https://trulyfreetools.com/blog/how-to-sign-a-pdf-on-android-without-an-app'
-  }
+  title: "How to Sign a PDF on Android Without an App",
+  description,
+  alternates: { canonical: url },
+}
+
+const thStyle = { textAlign: 'left' as const, padding: '10px 12px', borderBottom: '2px solid #e5e9eb', color: '#181c1e' }
+const tdStyle = { padding: '10px 12px', borderBottom: '1px solid #e5e9eb', verticalAlign: 'top' as const, color: '#2d3748' }
+
+const faqs = [
+  {
+    q: "Can I sign with a photo of my signature?",
+    a: "The Google tools described here have a pen, not an option to insert an image. If you must use a saved signature, use a tool made for signing, such as Adobe Acrobat.",
+  },
+  {
+    q: "Can I sign without Google Drive or an Adobe account?",
+    a: "Not with the methods on this page: Files by Google saves the signed copy to Drive, and Adobe asks you to sign in. The alternative is to print the page, sign it on paper and scan it.",
+  },
+  {
+    q: "Can the other person erase my drawn signature?",
+    a: "Possibly. A pen annotation can stay as a separate layer that some editors can change. Keep your own copy of what you sent. If tampering is a real concern, ask for a certificate signature.",
+  },
+]
+
+const articleJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'Article',
+  headline: "How to Sign a PDF on Android Without an App",
+  description,
+  datePublished: '2026-10-30',
+  dateModified: '2026-12-25',
+  author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
+  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  mainEntityOfPage: url,
+  inLanguage: 'en',
+}
+
+const faqJsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'FAQPage',
+  mainEntity: faqs.map(({ q, a }) => ({
+    '@type': 'Question',
+    name: q,
+    acceptedAnswer: { '@type': 'Answer', text: a },
+  })),
 }
 
 export default function Page() {
-  const articleJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "Article",
-    "headline": "How to Sign a PDF on Android without an App",
-    "description": "A practical guide to digitally sign PDF documents on an Android device without installing any additional app.",
-    "datePublished": "2026-10-30",
-    "author": {
-      "@type": "Person",
-      "name": "George Smith"
-    },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Truly Free Tools",
-      "logo": {
-        "@type": "ImageObject",
-        "url": "https://trulyfreetools.com/logo.png"
-      }
-    },
-    "url": "https://trulyfreetools.com/blog/how-to-sign-a-pdf-on-android-without-an-app"
-  }
-
-  const faqJsonLd = {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      {
-        "@type": "Question",
-        "name": "Can I sign a PDF without installing any third-party app?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Use the built-in Android PDF viewer or free online services that allow you to add a signature image."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Is the signed PDF secure?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "The security depends on the method. A simple image overlay is less secure than a digital certificate. For legal or high-risk documents, you may need a cryptographic digital signature instead."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Do I need to export the PDF to my computer first?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "No. All steps can be performed directly on your Android device."
-        }
-      },
-      {
-        "@type": "Question",
-        "name": "Can I use a stylus or finger to draw my signature?",
-        "acceptedAnswer": {
-          "@type": "Answer",
-          "text": "Yes. Many online tools let you draw directly on the screen, capturing your signature as a PNG."
-        }
-      }
-    ]
-  }
-
   return (
-    <ArticleWrapper
-      category="PDF Tools"
-      categoryColor="#4a90e2"
-      categoryBg="#e0f0ff"
-      title="How to Sign a PDF on Android without an App"
-      description="Step-by-step guide to sign a PDF on Android using only built-in tools and free online services-no app downloads needed."
-      date="2026-10-30"
-      readTime="9 min"
-      relatedLinks={[
-        { href: '/blog/how-to-combine-pdf-and-images-in-a-single-document', label: 'Combine PDF and Images' },
-        { href: '/blog/how-to-convert-pdf-to-html', label: 'Convert PDF to HTML' },
-        { href: '/blog/how-to-convert-pdf-to-png-for-presentations', label: 'Convert PDF to PNG' },
-        { href: '/blog/how-to-merge-pdf-free', label: 'Merge PDF for Free' },
-        { href: '/blog/how-to-remove-pdf-password', label: 'Remove PDF Password' }
-      ]}
-    >
-      <script type="application/ld+json">{JSON.stringify(articleJsonLd)}</script>
-      <script type="application/ld+json">{JSON.stringify(faqJsonLd)}</script>
+    <>
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(articleJsonLd) }} />
+      <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }} />
+      <ArticleWrapper
+        category="ANDROID"
+        categoryColor="#2563eb"
+        categoryBg="#e0f0ff"
+        title="How to Sign a PDF on Android Without an App"
+        description="Use Files by Google, Google Drive or your browser. Exact steps, and when a drawn signature is not enough."
+        date="October 30, 2026 · Updated December 25, 2026"
+        readTime="5 min read"
+        relatedLinks={[
+          { href: "/blog/how-to-share-pdf-files-securely", label: "How to Share PDF Files Securely" },
+          { href: "/compress-pdf", label: "Compress PDF" },
+          { href: "/merge-pdf", label: "Merge PDF" },
+          { href: "/blog/best-free-pdf-tools-2026", label: "Best Free PDF Tools 2026" },
+        ]}
+      >
+        <p>You can sign a PDF on Android without installing anything new if your phone already has <strong>Files by Google</strong> or <strong>Google Drive</strong>. Open the PDF, tap the edit (pencil) button at the bottom right, choose the pen, write your signature with your finger, and save a copy. If you want to use only the browser, Adobe’s web tool works too, but it uploads the file and asks you to sign in.</p>
 
-      <h2>1. Gather the PDF and Your Signature</h2>
-      <p>
-        Important documents often need a signature while you are away from a computer — a lease agreement, a contract, or a school form. The first step is to locate the PDF that needs a signature and decide how you want your signature to look. Most people prefer a handwritten style, but a simple typed version can also serve the purpose.
-      </p>
-      <p>
-        If you don’t already have a digital copy of your signature, you can create one in three ways:
-      </p>
-      <ul>
-        <li>
-          <strong>Scan a handwritten signature:</strong> Use a scanner app or the camera on your phone to capture the signature on white paper, then crop and save it as a PNG. This works best when the paper is flat and the lighting is even.
-        </li>
-        <li>
-          <strong>Draw with a stylus or finger:</strong> Many online tools let you sketch your signature directly on the screen. This is convenient if you’re working from a tablet or a phone with a stylus.
-        </li>
-        <li>
-          <strong>Type a stylized signature:</strong> Use a web service that generates a signature image from typed text. This is quick but may look less authentic.
-        </li>
-      </ul>
+        <p>Truly Free Tools does not have a signing tool, so nothing below depends on our site.</p>
 
-      <h2>2. Open the PDF in the Built-in Viewer</h2>
-      <p>
-        Android’s default PDF viewer is enough to open and read the file. Open the PDF by tapping it in your file manager or by using a browser to download it and then tap the download. The file will appear in the viewer, which lets you zoom, scroll, and select text. If you also need to combine several documents into one before signing, <Link href="/blog/how-to-merge-pdf-free">here’s a free tool</Link> that merges PDFs in your browser without installation.
-      </p>
+        <h2>Which method to use</h2>
 
-      <h2>3. Capture Your Signature as an Image</h2>
-      <p>
-        The easiest way to insert a signature is to use a free online signature-maker that lets you draw or upload a PNG. The general steps look like this:
-      </p>
-      <ol>
-        <li>
-          Open a free online signature-maker site in your mobile browser. No app download is needed.
-        </li>
-        <li>
-          Choose the option to create a signature, then either draw with your finger or upload the PNG you saved earlier.
-        </li>
-        <li>
-          Once the signature looks right, download it as a PNG image.
-        </li>
-      </ol>
-      <p>
-        Because we’re staying on the device, save the PNG somewhere easy to find — such as your Downloads folder or gallery — so it’s ready for the next step.
-      </p>
+        <div style={{ overflowX: 'auto', marginBottom: 24 }}>
+          <table style={{ width: '100%', borderCollapse: 'collapse', fontSize: 14 }}>
+            <thead>
+              <tr>
+                <th style={thStyle}>Your situation</th>
+                <th style={thStyle}>Use</th>
+                <th style={thStyle}>Keep in mind</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style={tdStyle}>The PDF is saved on your phone</td>
+                <td style={tdStyle}>Files by Google</td>
+                <td style={tdStyle}>The signed copy is saved to Google Drive</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>The PDF is in Drive</td>
+                <td style={tdStyle}>Google Drive</td>
+                <td style={tdStyle}>Pen only, no typed text</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>The PDF is open on a web page</td>
+                <td style={tdStyle}>Chrome</td>
+                <td style={tdStyle}>It may hand you over to Drive</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>You need typed text plus a signature</td>
+                <td style={tdStyle}>Adobe Acrobat on the web</td>
+                <td style={tdStyle}>Upload and Adobe account required</td>
+              </tr>
+              <tr>
+                <td style={tdStyle}>Someone sent you a Google signature request</td>
+                <td style={tdStyle}>The link in the email</td>
+                <td style={tdStyle}>You fill in the fields they marked</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
 
-      <h2>4. Insert the Signature into the PDF</h2>
-      <p>
-        Now that we have the signature image and the PDF open, we need to overlay it. The default Android viewer does not support image insertion, so we use a free web tool built for signing that works directly in the browser. Follow these steps:
-      </p>
-      <ol>
-        <li>
-          Open a browser and go to a free online PDF signing tool that lets you add a signature image.
-        </li>
-        <li>
-          Choose the document from your gallery or file manager. The file will load.
-        </li>
-        <li>
-          Select the option to add a signature, then upload the PNG you saved earlier (or draw a new one on the screen).
-        </li>
-        <li>
-          Drag the signature onto the page where you want it, and resize it with the on-screen controls so it fits naturally.
-        </li>
-        <li>
-          Apply the signature and download the finished file back to your device. It now contains your signature as part of the document.
-        </li>
-      </ol>
+        <h2>Files by Google</h2>
 
-      <h2>5. Verify the Signature Placement</h2>
-      <p>
-        Open the new PDF in the viewer again. Zoom in on the signature area to ensure it is sharp and positioned correctly. If you notice any distortion, you can return to the signing tool, adjust the signature size, and apply it again. This step helps make sure the document looks professional.
-      </p>
+        <p>These steps come from <a href="https://support.google.com/files/answer/15949407?hl=en" target="_blank" rel="noopener noreferrer">Google’s help page for Files</a>, checked December 2026.</p>
 
-      <h2>6. Store or Send the Signed Document</h2>
-      <p>
-        Once the signature is in place, you can share the file via email, cloud storage, or any other method you prefer. Because the PDF is now a single file, it will be accepted by most recipients. If you need a higher level of security, consider using a PDF editor that supports digital certificates, but for most everyday uses this image overlay is sufficient.
-      </p>
+        <ol style={{ listStyle: 'decimal', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>Open <strong>Files by Google</strong> and tap the PDF.</li>
+          <li style={{ marginBottom: 8 }}>At the bottom right, tap <strong>Edit</strong>.</li>
+          <li style={{ marginBottom: 8 }}>Choose the <strong>Pen</strong>, then a thin brush and a dark color.</li>
+          <li style={{ marginBottom: 8 }}>Zoom in on the signature line and sign with your finger or a stylus. If it goes wrong, use <strong>Undo</strong> or <strong>Erase</strong>.</li>
+          <li style={{ marginBottom: 8 }}>At the top right, tap <strong>Save copy</strong>.</li>
+        </ol>
 
-      <h2>7. Clean Up Temporary Files</h2>
-      <p>
-        It’s a good habit to delete the temporary PNG and the merged PDF that was only used for signing. This keeps your storage tidy and protects your private signature from accidental exposure. In your gallery or file manager, long-press each file and choose “Delete”.
-      </p>
+        <p>The copy is uploaded to your Google Drive, where you can rename it and choose the folder. The original on your phone stays unsigned. If you do not want the document in the cloud, this method is not for you.</p>
 
-      <h2>Frequently Asked Questions</h2>
-      <dl>
-        <dt>Can I sign a PDF without installing any third-party app?</dt>
-        <dd>
-          Yes. The method described uses only the built-in Android PDF viewer, the gallery, and free web services that do not require downloads.
-        </dd>
-        <dt>Is the signed PDF secure?</dt>
-        <dd>
-          The signature is an image overlay, so it is not cryptographically signed. For legal or high-risk documents, you may need a digital certificate instead.
-        </dd>
-        <dt>Do I need to export the PDF to my computer first?</dt>
-        <dd>
-          No. All steps can be performed directly on your Android device.
-        </dd>
-        <dt>Can I use a stylus or finger to draw my signature?</dt>
-        <dd>
-          Absolutely. Many online signature tools let you draw directly on the screen, capturing the signature as a PNG.
-        </dd>
-      </dl>
+        <h2>Google Drive</h2>
 
-      <AuthorBox />
+        <p>Drive has a similar pen. Google says <a href="https://support.google.com/drive/answer/13207179?hl=en" target="_blank" rel="noopener noreferrer">annotating PDFs</a> requires Android 6.0 or later.</p>
 
-    </ArticleWrapper>
+        <ol style={{ listStyle: 'decimal', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>Open the PDF in the <strong>Google Drive</strong> app.</li>
+          <li style={{ marginBottom: 8 }}>At the bottom right, tap the annotate button.</li>
+          <li style={{ marginBottom: 8 }}>Pick the pen and write your signature.</li>
+          <li style={{ marginBottom: 8 }}>Save. You can overwrite the original or make a new copy with another name. Choose the copy, so you keep a clean version.</li>
+        </ol>
+
+        <p>The tools listed are a pen, a highlighter, an eraser, and undo and redo. There is no text box, so a printed name or a date has to be written by hand.</p>
+
+        <h2>Chrome</h2>
+
+        <p>Chrome can open a PDF from a website without downloading it. <a href="https://support.google.com/chrome/answer/16215622?hl=en&co=GENIE.Platform%3DAndroid" target="_blank" rel="noopener noreferrer">Google’s Chrome help</a> says this needs Android 12 or later and does not work in Incognito mode.</p>
+
+        <ol style={{ listStyle: 'decimal', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>Tap the PDF link to open it.</li>
+          <li style={{ marginBottom: 8 }}>At the bottom right, tap <strong>Edit</strong>.</li>
+          <li style={{ marginBottom: 8 }}>According to that page, the PDF then opens in Google Drive, with the same pen.</li>
+        </ol>
+
+        <p>In December 2026, <a href="https://piunikaweb.com/2026/12/15/chrome-on-android-now-has-built-in-annotation-toolbar-for-pdfs/" target="_blank" rel="noopener noreferrer">PiunikaWeb reported</a> that Google was starting to roll out a toolbar inside Chrome itself. So you may see either behavior. If there is no Edit button, tap <strong>More</strong>, then <strong>Download</strong>, and use Files by Google.</p>
+
+        <h2>Only the browser: Adobe Acrobat on the web</h2>
+
+        <p>Adobe’s <a href="https://www.adobe.com/acrobat/online/sign-pdf.html" target="_blank" rel="noopener noreferrer">Fill and sign page</a> runs in the browser. It is the better choice when a form needs typed text as well as a signature.</p>
+
+        <ol style={{ listStyle: 'decimal', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}>Open the page and select your PDF. Adobe says the file is uploaded to Acrobat on the web.</li>
+          <li style={{ marginBottom: 8 }}>Sign in. The page says you must be signed in to complete the form.</li>
+          <li style={{ marginBottom: 8 }}>Use the <strong>Sign</strong> panel to fill in the fields and add your signature.</li>
+          <li style={{ marginBottom: 8 }}>Tap <strong>Next</strong>, then download the file or share a link.</li>
+        </ol>
+
+        <p>Adobe states that it deletes the file unless you sign in to save it. Because signing in is part of this process, check your Adobe storage afterward and delete the document if you do not want it kept there.</p>
+
+        <h2>If someone sent you a Google eSignature request</h2>
+
+        <p>Open the link in the email, tap each colored field, and type or draw your signature. Then tap <strong>Adopt and sign</strong>, and <strong>Mark Complete</strong> at the end, as described in <a href="https://support.google.com/docs/answer/12315692?hl=en" target="_blank" rel="noopener noreferrer">Google’s eSignature help</a>. Creating a request is different: it needs an <a href="https://support.google.com/docs/answer/16704506?hl=en" target="_blank" rel="noopener noreferrer">eligible Workspace plan</a>, such as Workspace Individual or Business Standard.</p>
+
+        <h2>Drawn signature or certificate signature?</h2>
+
+        <p>These are not the same thing, and the difference matters more than which app you use.</p>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}><strong>Drawn signature.</strong> It is ink on the page. It shows what you wrote, but it does not prove who wrote it or whether the file was changed later. Every pen method above produces this.</li>
+          <li style={{ marginBottom: 8 }}><strong>Certificate signature (digital signature).</strong> It uses cryptography. The US standards agency NIST defines it as a way to <a href="https://csrc.nist.gov/glossary/term/digital_signature" target="_blank" rel="noopener noreferrer">verify the origin and integrity of the data</a>. A PDF reader can check it and show whether the document was altered.</li>
+        </ul>
+
+        <p>In the United States, a signature <a href="https://www.law.cornell.edu/uscode/text/15/7001" target="_blank" rel="noopener noreferrer">cannot be denied legal effect solely because it is electronic</a>. That law has <a href="https://www.law.cornell.edu/uscode/text/15/7003" target="_blank" rel="noopener noreferrer">exceptions</a>, including wills, adoption, divorce and court documents. The person receiving the document can also have their own requirements. For a lease, a loan or anything filed with a government office, ask first: “Do you accept a signature drawn on the PDF, or do you need a digital certificate?” This is general information, not legal advice.</p>
+
+        <h2>When it does not work</h2>
+
+        <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
+          <li style={{ marginBottom: 8 }}><strong>No Edit button:</strong> update the app, or try the other one. Files by Google and Drive are separate apps.</li>
+          <li style={{ marginBottom: 8 }}><strong>The signature looks thick or shaky:</strong> zoom in before you write and choose the thinnest brush.</li>
+          <li style={{ marginBottom: 8 }}><strong>The PDF asks for a password:</strong> if you know it, <Link href="/remove-pdf-password">remove the password</Link> and sign the new copy.</li>
+          <li style={{ marginBottom: 8 }}><strong>The signed file is too large to email:</strong> <Link href="/compress-pdf">compress it</Link>. Do this only with a drawn signature. Changing a file that has a certificate signature can invalidate it.</li>
+          <li style={{ marginBottom: 8 }}><strong>You need to return only the signed page:</strong> <Link href="/split-pdf">extract it</Link> and send that page, if the other side agrees.</li>
+        </ul>
+
+        <h2>Frequently asked questions</h2>
+        {faqs.map(({ q, a }) => (
+          <div key={q}>
+            <h3>{q}</h3>
+            <p>{a}</p>
+          </div>
+        ))}
+
+        <AuthorBox />
+      </ArticleWrapper>
+    </>
   )
 }
