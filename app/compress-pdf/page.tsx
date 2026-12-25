@@ -39,7 +39,7 @@ export default function CompressPdfPage() {
         "rows": [
           [
             "Low",
-            "Images up to 150 dpi at page size, JPEG quality 85%. Best when the file will be printed."
+            "Images up to 150 dpi, JPEG quality 85%. Best when the file will be printed. The dpi limit is worked out for a full-page image, so smaller pictures can keep more."
           ],
           [
             "Medium",
@@ -55,7 +55,7 @@ export default function CompressPdfPage() {
           ],
           [
             "Left as is",
-            "Text, fonts, links, vector drawings, CMYK images and very small images."
+            "Text, fonts, links, vector drawings, CMYK images, pure black-and-white scans and very small images."
           ]
         ]
       }}
@@ -64,7 +64,7 @@ export default function CompressPdfPage() {
         "body": [
           "Most of the weight in a large PDF is images. A scan or a report full of photos has a lot to give. A contract exported from Word is mostly text and fonts, so there is little to remove.",
           "Some files are already compressed by the program that made them. When our result is not smaller than your original, the tool tells you so and does not hand you a bigger file.",
-          "Medium and High also clear the document properties, such as title and author. If you need those, use Low."
+          "Medium and High also blank the basic title and author fields, but a second copy of that data can stay inside the file. Do not rely on compression to remove personal details. If you need those fields, use Low."
         ]
       }}
       faq={[
@@ -74,7 +74,7 @@ export default function CompressPdfPage() {
         ],
         [
           "Is there a file size limit?",
-          "We do not set one. The limit is the memory of your device. For files over about 100 MB, a computer is more reliable than a phone."
+          "We do not set one. The limit is the memory of your device. For very large files, a computer is more reliable than a phone."
         ],
         [
           "Will the text get blurry?",

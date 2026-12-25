@@ -49,7 +49,7 @@ export default function PdfStatistics2026Page() {
         category="DATA" categoryColor="#7c3aed" categoryBg="#f5f3ff"
         title="PDF Statistics 2026: Only Figures With a Source"
         description="Every figure here links to the organization that produced it, with the year and what it leaves out. The popular numbers we could not trace are listed too."
-        date="June 9, 2026 · Updated December 25, 2026" readTime="5 min read"
+        date="June 9, 2026 · Updated December 25, 2026" readTime="6 min read"
         relatedLinks={[
           { href: "/blog/pdf-compression-test-results", label: "PDF Compression Test Results" },
           { href: "/blog/pdf-file-size-reducer-guide", label: "PDF File Size Guide" },
@@ -63,7 +63,7 @@ export default function PdfStatistics2026Page() {
 
         <h2>PDFs on the public web</h2>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
-          <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+          <table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
             <thead>
               <tr>
                 <th scope="col" style={th}>Figure</th>
@@ -105,7 +105,7 @@ export default function PdfStatistics2026Page() {
 
         <h2>PDF use in Adobe products</h2>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
-          <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+          <table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
             <thead>
               <tr>
                 <th scope="col" style={th}>Figure</th>
@@ -132,7 +132,7 @@ export default function PdfStatistics2026Page() {
         <h2>Accessibility of PDFs</h2>
         <p>This is the best documented area, because public bodies publish checks. The results are poor.</p>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
-          <table style={{ width: "100%", minWidth: 640, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+          <table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
             <thead>
               <tr>
                 <th scope="col" style={th}>Figure</th>
@@ -176,8 +176,8 @@ export default function PdfStatistics2026Page() {
         <p>You will see these in many articles. We looked for the original count or survey and did not find one we could check.</p>
         <ul style={{ listStyle: "disc", paddingLeft: 24, marginBottom: 18 }}>
           <li><strong>"2.5 trillion PDFs exist."</strong> This goes back to <a href="https://itextpdf.com/blog/technical-notes/do-you-know-how-many-pdf-documents-exist-world" target="_blank" rel="noopener noreferrer">an estimate by an Adobe vice president</a> that there "may be up to" that many. In 2023 Adobe wrote that it <a href="https://blog.adobe.com/en/publish/2023/06/15/celebrating-30-years-of-digital-transformation-with-adobe-acrobat" target="_blank" rel="noopener noreferrer">"conservatively" estimates more than 3 trillion</a>. Neither page explains the calculation. They are informed guesses, not counts.</li>
-          <li><strong>"290 billion new PDFs are created each year, growing 12%."</strong> Repeated widely, for example on <a href="https://smallpdf.com/pdf-statistics" target="_blank" rel="noopener noreferrer">Smallpdf's statistics page</a>, which gives no source next to it.</li>
-          <li><strong>"98% of businesses use PDF as their default format."</strong> The same page credits "Mobiqode, 2025", but that name is missing from its own reference list. We found no published survey method.</li>
+          <li><strong>"290+ billion new PDFs created annually, growing 12% YoY."</strong> Repeated widely, for example on <a href="https://smallpdf.com/pdf-statistics" target="_blank" rel="noopener noreferrer">Smallpdf's statistics page</a>, which gives no source next to it.</li>
+          <li><strong>"98% of businesses use PDF as their default file type for external communication."</strong> The same page credits "Mobiqode, 2025", but that name is missing from its own reference list. We found no published survey method.</li>
           <li><strong>"88% of patient records are stored or shared as PDFs."</strong> Listed there without a source.</li>
           <li><strong>PDFs received per office worker, average PDF size by year, and market share of online PDF tools.</strong> We published such numbers ourselves, and could not support any of them.</li>
         </ul>

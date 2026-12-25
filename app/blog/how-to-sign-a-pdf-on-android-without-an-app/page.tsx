@@ -22,7 +22,7 @@ const faqs = [
   },
   {
     q: "Can I sign without Google Drive or an Adobe account?",
-    a: "Not with the methods on this page: Files by Google saves the signed copy to Drive, and Adobe asks you to sign in. The alternative is to print the page, sign it on paper and scan it.",
+    a: "Not with the methods on this page: Files by Google saves the signed copy to Drive, and Adobe asks you to sign in. PDF24's web tool can also sign a PDF without an account, but it uploads the file to its servers. Otherwise, print the page, sign it on paper and scan it.",
   },
   {
     q: "Can the other person erase my drawn signature?",
@@ -38,7 +38,7 @@ const articleJsonLd = {
   datePublished: '2026-10-30',
   dateModified: '2026-12-25',
   author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
-  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  publisher: { '@type': 'Organization', name: 'Truly Free PDF Tools', url: 'https://trulyfreetools.com' },
   mainEntityOfPage: url,
   inLanguage: 'en',
 }
@@ -75,7 +75,7 @@ export default function Page() {
       >
         <p>You can sign a PDF on Android without installing anything new if your phone already has <strong>Files by Google</strong> or <strong>Google Drive</strong>. Open the PDF, tap the edit (pencil) button at the bottom right, choose the pen, write your signature with your finger, and save a copy. If you want to use only the browser, Adobe’s web tool works too, but it uploads the file and asks you to sign in.</p>
 
-        <p>Truly Free Tools does not have a signing tool, so nothing below depends on our site.</p>
+        <p>Truly Free PDF Tools does not have a signing tool, so nothing below depends on our site.</p>
 
         <h2>Which method to use</h2>
 

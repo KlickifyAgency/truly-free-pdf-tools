@@ -80,7 +80,7 @@ export default function HowToSplitPdfFreePage() {
               <tr><th scope="row" style={rowStyle}>One range, quickly, on any computer</th><td style={tdStyle}>Print and save as PDF</td></tr>
               <tr><th scope="row" style={rowStyle}>Several parts at once, or every page alone</th><td style={tdStyle}>Split PDF tool</td></tr>
               <tr><th scope="row" style={rowStyle}>To choose pages by looking at them</th><td style={tdStyle}>Preview on a Mac</td></tr>
-              <tr><th scope="row" style={rowStyle}>To keep links and the original page data</th><td style={tdStyle}>Split PDF tool or Preview, not printing</td></tr>
+              <tr><th scope="row" style={rowStyle}>To keep web links and the original image quality</th><td style={tdStyle}>Split PDF tool or Preview, not printing</td></tr>
             </tbody>
           </table>
         </div>
@@ -110,7 +110,7 @@ export default function HowToSplitPdfFreePage() {
         <p>Windows 10 and 11 include a printer called <a href="https://support.microsoft.com/en-us/outlook/mail/save-an-outlook-message-as-a-eml-file-a-pdf-file-or-as-a-draft" target="_blank" rel="noopener noreferrer"><strong>Microsoft Print to PDF</strong></a>. Choose it in the app's print window, set the page range there, and pick a folder for the new file.</p>
         <p><strong>Mac apps</strong></p>
         <p>Choose <strong>File &gt; Print</strong>, set the <a href="https://support.apple.com/guide/mac-help/print-settings-on-mac-prtct002/mac" target="_blank" rel="noopener noreferrer">range of pages</a>, then click the <strong>PDF</strong> button and <a href="https://support.apple.com/guide/mac-help/save-a-document-as-a-pdf-on-mac-mchlp1531/mac" target="_blank" rel="noopener noreferrer">save as PDF</a>.</p>
-        <p><strong>The catch:</strong> printing draws the pages again into a new document. Check paper size, margins and scale in the preview. Links, form fields and bookmarks may not survive. When those matter, copy the pages with a split tool or Preview.</p>
+        <p><strong>The catch:</strong> printing draws the pages again into a new document. Check paper size, margins and scale in the preview. Links, form fields and bookmarks may not survive. Our split tool keeps web links, but not bookmarks or fillable form fields. When those matter, use a desktop PDF editor.</p>
 
         <h2>Pick pages by eye in Preview on a Mac</h2>
         <ol style={olStyle}>
@@ -129,7 +129,8 @@ export default function HowToSplitPdfFreePage() {
         </ul>
 
         <h2>Before you share an extract</h2>
-        <p>Splitting is a handy way to send less, but read what you kept. A header, a footer or a signature block can still show an account number. Also open the new file and confirm the first and last page, since being off by one is the most common mistake with ranges.</p>
+        <p>Splitting is a handy way to send less, but read what you kept. A header, a footer or a signature block can still show an account number. Also open the new file and confirm the first and last page, since it is easy to be off by one with ranges.</p>
+        <p>A PDF can also carry data you cannot see, such as an image stored once and shared by several pages. If the rest of the document is confidential, print the pages you need to a new PDF instead of extracting them.</p>
 
         <h2 id="faq">Frequently Asked Questions</h2>
         {faqs.map(({ q, a }) => (

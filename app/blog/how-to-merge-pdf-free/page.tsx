@@ -116,6 +116,8 @@ export default function HowToMergePdfFreePage() {
         <ul style={ulStyle}>
           <li style={liStyle}><strong>Page content and page size stay the same.</strong> A Letter page and an A4 page can sit in one file, each at its own size.</li>
           <li style={liStyle}><strong>Link annotations inside the pages are kept</strong>, such as a link to a website.</li>
+          <li style={liStyle}><strong>Form fields stop working.</strong> Fill in a form and print it to a new PDF before you merge it.</li>
+          <li style={liStyle}><strong>Links between pages stop working.</strong> Web links are kept, but a clickable table of contents is not.</li>
           <li style={liStyle}><strong>Bookmarks are not carried over.</strong> If your files have an outline in the side panel, the merged file will not have it. If you need it, use a desktop PDF editor that can rebuild it.</li>
           <li style={liStyle}><strong>Quality does not change.</strong> Pages are copied, not compressed, so expect a size close to the sum of the originals.</li>
         </ul>

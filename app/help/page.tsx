@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const groups: { title: string; items: [string, string][] }[] = [
   { title: "Opening a file", items: [
-    ["The tool says my PDF is password-protected", "Compress, Merge and Split need an unlocked file. Run it through Remove PDF Password first, then use the unlocked copy. You need to know the password if the PDF asks for one to open."],
+    ["The tool says my PDF is password-protected", "Compress, Merge and Split need an unlocked file, and so does PDF to Word if the PDF asks for a password to open. Run it through Remove PDF Password first, then use the unlocked copy. You need to know the password if the PDF asks for one to open."],
     ["The tool says it cannot read my PDF", "The file may be damaged or may not be a real PDF. Open it in your browser or a PDF reader. If it opens there, print it to a new PDF and try that one. If it does not open anywhere, download it again or ask the sender for another copy."],
     ["The page froze or reloaded", "The file probably needed more memory than your device could give. Close other tabs, or try a computer. Splitting a long PDF first can also help."],
   ] },
@@ -21,12 +21,13 @@ const groups: { title: string; items: [string, string][] }[] = [
   { title: "Merge and split", items: [
     ["How do I change the order of the files?", "Use the up and down arrows next to each file name before you merge."],
     ["My bookmarks disappeared", "Merging copies the pages, not the bookmark panel of each file. If you need bookmarks, use a desktop PDF editor."],
+    ["My form fields or table of contents stopped working", "Merge and Split copy the pages, not the form or the links between pages. Fill in the form and print it to a new PDF first. For a clickable table of contents, use a desktop PDF editor."],
     ["How do I write page ranges?", "Use commas and hyphens, for example 1-3, 5, 7-9. Each range becomes its own PDF, so that example gives you three files."],
     ["My browser blocked some downloads", "Browsers may ask before saving many files at once. Use the ZIP button to get them all in one download."],
   ] },
   { title: "PDF to Word", items: [
-    ["The tool found no text", "Your PDF is probably a scan, so each page is a picture. We do not offer OCR. Google Docs can open some scanned PDFs and turn them into text."],
-    ["My tables and images are missing", "That is expected. The tool extracts text only. If you need the layout, open the PDF in Microsoft Word or Google Docs instead."],
+    ["The tool found no text", "Your PDF is probably a scan, so each page is a picture. We do not offer OCR. Google Docs can turn some scans into text. Google recommends files of 2 MB or smaller."],
+    ["My tables and images are missing", "That is expected. The tool extracts text only. If you need the layout, open the PDF in Microsoft Word, which tries to rebuild it."],
   ] },
   { title: "Remove password", items: [
     ["I forgot the password", "We cannot recover it. Ask the person who made the file for the password or an unlocked copy."],

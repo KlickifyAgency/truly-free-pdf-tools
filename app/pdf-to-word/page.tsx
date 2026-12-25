@@ -47,7 +47,7 @@ export default function PdfToWordPage() {
           ],
           [
             "Tables",
-            "The cells of a row stay on one line, separated by tabs. They are not real Word tables."
+            "The cells of a row usually stay on one line, separated by tabs or spaces. They are not real Word tables."
           ],
           [
             "Columns",

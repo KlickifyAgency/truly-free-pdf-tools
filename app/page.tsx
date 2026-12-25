@@ -10,7 +10,7 @@ export const metadata: Metadata = {
 
 const tools = [
   { href: "/compress-pdf", label: "Compress PDF", does: "Shrinks the images in a PDF. Text, links and fonts stay as they are.", limit: "Mostly-text files barely shrink" },
-  { href: "/merge-pdf", label: "Merge PDF", does: "Joins two or more PDFs in the order you choose.", limit: "Bookmarks are not carried over" },
+  { href: "/merge-pdf", label: "Merge PDF", does: "Joins two or more PDFs in the order you choose.", limit: "Bookmarks and form fields are not carried over" },
   { href: "/split-pdf", label: "Split PDF", does: "Pulls out pages or ranges, one by one or as a ZIP.", limit: "Needs an unlocked PDF" },
   { href: "/pdf-to-word", label: "PDF to Word", does: "Puts the text of a PDF into an editable .docx file.", limit: "No images, tables, layout or scans" },
   { href: "/remove-pdf-password", label: "Remove PDF Password", does: "Saves an unlocked copy of a PDF you can already open.", limit: "Cannot recover a lost password" },
@@ -19,7 +19,7 @@ const tools = [
 const faq: [string, string][] = [
   ["Are my files uploaded?", "No. Your browser opens the file and does the work on your device. We never receive the file or its name. You can check it: open your browser's developer tools, go to the Network tab, and run a tool. You will not see your file being sent."],
   ["Is it really free?", "Yes. There is no account, no payment, no watermark and no daily limit. The site shows no ads today. The plan is to pay for it with ads in the future, not with paid plans."],
-  ["Is there a file size limit?", "We do not set one. The limit is the memory of your device. For files over about 100 MB, use a computer instead of a phone."],
+  ["Is there a file size limit?", "We do not set one. The limit is the memory of your device. For very large files, use a computer instead of a phone."],
   ["Does it work on a phone?", "Yes, in a current version of Chrome, Safari, Edge or Firefox. Long documents are slower on a phone because the phone does the processing."],
   ["What can these tools not do?", "They do not read text in scans (OCR), edit or sign PDFs, or convert PDFs to images, Excel or PowerPoint. Our comparison of free PDF tools says which other tools do."],
 ]
@@ -93,7 +93,7 @@ export default function HomePage() {
               </tbody>
             </table>
           </div>
-          <p style={{ ...p, margin: 0 }}>Photos and color scans shrink a lot. Text documents and print files often do not. <Link href="/blog/pdf-compression-test-results" style={link}>See all 18 files and how we tested</Link>.</p>
+          <p style={{ ...p, margin: 0 }}>Large photos and color scans usually shrink a lot. Text documents, print files and pictures that are already small often do not. <Link href="/blog/pdf-compression-test-results" style={link}>See all 18 files and how we tested</Link>.</p>
         </div>
       </section>
 

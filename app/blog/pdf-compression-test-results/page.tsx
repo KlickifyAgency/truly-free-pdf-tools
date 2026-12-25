@@ -41,11 +41,11 @@ export default function CompressionTestPage() {
           { href: "/blog/pdf-file-size-reducer-guide", label: "PDF Too Large to Email" },
         ]}
       >
-        <p><strong>Short answer: it depends almost entirely on the images.</strong> At Medium, the best file in our test shrank by 78% and four of the 18 did not shrink at all. The middle result was {median("medium")}%. PDFs full of ordinary photos or color scans lost half their size or more. Forms and black-and-white scans changed little or not at all, and text documents landed anywhere from 0% to 50%.</p>
+        <p><strong>Short answer: it depends almost entirely on the images.</strong> At Medium, the best file in our test shrank by 78% and four of the 18 did not shrink at all. The middle result was {median("medium")}%. Three files with large photos or color scans lost more than half their size. Forms and black-and-white scans changed little or not at all, and text documents landed anywhere from 0% to 50%.</p>
         <p>We publish this because most compression figures online come without the file they were measured on. Here you can download each original and repeat the test.</p>
 
         <h2>Results for all 18 files</h2>
-        <p>One MB here is one million bytes. The percentage is the size removed.</p>
+        <p>The percentage is the size removed. One MB here is one million bytes. Our tool counts 1,048,576 bytes as one MB, so on screen the first file shows as 35.2 MB.</p>
         <div className="table-scroll" tabIndex={0} role="region" aria-label="Compression results by file">
           <table style={{ minWidth: 560 }}>
             <thead><tr><th scope="col">File</th><th scope="col">Original</th><th scope="col">Low</th><th scope="col">Medium</th><th scope="col">High</th></tr></thead>
@@ -63,8 +63,8 @@ export default function CompressionTestPage() {
         <p>&quot;No change&quot; means the tool could not make a smaller file and said so. It counts as 0% in the median.</p>
 
         <h2>What the results show</h2>
-        <h3>Photos and color scans shrink a lot</h3>
-        <p>The NASA Artemis plan went from 36.9 MB to 10.5 MB at Medium. That takes it from too big for a 25 MB attachment limit to well under it. The USGS booklet is a color scan, so each page is one large picture, and it lost 78%.</p>
+        <h3>Large photos and color scans shrink a lot</h3>
+        <p>The NASA Artemis plan went from 36.9 MB to 10.5 MB at Medium. That takes it from too big for a 25 MB attachment limit to well under it. The USGS booklet is a color scan, so each page is one large picture, and it lost 78%. Photos are not a guarantee, though: the USCIS guide is full of them and lost only 16%, because its images were already small.</p>
         <h3>Print files with CMYK images barely move</h3>
         <p>The Dietary Guidelines file is 32 MB and only lost 2%. Almost all of its pictures use CMYK, the color model of printing presses. Our tool leaves CMYK images alone, because converting them in a browser can shift the colors. For a file like this, look for a web version, or export a new PDF from the source document.</p>
         <h3>Old black-and-white scans are already tight</h3>
@@ -74,7 +74,7 @@ export default function CompressionTestPage() {
 
         <h2>Did the documents stay intact?</h2>
         <p>The tool produced 41 smaller files. For each one we counted the pages and extracted all the text with pdftotext, then compared both with the original. <strong>Every page count and every line of text matched.</strong></p>
-        <p>Images do change. We compared pages from four of the files side by side at reduced size. Photos looked the same at Medium. At High, the small print in the scanned booklet was visibly softer, because in a scan the words are part of the picture. This was a visual check, not a quality score.</p>
+        <p>Images do change. We looked at one page from each of four files side by side at reduced size, and two of those pages had a picture. Both pictures looked the same at Medium. At High, the small print in the scanned booklet was visibly softer, because in a scan the words are part of the picture. This was a quick look, not a quality score.</p>
 
         <h2>Which level to start with</h2>
         <ul>
@@ -82,7 +82,7 @@ export default function CompressionTestPage() {
           <li><strong>Medium</strong> is a good first try for email.</li>
           <li><strong>High</strong> is for strict upload limits. Do not use it on scans with small print.</li>
         </ul>
-        <p>If Low removes almost nothing, the higher levels usually will not either. IRS Publication 15 was the exception here: 9% at Low and 38% at High.</p>
+        <p>If Low removes almost nothing, the higher levels usually add little. Two files did better: IRS Publication 15 went from 9% at Low to 38% at High, and the NASA handbook from 0% to 9%.</p>
 
         <h2>How we ran the test</h2>
         <ol>

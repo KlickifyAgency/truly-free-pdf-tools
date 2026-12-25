@@ -16,10 +16,10 @@ const LEVELS: Record<CompressionLevel, { dpi: number; quality: number; label: st
 
 const FACTS = [
   "Your file never leaves this browser tab.",
-  "Zero uploads. Zero servers. Zero risk.",
+  "Your file is not uploaded.",
   "All processing runs on your device.",
   "When you close this tab, all data is gone.",
-  "No account. No email. No trace.",
+  "No account. No email.",
 ];
 
 const ENCRYPTED_ERROR = "This PDF is password protected. Remove the password first, then compress it here.";
@@ -523,7 +523,7 @@ export default function CompressPDFTool() {
               <path d="M12 28h16" stroke="#0058c3" strokeWidth="2" strokeLinecap="round"/>
             </svg>
           </div>
-          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
+          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to choose it</p>
           <p style={{ color: "#5a6778", fontSize: 13 }}>PDF files only</p>
         </div>
       )}

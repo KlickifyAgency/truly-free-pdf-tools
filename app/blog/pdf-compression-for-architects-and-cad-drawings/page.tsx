@@ -38,7 +38,7 @@ const articleJsonLd = {
   datePublished: '2026-10-16',
   dateModified: '2026-12-25',
   author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
-  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  publisher: { '@type': 'Organization', name: 'Truly Free PDF Tools', url: 'https://trulyfreetools.com' },
   mainEntityOfPage: url,
   inLanguage: 'en',
 }

@@ -79,7 +79,7 @@ export default function PdfToWordFreeNoEmailPage() {
             <tbody>
               <tr><th scope="row" style={rowStyle}>What you need</th><td style={tdStyle}>A browser</td><td style={tdStyle}>Word 2016 or later, or Microsoft 365</td><td style={tdStyle}>A Google account</td></tr>
               <tr><th scope="row" style={rowStyle}>Text</th><td style={tdStyle}>Yes</td><td style={tdStyle}>Yes</td><td style={tdStyle}>Yes</td></tr>
-              <tr><th scope="row" style={rowStyle}>Layout and images</th><td style={tdStyle}>No</td><td style={tdStyle}>Tries to match the original</td><td style={tdStyle}>Partly</td></tr>
+              <tr><th scope="row" style={rowStyle}>Layout and images</th><td style={tdStyle}>No</td><td style={tdStyle}>Tries to match the original</td><td style={tdStyle}>Some text formatting. Google does not say whether images are kept</td></tr>
               <tr><th scope="row" style={rowStyle}>Tables</th><td style={tdStyle}>No, cells become plain text</td><td style={tdStyle}>Tries, but complex ones can fail</td><td style={tdStyle}>Not likely</td></tr>
               <tr><th scope="row" style={rowStyle}>Scanned pages</th><td style={tdStyle}>No</td><td style={tdStyle}>A page may stay an image</td><td style={tdStyle}>Yes, it reads text in images</td></tr>
               <tr><th scope="row" style={rowStyle}>File leaves your device</th><td style={tdStyle}>No</td><td style={tdStyle}>Depends on where you store it</td><td style={tdStyle}>Yes, it goes to Google Drive</td></tr>

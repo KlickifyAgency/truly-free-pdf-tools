@@ -42,7 +42,7 @@ const articleJsonLd = {
   datePublished: '2026-10-24',
   dateModified: '2026-12-25',
   author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
-  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  publisher: { '@type': 'Organization', name: 'Truly Free PDF Tools', url: 'https://trulyfreetools.com' },
   mainEntityOfPage: url,
   inLanguage: 'en',
 }
@@ -80,7 +80,7 @@ export default function Page() {
 
         <h2>Before you share: send less</h2>
 
-        <p>Send only the pages the other person needs. You can <Link href="/split-pdf">extract them in your browser</Link> without uploading the file. Then open the new PDF and check it. A page you did not send cannot leak.</p>
+        <p>Send only the pages the other person needs. You can <Link href="/split-pdf">extract them in your browser</Link> without uploading the file. Then open the new PDF and check it. If the other pages are confidential, print the ones you need to a new PDF instead, because an extracted page can still carry shared data you cannot see.</p>
 
         <h2>Option 1: a link for one person</h2>
 

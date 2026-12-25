@@ -50,7 +50,7 @@ export default function BestFreePdfTools2026Page() {
         category="COMPARISON" categoryColor="#0058c3" categoryBg="#eff6ff"
         title="Best Free PDF Tools in 2026 (No Subscription)"
         description="Seven options compared by what they give you for free, where your file goes and which job each one suits. One of them is ours."
-        date="June 9, 2026 · Updated December 25, 2026" readTime="5 min read"
+        date="June 9, 2026 · Updated December 25, 2026" readTime="6 min read"
         relatedLinks={[
           { href: "/blog/why-smallpdf-limits-free-users", label: "Smallpdf Daily Limit" },
           { href: "/blog/how-to-share-pdf-files-securely", label: "Share PDF Files Securely" },
@@ -65,7 +65,7 @@ export default function BestFreePdfTools2026Page() {
 
         <h2>Free plans side by side</h2>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
-          <table style={{ width: "100%", minWidth: 720, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+          <table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
             <thead>
               <tr>
                 <th scope="col" style={th}>Tool</th>
@@ -145,7 +145,7 @@ export default function BestFreePdfTools2026Page() {
         <p>The full desktop product is paid. Acrobat Standard costs <a href="https://www.adobe.com/acrobat/pricing.html" target="_blank" rel="noopener noreferrer">$14.99 per month and Pro $19.99</a> on a yearly commitment billed monthly. That makes sense for people who edit, redact or prepare forms every week. It is hard to justify for merging two files.</p>
 
         <h2>Smallpdf: easy, but one or two tasks</h2>
-        <p>Smallpdf has more than 30 tools. Its <a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">help page</a> gives free users up to 2 conversions per day, while other pages of its site say one. Pro showed as <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">USD 108 per year</a> when we checked. If you are stuck at that wall now, read <a href="/blog/why-smallpdf-limits-free-users">what to do when you hit the Smallpdf limit</a>.</p>
+        <p>Smallpdf has more than 30 tools. Its <a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">help page</a> gives free users up to 2 conversions per day, while other pages of its site say one. Pro showed as <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">USD 108 to 120 per year</a> when we checked. If you are stuck at that wall now, read <a href="/blog/why-smallpdf-limits-free-users">what to do when you hit the Smallpdf limit</a>.</p>
 
         <h2>Which one should you open?</h2>
         <ul style={{ listStyle: "disc", paddingLeft: 24, marginBottom: 18 }}>

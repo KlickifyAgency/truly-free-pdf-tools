@@ -32,7 +32,7 @@ export default function HowItWorksPage() {
         <table style={{ minWidth: 480 }}>
           <thead><tr><th scope="col">Tool</th><th scope="col">Library</th><th scope="col">What it does to the file</th></tr></thead>
           <tbody>
-            <tr><th scope="row"><Link href="/compress-pdf">Compress</Link></th><td><a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer">pdf-lib</a> and the browser&apos;s JPEG encoder</td><td>Replaces images with smaller versions and packs the file structure. Text and vectors stay the same</td></tr>
+            <tr><th scope="row"><Link href="/compress-pdf">Compress</Link></th><td><a href="https://pdf-lib.js.org/" target="_blank" rel="noopener noreferrer">pdf-lib</a> and the browser&apos;s JPEG encoder</td><td>Replaces images with smaller versions and packs the file structure. Text and vectors stay the same. Optional image mode uses PDF.js and turns pages into pictures</td></tr>
             <tr><th scope="row"><Link href="/merge-pdf">Merge</Link></th><td>pdf-lib</td><td>Copies pages into a new file without re-encoding them</td></tr>
             <tr><th scope="row"><Link href="/split-pdf">Split</Link></th><td>pdf-lib</td><td>Copies the pages you choose into new files</td></tr>
             <tr><th scope="row"><Link href="/pdf-to-word">PDF to Word</Link></th><td><a href="https://mozilla.github.io/pdf.js/" target="_blank" rel="noopener noreferrer">PDF.js</a></td><td>Reads the text and writes it as paragraphs in a .docx file</td></tr>

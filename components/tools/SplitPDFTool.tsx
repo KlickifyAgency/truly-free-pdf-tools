@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
-import { isPdf, openPdf, saveBlob } from "@/lib/pdfFile";
+import { isPdf, appendPages, openPdf, saveBlob } from "@/lib/pdfFile";
 import { zip } from "@/lib/zip";
 
 interface FileState {
@@ -93,7 +93,7 @@ export default function SplitPDFTool() {
       const parts: Part[] = [];
       for (const pages of ranges) {
         const out = await PDFDocument.create();
-        (await out.copyPages(docRef.current, pages)).forEach(p => out.addPage(p));
+        await appendPages(out, docRef.current, pages);
         const [first, last] = [pages[0] + 1, pages[pages.length - 1] + 1];
         const label = first === last ? "page " + first : "pages " + first + "-" + last;
         // The number keeps names unique when the same range is typed twice.
@@ -150,7 +150,7 @@ export default function SplitPDFTool() {
               <path d="M12 28h16" stroke="#0058c3" strokeWidth="2" strokeLinecap="round"/>
             </svg>
           </div>
-          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
+          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to choose it</p>
           <p style={{ color: "#5a6778", fontSize: 13 }}>PDF files only</p>
         </div>
       )}

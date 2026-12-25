@@ -38,7 +38,7 @@ export default function PrivacyPage() {
       <p>The contact form opens a message in your own email program. If you send it, we receive your email address and what you wrote, and we use them to answer you. We do not add you to a mailing list and we do not sell your information.</p>
 
       <h2>Your rights</h2>
-      <p>Depending on where you live, laws such as the GDPR or the CCPA may let you ask for access to your personal data, a correction, or its deletion. We have no user accounts, so in most cases the only data we hold is email you sent us. Write to <a href="mailto:info@klickifyagency.com">info@klickifyagency.com</a> and we will handle your request.</p>
+      <p>Depending on where you live, laws such as the GDPR or the CCPA may let you ask for access to your personal data, a correction, or its deletion. We have no user accounts. The data we hold is email you sent us and the visit statistics described above. Write to <a href="mailto:info@klickifyagency.com">info@klickifyagency.com</a> and we will handle your request.</p>
 
       <h2>Children</h2>
       <p>The site is for a general audience. We do not knowingly collect personal information from children under 13.</p>

@@ -54,6 +54,10 @@ export default function SplitPdfPage() {
             "They count from the first page of the file, which may differ from the number printed on the page."
           ],
           [
+            "Not kept",
+            "Bookmarks, working form fields, links that jump to another page, and the document title and author."
+          ],
+          [
             "Not accepted",
             "PDFs with a password or with printing and editing locks. Unlock them first."
           ]

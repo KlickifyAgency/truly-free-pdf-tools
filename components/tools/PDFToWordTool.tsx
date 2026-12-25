@@ -134,7 +134,7 @@ export default function PDFToWordTool() {
               <path d="M12 28h16" stroke="#0058c3" strokeWidth="2" strokeLinecap="round"/>
             </svg>
           </div>
-          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
+          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to choose it</p>
           <p style={{ color: "#5a6778", fontSize: 13 }}>Text-based PDFs only — not for scanned documents</p>
         </div>
       )}

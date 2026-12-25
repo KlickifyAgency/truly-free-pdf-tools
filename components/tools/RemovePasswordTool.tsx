@@ -135,7 +135,7 @@ export default function RemovePasswordTool() {
               <circle cx="20" cy="25" r="1.5" fill="#0058c3"/>
             </svg>
           </div>
-          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to upload</p>
+          <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>Drop your PDF here or click to choose it</p>
           <p style={{ color: "#5a6778", fontSize: 13 }}>Works on PDFs locked with a password you know, and on PDFs that block printing, copying, or editing</p>
         </div>
       )}

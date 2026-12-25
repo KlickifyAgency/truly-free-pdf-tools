@@ -2,7 +2,7 @@
 
 import { useState, useRef, useCallback } from "react";
 import { PDFDocument } from "pdf-lib";
-import { isPdf, openPdf, saveBlob } from "@/lib/pdfFile";
+import { isPdf, appendPages, openPdf, saveBlob } from "@/lib/pdfFile";
 
 interface PDFFile {
   id: string;
@@ -84,8 +84,7 @@ export default function MergePDFTool() {
       const merged = await PDFDocument.create();
       for (const f of files) {
         const doc = await openPdf(await f.file.arrayBuffer(), f.name);
-        const pages = await merged.copyPages(doc, doc.getPageIndices());
-        pages.forEach(p => merged.addPage(p));
+        await appendPages(merged, doc, doc.getPageIndices());
       }
       const bytes = await merged.save();
       const blob = new Blob([bytes.buffer as ArrayBuffer], { type: "application/pdf" });
@@ -144,7 +143,7 @@ export default function MergePDFTool() {
           </svg>
         </div>
         <p style={{ color: "#181c1e", fontWeight: 600, fontSize: 15, marginBottom: 4 }}>
-          Drop PDFs here or click to upload
+          Drop PDFs here or click to choose them
         </p>
         <p style={{ color: "#5a6778", fontSize: 13 }}>Select multiple files — order them below</p>
       </div>

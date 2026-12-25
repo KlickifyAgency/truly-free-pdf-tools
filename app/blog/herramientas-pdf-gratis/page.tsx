@@ -122,7 +122,7 @@ export default function HerramientasPdfGratisPage() {
 
         <h2>Qué te dan gratis y qué pasa con tu archivo</h2>
         <div style={{ overflowX: "auto", marginBottom: 24 }}>
-          <table style={{ width: "100%", minWidth: 620, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
+          <table style={{ width: "100%", minWidth: 580, borderCollapse: "collapse", fontSize: 14, lineHeight: 1.5 }}>
             <thead>
               <tr>
                 <th scope="col" style={th}>Herramienta</th>
@@ -153,7 +153,7 @@ export default function HerramientasPdfGratisPage() {
               </tr>
               <tr>
                 <th scope="row" style={th}><a href="https://www.adobe.com/es/acrobat/online/compress-pdf.html" target="_blank" rel="noopener noreferrer">Adobe Acrobat en línea</a></th>
-                <td style={td}>Comprime un PDF a la vez, de hasta 2 GB</td>
+                <td style={td}>Uso limitado, con archivos de hasta 2 GB</td>
                 <td style={td}>Se borra si no inicias sesión para guardarlo</td>
               </tr>
               <tr>
@@ -170,7 +170,7 @@ export default function HerramientasPdfGratisPage() {
         <ol style={{ listStyle: "decimal", paddingLeft: 24, marginBottom: 18 }}>
           <li><strong>Terminar en otra herramienta.</strong> PDF24 y la nuestra no cuentan tareas. Descarga lo que Smallpdf ya te procesó y sigue desde ahí.</li>
           <li><strong>Esperar.</strong> Smallpdf dice que puedes volver a usarlo gratis <a href="https://smallpdf.com/blog/how-to-separate-pdf-pages" target="_blank" rel="noopener noreferrer">después de 24 horas</a>.</li>
-          <li><strong>Pagar.</strong> El plan Pro aparecía a <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">108 dólares al año</a> cuando lo consultamos. El precio puede cambiar según tu país. Vale la pena si usas OCR o edición casi todas las semanas.</li>
+          <li><strong>Pagar.</strong> El plan Pro aparecía entre <a href="https://smallpdf.com/pricing" target="_blank" rel="noopener noreferrer">108 y 120 dólares al año</a> cuando lo consultamos. El precio puede cambiar según tu país. Vale la pena si usas OCR o edición casi todas las semanas.</li>
         </ol>
         <p>¿Pagas Pro y aun así ves el aviso? Lo más probable, según la propia empresa, es que hayas entrado con <a href="https://smallpdf.com/support" target="_blank" rel="noopener noreferrer">otra cuenta</a>. Revisa la sección del plan en tu perfil. Tenemos los pasos completos <a href="/blog/why-smallpdf-limits-free-users">en este artículo en inglés</a>.</p>
 

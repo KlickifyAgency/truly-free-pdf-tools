@@ -26,7 +26,7 @@ const faqs = [
   },
   {
     q: "Will compression remove the patient’s name or other hidden data?",
-    a: "No. Everything visible on the page stays there. To leave out information, extract only the pages you need. To hide part of a page, use a real redaction tool, not a black box drawn on top.",
+    a: "No. Everything visible on the page stays there. Medium and High clear basic properties such as title and author, but do not count on that to anonymize a file. To leave out whole pages, print only the ones you need to a new PDF. To hide part of a page, use a real redaction tool, not a black box drawn on top.",
   },
 ]
 
@@ -38,7 +38,7 @@ const articleJsonLd = {
   datePublished: '2026-09-18',
   dateModified: '2026-12-25',
   author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
-  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  publisher: { '@type': 'Organization', name: 'Truly Free PDF Tools', url: 'https://trulyfreetools.com' },
   mainEntityOfPage: url,
   inLanguage: 'en',
 }
@@ -105,7 +105,7 @@ export default function Page() {
           </table>
         </div>
 
-        <p>The clinic’s own mail server may accept less, and only the clinic can tell you its limit. Attachments also grow in transit: Google’s documentation for administrators says <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace" target="_blank" rel="noopener noreferrer">encoding adds about 37%</a>. If you do not know the other side’s limit, a file well under 15 MB is a safer target.</p>
+        <p>The clinic’s own mail server may accept less, and only the clinic can tell you its limit. Attachments also grow in transit: Google’s documentation for administrators says <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace" target="_blank" rel="noopener noreferrer">encoding adds about 37%</a>. If you do not know the other side’s limit, a file under 14 MB is a safer target.</p>
 
         <h2>Compress the records</h2>
 
@@ -139,7 +139,7 @@ export default function Page() {
         <h2>If it is still too big</h2>
 
         <ul style={{ listStyle: 'disc', paddingLeft: 24, marginBottom: 18 }}>
-          <li style={{ marginBottom: 8 }}><strong>Send only what was asked for.</strong> <Link href="/split-pdf">Split the PDF</Link> with custom ranges such as 1-3, 7-9. A shorter file is smaller and exposes less information.</li>
+          <li style={{ marginBottom: 8 }}><strong>Send only what was asked for.</strong> <Link href="/split-pdf">Split the PDF</Link> with custom ranges such as 1-3, 7-9. A shorter file is usually smaller and shows less. If the other pages are sensitive, print the ones you need to a new PDF instead, because an extract can carry shared data you cannot see.</li>
           <li style={{ marginBottom: 8 }}><strong>Send it in parts.</strong> Name them clearly, for example “Records part 1 of 3”.</li>
           <li style={{ marginBottom: 8 }}><strong>Scan it again</strong> in grayscale at a lower resolution, if you have the paper. Some very old black-and-white scans use an image format our compressor skips.</li>
         </ul>
@@ -171,7 +171,7 @@ export default function Page() {
 
         <h2>X-rays, CT, MRI and mammograms</h2>
 
-        <p>Do not use a compressed PDF in place of the original images. For mammograms, the FDA says that images saved with lossy compression <a href="https://www.fda.gov/media/181152/download" target="_blank" rel="noopener noreferrer">are not considered to be in their original form</a> for storage or transfer. JPEG, which our tool uses, is lossy. For any scan a doctor needs to interpret, ask the imaging center for the original digital images. The written report, usually a text PDF, is fine to compress.</p>
+        <p>Do not use a compressed PDF in place of the original images. For mammograms, the FDA says facilities cannot store or transfer them with lossy compression, because the images <a href="https://www.fda.gov/media/181152/download" target="_blank" rel="noopener noreferrer">would not be in their “original mammographic modality”</a>. JPEG, which our tool uses, is lossy. For any scan a doctor needs to interpret, ask the imaging center for the original digital images. The written report, usually a text PDF, is fine to compress.</p>
 
         <h2>Frequently asked questions</h2>
         {faqs.map(({ q, a }) => (

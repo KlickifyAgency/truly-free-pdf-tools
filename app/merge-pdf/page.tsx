@@ -39,15 +39,15 @@ export default function MergePdfPage() {
         "rows": [
           [
             "Kept",
-            "Page size, text, images, fonts and links inside each page. Pages are copied, not re-encoded, so quality does not change."
+            "Page size, text, images, fonts and web links. Pages are copied, not re-encoded, so quality does not change."
           ],
           [
             "Not kept",
-            "Bookmarks (the side panel outline) of the original files, and the document title and author."
+            "Bookmarks (the side panel outline), links that jump to another page, such as a clickable table of contents, and the document title and author."
           ],
           [
-            "Check afterwards",
-            "Fillable forms. If two files use the same field names, fill in the forms before you merge."
+            "Forms",
+            "Form fields stop working in the merged file. Fill in each form and print it to a new PDF before you merge, then check the result."
           ],
           [
             "Not accepted",

@@ -14,7 +14,7 @@ export default function RemovePdfPasswordPage() {
       slug="remove-pdf-password"
       name={"Remove PDF Password"}
       h1={"Remove PDF Password"}
-      intro={"Save a copy of a PDF without its password, or without the lock on printing and copying. You need to know the password. The file and the password stay on your device."}
+      intro={"Save a copy of a PDF without its password, or without the lock on printing and copying. If the PDF asks for a password to open, you need to know it. The file and the password stay on your device."}
       stepsTitle={"How to remove a PDF password"}
       steps={[
         [

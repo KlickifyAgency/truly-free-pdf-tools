@@ -43,7 +43,7 @@ const articleJsonLd = {
   datePublished: '2026-06-09',
   dateModified: '2026-12-25',
   author: { '@type': 'Person', name: 'George Smith', url: 'https://www.linkedin.com/in/george-smith-832113217/' },
-  publisher: { '@type': 'Organization', name: 'Truly Free Tools', url: 'https://trulyfreetools.com' },
+  publisher: { '@type': 'Organization', name: 'Truly Free PDF Tools', url: 'https://trulyfreetools.com' },
   mainEntityOfPage: url,
   inLanguage: 'es',
 }
@@ -209,7 +209,7 @@ export default function Page() {
           </table>
         </div>
 
-        <p>El correo de una empresa, escuela u oficina de gobierno puede aceptar menos. Además, el archivo crece al enviarse: Google indica en su documentación para administradores que la codificación <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace" target="_blank" rel="noopener noreferrer">agrega cerca de un 37 %</a>. Si no sabes el límite de quien recibe, apunta a menos de 15 MB.</p>
+        <p>El correo de una empresa, escuela u oficina de gobierno puede aceptar menos. Además, el archivo crece al enviarse: Google indica en su documentación para administradores que la codificación <a href="https://knowledge.workspace.google.com/admin/gmail/gmail-receiving-limits-in-google-workspace" target="_blank" rel="noopener noreferrer">agrega cerca de un 37 %</a>. Si no sabes el límite de quien recibe, apunta a menos de 14 MB.</p>
 
         <h2>Qué revisar antes de enviarlo</h2>
 
